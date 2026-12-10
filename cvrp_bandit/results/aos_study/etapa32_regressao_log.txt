@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (3 execucoes da S33 do Estudo 21 e 3 da S33 do Estudo 28 reproduzidas)
