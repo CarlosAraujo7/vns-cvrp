@@ -1,0 +1,10 @@
+P7C21/static gen 0: gap 1.0085
+P7C21/static gen 1: melhor filho 0.9259  atual 0.9259  sigma 0.500
+P7C21/static gen 2: melhor filho 0.8155  atual 0.8155  sigma 0.500
+P7C21/static gen 3: melhor filho 0.9297  atual 0.8155  sigma 0.450
+P7C21/static gen 4: melhor filho 0.8728  atual 0.8155  sigma 0.405
+P7C21/static gen 5: melhor filho 0.8334  atual 0.8155  sigma 0.365
+P7C21/static gen 6: melhor filho 0.7556  atual 0.7556  sigma 0.365
+P7C21/static gen 7: melhor filho 0.8342  atual 0.7556  sigma 0.328
+P7C21/static gen 8: melhor filho 0.8391  atual 0.7556  sigma 0.295
+busca ES (P7C21/static) concluida

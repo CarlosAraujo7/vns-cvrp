@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (tabela clonada conferida; 6 execucoes do Estudo 21 reproduzidas)

@@ -1255,6 +1255,62 @@ def verifica_s29(num):
     return nm, nc
 
 
+def verifica_s30(num):
+    """Estudo 30: recomputa, so com a biblioteca padrao, as medias dos macros `s30_gap_*` e a diferenca media, as vitorias, as derrotas e n de todos os contrastes de analise_etapa30.csv (e as correlacoes de
+    Spearman com K), direto dos CSV brutos (media das 2 seeds viaveis por instancia). Bracos: U, Uq, RP, S65 e HG do Estudo 26 (reutilizados) e RPq e SRPq do Estudo 30 (se c* = 1 a coluna de RP vale RPq)."""
+    nm = nc = 0
+    an = RES / "analise_etapa30.csv"
+    if not an.exists():
+        return nm, nc
+    esc = json.loads((RES / "etapa30_selecao.json").read_text())
+    por, cj = defaultdict(list), {}
+    _le_gaps("etapa26_eval.csv", lambda b: True, lambda b: b[len("s26_"):], por, cj)
+    _le_gaps("etapa30_eval.csv", lambda b: True, lambda b: b[len("s30_"):], por, cj)
+    med = {k: statistics.fmean(v) for k, v in por.items()}
+    rots = {rot for (rot, _i) in med}
+    if esc["c_estrela"] == 1.0 and "RPq" not in rots:
+        for (rot, i), m in list(med.items()):
+            if rot == "RP":
+                med[("RPq", i)] = m
+        rots.add("RPq")
+    por_r = defaultdict(set)
+    for (rot, i) in med:
+        por_r[rot].add(i)
+    uni = sorted(set.intersection(*(por_r[r] for r in rots)))
+    ehx = lambda i: i.startswith("X-n")  # noqa: E731
+    K = {}
+    for c in ("X_FRESH", "SYN_REP"):
+        for r in csv.DictReader(open(ROOT_INST / c / "metadata.csv", encoding="utf-8")):
+            K[r["nome"]] = float(r["rotas_ref"])
+    for r in csv.DictReader(open(an, encoding="utf-8")):
+        id_ = re.sub(r"^H\d+ ", "", r["id"])
+        if id_.startswith("Spearman(RPq-Uq, K)"):
+            dif0 = [med[("RPq", i)] - med[("Uq", i)] for i in uni]
+            rho = _spearman([K[i] for i in uni], dif0)
+            if abs(rho - float(r["dif_pp"])) > 1e-6 or len(uni) != int(r["n_inst"]):
+                problemas.append(f"analise_etapa30.csv {r['id']}: rho {rho:.5f} vs {float(r['dif_pp']):.5f}")
+            nc += 1
+            continue
+        m = re.fullmatch(r"([A-Za-z0-9]+)-([A-Za-z0-9]+)(?:@(.+))?", id_)
+        if m is None:
+            problemas.append(f"analise_etapa30.csv: identificador nao reconhecido {r['id']}")
+            continue
+        a, b, sub = m.groups()
+        inst = uni if sub is None else ([i for i in uni if ehx(i)] if sub == "X_FRESH" else [i for i in uni if not ehx(i)])
+        if a not in rots or b not in rots:
+            problemas.append(f"analise_etapa30.csv {r['id']}: braco ausente nos dados brutos")
+            continue
+        dif = [0.0 if abs(med[(a, i)] - med[(b, i)]) < 1e-9 else med[(a, i)] - med[(b, i)] for i in inst]
+        _confere_linha("analise_etapa30.csv", r, len(inst), dif, problemas)
+        nc += 1
+    for chave, valor in num.items():
+        if chave.startswith("s30_gap_"):
+            arm = chave[len("s30_gap_"):]
+            if arm in rots:
+                nm += confere(chave, valor, statistics.fmean([med[(arm, i)] for i in uni]), 3)
+    return nm, nc
+
+
 def verifica_gaps(eval_csv, analise_csv, num, prefixo, braco_de_chave, extra_csvs=()):
     """Estudos 8-10: recomputa, so com a biblioteca padrao, a media de gap de cada braco (macros `<prefixo>_gap_*`) e a
     diferenca media, vitorias e derrotas de todos os contrastes do CSV de analise, direto do CSV bruto (media das seeds por
@@ -1480,6 +1536,11 @@ def main():
     cont += n29c
     if n29m or n29c:
         print(f"(2c) Estudo 29 (os bracos adaptativos ajustados no CVRPTW com 21 operadores): {n29m} medias e {n29c} contrastes conferidos")
+    n30m, n30c = verifica_s30(num)
+    outros += n30m
+    cont += n30c
+    if n30m or n30c:
+        print(f"(2c) Estudo 30 (o que os pesos adaptativos acrescentam a uma faixa de remocao calibrada): {n30m} medias e {n30c} contrastes conferidos")
     print(f"(2) contrastes: {cont} conferidos (diferenca media, vitorias, derrotas)")
     print(f"execucoes lidas no total: {tot}")
     (RES / "verificacao_independente.json").write_text(json.dumps(

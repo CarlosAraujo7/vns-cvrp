@@ -1,0 +1,4 @@
+calibracao da escala de q do RP: 288 execucoes
+    100/288  6.5 min
+    200/288  11.2 min
+calibracao concluida

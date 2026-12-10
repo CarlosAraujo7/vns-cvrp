@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (12 execucoes do Estudo 26 reproduzidas; o RPq de escala 1 e identico ao RP)

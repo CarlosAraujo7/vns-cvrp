@@ -1,0 +1,4 @@
+[04:43:34] FILA 31 INICIADA
+[04:44:25] ajuste da mistura (clones)
+[06:05:03] avaliacao
+FILA 31 CONCLUIDA

@@ -1,0 +1,12 @@
+eval Estudo 31 (7 operadores triplicados): 1080 execucoes (U, RP, S33)
+    100/1080  12.2 min
+    200/1080  26.3 min
+    300/1080  36.8 min
+    400/1080  45.7 min
+    500/1080  55.2 min
+    600/1080  61.2 min
+    700/1080  66.8 min
+    800/1080  71.7 min
+    900/1080  75.1 min
+    1000/1080  78.5 min
+eval Estudo 31 concluido

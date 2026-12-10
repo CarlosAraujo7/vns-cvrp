@@ -1,0 +1,5 @@
+[03:36:25] FILA 30 INICIADA
+[03:42:36] calibracao da escala de q do RP
+[04:01:28] validacao
+[04:05:29] avaliacao
+FILA 30 CONCLUIDA

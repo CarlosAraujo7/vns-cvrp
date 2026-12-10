@@ -787,9 +787,66 @@ def estudo29():
         "tab:s29f", r"Test & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE", lin, "llcccc"))
 
 
+def estudo30():
+    if not (RES / "analise_etapa30.csv").exists():
+        print("estudo30: sem analise_etapa30.csv, nada gerado")
+        return
+    import analisar_etapa30 as a30
+    esc = json.loads((RES / "etapa30_selecao.json").read_text())
+    d = a30.ler30(esc)
+    t = piv(d)
+    NUM["s30_nruns"] = milhar(len(pd.read_csv(RES / "etapa30_eval.csv")))
+    NUM["s30_n_inst"] = str(len(t))
+    NUM["s30_cstar"] = f"{esc['c_estrela']:g}"
+    NUM["s30_cstar_uq"] = f"{esc['c_estrela_Uq_estudo23']:g}"
+    for c, g in esc["gap_ajuste_RPq"].items():
+        NUM[f"s30_cal_{c.replace('.', 'p')}"] = f"{g:.3f}"
+    for a in t.columns:
+        NUM[f"s30_gap_{a}"], NUM[f"s30_g2_{a}"] = f"{t[a].mean():.3f}", gt.f2(t[a].mean())
+    aa = pd.read_csv(RES / "analise_etapa30.csv")
+    macros_linhas("s30", aa)
+    flags_hipoteses("s30", RES / "analise_etapa30_hipoteses.csv", 205)
+    rz = pd.read_csv(RES / "analise_etapa30_razoes.csv")
+    for i, r in rz.iterrows():
+        NUM[f"s30_razao{i}"], NUM[f"s30_razao{i}_lo"], NUM[f"s30_razao{i}_hi"] = f"{r.estimativa:.2f}", f"{r.ic_lo:.2f}", f"{r.ic_hi:.2f}"
+    uso = pd.read_csv(RES / "analise_etapa30_uso.csv").set_index("braco")
+    for b in uso.index:
+        NUM[f"s30_it_{b}"] = milhar(int(round(uso.loc[b, "iteracoes"])))
+    for b in ("Uq", "RP", "RPq", "SRPq"):
+        NUM[f"s30_it_ratio_{b}"] = f"{uso.loc[b, 'iteracoes'] / uso.loc['U', 'iteracoes']:.2f}"
+    f_val = RES / "etapa30_validacao.csv"
+    if f_val.exists():
+        v = pd.read_csv(f_val)
+        NUM["s30_val_RPq"] = f"{v[v.viavel].gap_pct.mean():.3f}"
+    nomes = [("U", "Uniform selection"), ("Uq", "Uniform, removal size scaled"), ("RP", "Adaptive weights"), ("RPq", "Adaptive weights, removal size scaled"), ("SRPq", "Static replay of RPq usage"),
+             ("S65", "Static mixture, 65 evaluations"), ("HG", "HG-UCB")]
+    lin = []
+    for a, nome in nomes:
+        if a not in t.columns:
+            continue
+        dU, dQ = t[a] - t["U"], t[a] - t["Uq"]
+        lin.append(" & ".join([nome, f"{t[a].mean():.2f}", "---" if a == "U" else gt.sgn(dU.mean()), "---" if a == "U" else f"{int((dU < -1e-9).sum())}/{int((dU > 1e-9).sum())}",
+                               "---" if a == "Uq" else gt.sgn(dQ.mean())]))
+    gt.escreve("tab_s30a.tex", gt.tabela(
+        "Study 30: mean gap (\\%) on the 98 new instances in the pool of 21 operators of the ALNS of the CVRP; difference from uniform selection (pp, descriptive) with wins/losses, and difference from uniform "
+        "selection with the removal size scaled (Uq).", "tab:s30a", r"Arm & Gap (\%) & $\Delta$ vs.\ uniform & W/L & $\Delta$ vs.\ Uq", lin, "lcccc"))
+    rot = [("H205", "Primary", "RPq $-$ Uq"), ("H206", "Primary", "RPq $-$ RP"), ("H207", "Primary", "RPq $-$ SRPq"), ("H208", "Secondary", "SRPq $-$ Uq"),
+           ("H209", "Secondary", "Spearman correlation of RPq $-$ Uq with the number of routes")]
+    lin = []
+    for cid, g, nome in rot:
+        r = aa[aa.id.str.startswith(cid + " ")].iloc[0]
+        if cid == "H209":
+            lin.append(" & ".join([g, nome, f"$\\rho={gt.sgn(r.dif_pp)}$", gt.padj(r.p_holm), "---", "---"]))
+        else:
+            lin.append(" & ".join([g, nome, f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]", gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}"]))
+    gt.escreve("tab_s30f.tex", gt.tabela(
+        "Study 30: confirmatory tests (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over three (primary) or two (secondary); wins/losses of the first-named arm; MDE: minimum detectable effect at 80\\% power).",
+        "tab:s30f", r"Test & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE", lin, "llcccc"))
+
+
 def main():
     fd = RES / "etapa22_rrt_delta0.json"
     if fd.exists():
         NUM["s22_delta0"] = f"{json.loads(fd.read_text())['delta0']:g}"
-    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29):
+    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30):
         f()
