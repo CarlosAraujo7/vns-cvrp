@@ -1,0 +1,5 @@
+razao,estimativa,ic_lo,ic_hi
+(Uq - U) / (RP - U): parte do ganho do RP que a escala de q sozinha da a uniforme,0.6738357869811303,0.30873472388419737,1.1608743054359867
+(RPq - U) / (RP - U): ganho do RP com a escala de q em relacao ao do RP padrao,1.0,1.0,1.0
+"(RPq - Uq) / (Uq - U): o que o RP acrescenta a escala de q, em fracao do ganho da escala",0.48404109624412617,-0.13652054764469274,2.384077956157523
+(SRPq - U) / (RPq - U): parte do ganho do RPq que a alocacao media estatica recupera,0.6262205950743696,0.23007215766659822,1.0820375211493876

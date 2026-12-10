@@ -1,0 +1,47 @@
+=== 51 instancias; gap medio (%) por braco ===
+braco
+S33@P7    1.330
+RP@P7     1.341
+RP@C      1.350
+S33@C     1.458
+U@P7      1.701
+U@C       1.715
+
+=== confirmatorios (Holm m=4 nos p) e exploratorios ===
+                  id  n_inst  dif_pp   ic_lo   ic_hi  vit_a  der_a  emp  p_bruto  equiv_010  mde_pp  p_holm  signif_005 conjunto
+   H210 S33@C-S33@P7      51  0.1285 -0.0324  0.2724     14     37    0   0.0080      False  0.2196  0.0240        True      NaN
+     H211 RP@C-RP@P7      51  0.0086 -0.0893  0.1038     23     27    1   0.7174       True  0.1372  0.7174       False      NaN
+      H212 S33@C-U@C      51 -0.2566 -0.4612 -0.1146     37     14    0   0.0001      False  0.2536  0.0005        True      NaN
+     H213 RP@C-S33@C      51 -0.1084 -0.2336  0.0323     35     16    0   0.0111      False  0.1922  0.0240        True      NaN
+            U@C-U@P7      51  0.0138 -0.0741  0.1046     29     22    0   0.8808       True  0.1312  0.8808       False      NaN
+            RP@C-U@C      51 -0.3651 -0.5024 -0.2358     40     11    0   0.0000      False  0.1961  0.0000        True      NaN
+         S33@C-RP@P7      51  0.1171  0.0039  0.2212     18     33    0   0.0073      False  0.1565  0.0073        True      NaN
+         S33@P7-U@P7      51 -0.3713 -0.5149 -0.2262     42      9    0   0.0000      False  0.2108  0.0000        True      NaN
+          RP@P7-U@P7      51 -0.3599 -0.4700 -0.2594     42      9    0   0.0000      False  0.1519  0.0000        True      NaN
+        RP@P7-S33@P7      51  0.0114 -0.1094  0.1280     24     27    0   0.4041      False  0.1709  0.4041       False      NaN
+     DiD(S33-U) C-P7      51  0.1147 -0.0793  0.3002     16     35    0   0.0401      False  0.2726  0.0401        True      NaN
+      DiD(RP-U) C-P7      51 -0.0052 -0.1429  0.1294     23     28    0   0.9701      False  0.1955  0.9701       False      NaN
+      S33@C-S33@P7@X      21  0.1313  0.0071  0.2570      6     15    0   0.0760      False  0.1804  0.0760       False        X
+        RP@C-RP@P7@X      21 -0.0069 -0.1032  0.0809      9     12    0   0.9457       True  0.1350  0.9457       False        X
+         S33@C-U@C@X      21 -0.2587 -0.4131 -0.1266     17      4    0   0.0012      False  0.2090  0.0012        True        X
+        RP@C-S33@C@X      21 -0.0676 -0.1704  0.0261     12      9    0   0.4948      False  0.1444  0.4948       False        X
+S33@C-S33@P7@SYN_VAL      30  0.1265 -0.1217  0.3590      8     22    0   0.0879      False  0.3544  0.0879       False  SYN_VAL
+  RP@C-RP@P7@SYN_VAL      30  0.0195 -0.1303  0.1647     14     15    1   0.6891      False  0.2151  0.6891       False  SYN_VAL
+   S33@C-U@C@SYN_VAL      30 -0.2552 -0.5765 -0.0410     20     10    0   0.0185      False  0.4091  0.0185        True  SYN_VAL
+  RP@C-S33@C@SYN_VAL      30 -0.1370 -0.3393  0.0908     23      7    0   0.0128      False  0.3125  0.0128        True  SYN_VAL
+
+=== hipoteses (pre-registro, Entrada 160) ===
+  REFUTADA    H210 S33@C - S33@P7 equivalente (IC90% em +-0,10 pp): a clonagem nao piora a mistura ajustada
+  CONFIRMADA  H211 RP@C - RP@P7 equivalente (IC90% em +-0,10 pp)
+  CONFIRMADA  H212 S33@C - U@C significativamente negativo (Holm m=4)
+  REFUTADA    H213 RP@C - S33@C equivalente (IC90% em +-0,10 pp)
+  confirmadas: 2 de 4 (esperado no pre-registro: 1,70)
+
+=== exploratorio: iteracoes e uso por classe de operador (soma das 3 copias) ===
+braco    iteracoes                classe_d          classe_r  copia_d_max  copia_d_min
+  U@C  8821.513889 0.250|0.249|0.249|0.251 0.334|0.334|0.333     0.084587     0.081412
+ RP@C 16239.663889 0.203|0.084|0.095|0.617 0.222|0.507|0.271     0.205869     0.027747
+S33@C  6489.452778 0.145|0.235|0.446|0.174 0.241|0.592|0.167     0.305784     0.019662
+
+=== exploratorio: curva do ES (gap de ajuste do incumbente por n. de avaliacoes) ===
+1:1.009, 5:0.926, 9:0.816, 13:0.816, 17:0.816, 21:0.816, 25:0.756, 29:0.756, 33:0.756

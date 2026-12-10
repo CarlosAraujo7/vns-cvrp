@@ -1,0 +1,5 @@
+hipotese,confirmada
+"H210 S33@C - S33@P7 equivalente (IC90% em +-0,10 pp): a clonagem nao piora a mistura ajustada",False
+"H211 RP@C - RP@P7 equivalente (IC90% em +-0,10 pp)",True
+H212 S33@C - U@C significativamente negativo (Holm m=4),True
+"H213 RP@C - S33@C equivalente (IC90% em +-0,10 pp)",False

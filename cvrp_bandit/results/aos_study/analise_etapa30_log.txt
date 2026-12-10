@@ -1,0 +1,62 @@
+[RPq] a escala c* = 1 venceu a calibracao: RPq = RP (a coluna de RP do Estudo 26 e copiada)
+=== 98 instancias (38 de X_FRESH, 60 de SYN_REP); escala de q do RPq: 1.0; gap medio (%) por braco ===
+braco
+RP      1.467
+RPq     1.467
+Uq      1.565
+SRPq    1.580
+HG      1.597
+S65     1.602
+U       1.769
+
+=== primarios (Holm m=3), secundarios (Holm m=2) e exploratorios ===
+                            id  n_inst  dif_pp   ic_lo   ic_hi  vit_a  der_a  emp  p_bruto  equiv_010  mde_pp  p_holm  signif_005 conjunto
+                   H205 RPq-Uq      98 -0.0986 -0.2297  0.0330     54     44    0   0.1057      False  0.1898  0.2115       False      NaN
+                   H206 RPq-RP      98  0.0000  0.0000  0.0000      0      0   98   1.0000       True  0.0000  1.0000       False      NaN
+                 H207 RPq-SRPq      98 -0.1130 -0.2462  0.0145     60     38    0   0.0162      False  0.1901  0.0486        True      NaN
+                  H208 SRPq-Uq      98  0.0144 -0.1109  0.1306     44     54    0   0.3766      False  0.1747  0.7533       False      NaN
+H209 Spearman(RPq-Uq, K) [rho]      98  0.0236     NaN     NaN      0      0    0   0.8173      False     NaN  0.8173       False      NaN
+                         RPq-U      98 -0.3023 -0.4255 -0.1751     71     27    0   0.0000      False  0.1804  0.0000        True      NaN
+                        SRPq-U      98 -0.1893 -0.3161 -0.0613     61     37    0   0.0021      False  0.1851  0.0021        True      NaN
+                          Uq-U      98 -0.2037 -0.3232 -0.0810     65     32    1   0.0012      False  0.1765  0.0012        True      NaN
+                          RP-U      98 -0.3023 -0.4255 -0.1763     71     27    0   0.0000      False  0.1804  0.0000        True      NaN
+                         RP-Uq      98 -0.0986 -0.2322  0.0337     54     44    0   0.1057      False  0.1898  0.1057       False      NaN
+                       SRPq-RP      98  0.1130 -0.0176  0.2455     38     60    0   0.0162      False  0.1901  0.0162        True      NaN
+                       RPq-S65      98 -0.1349 -0.2552 -0.0088     63     35    0   0.0030      False  0.1753  0.0030        True      NaN
+                        RPq-HG      98 -0.1297 -0.2505 -0.0013     59     39    0   0.0054      False  0.1805  0.0054        True      NaN
+                      SRPq-RPq      98  0.1130 -0.0200  0.2452     38     60    0   0.0162      False  0.1901  0.0162        True      NaN
+                RPq-Uq@X_FRESH      38 -0.1029 -0.2660  0.0518     22     16    0   0.3499      False  0.2278  0.3499       False  X_FRESH
+                RPq-RP@X_FRESH      38  0.0000  0.0000  0.0000      0      0   38   1.0000       True  0.0000  1.0000       False  X_FRESH
+                 RPq-U@X_FRESH      38 -0.4359 -0.5846 -0.2883     32      6    0   0.0000      False  0.2155  0.0000        True  X_FRESH
+                  RP-U@X_FRESH      38 -0.4359 -0.5831 -0.2842     32      6    0   0.0000      False  0.2155  0.0000        True  X_FRESH
+                  Uq-U@X_FRESH      38 -0.3330 -0.5015 -0.1618     30      7    1   0.0006      False  0.2488  0.0006        True  X_FRESH
+                RPq-Uq@SYN_REP      60 -0.0959 -0.2819  0.0975     32     28    0   0.2002      False  0.2760  0.2002       False  SYN_REP
+                RPq-RP@SYN_REP      60  0.0000  0.0000  0.0000      0      0   60   1.0000       True  0.0000  1.0000       False  SYN_REP
+                 RPq-U@SYN_REP      60 -0.2177 -0.3966 -0.0413     39     21    0   0.0164      False  0.2579  0.0164        True  SYN_REP
+                  RP-U@SYN_REP      60 -0.2177 -0.3896 -0.0361     39     21    0   0.0164      False  0.2579  0.0164        True  SYN_REP
+                  Uq-U@SYN_REP      60 -0.1218 -0.2872  0.0450     35     25    0   0.1641      False  0.2382  0.1641       False  SYN_REP
+
+=== hipoteses (pre-registro, Entrada 159) ===
+  REFUTADA    H205 RPq - Uq significativamente negativo (primario, Holm m=3)
+  REFUTADA    H206 RPq - RP significativamente negativo (primario, Holm m=3)
+  CONFIRMADA  H207 RPq - SRPq significativamente negativo (primario, Holm m=3)
+  REFUTADA    H208 SRPq - Uq significativamente negativo (secundario, Holm m=2)
+  REFUTADA    H209 correlacao de Spearman de RPq - Uq com o numero de rotas K significativamente negativa (secundario, Holm m=2)
+  confirmadas: 1 de 5 (esperado no pre-registro: 2,20)
+
+=== exploratorio: razoes de ganhos (razao de medias; IC95% por bootstrap de instancias) ===
+                                                                                   razao  estimativa  ic_lo  ic_hi
+       (Uq - U) / (RP - U): parte do ganho do RP que a escala de q sozinha da a uniforme       0.674  0.309  1.161
+          (RPq - U) / (RP - U): ganho do RP com a escala de q em relacao ao do RP padrao       1.000  1.000  1.000
+(RPq - Uq) / (Uq - U): o que o RP acrescenta a escala de q, em fracao do ganho da escala       0.484 -0.137  2.384
+    (SRPq - U) / (RPq - U): parte do ganho do RPq que a alocacao media estatica recupera       0.626  0.230  1.082
+
+=== exploratorio: iteracoes medias e uso ===
+braco    iteracoes                                                                  uso_d                                                uso_r
+    U 10387.239796  0.085|0.083|0.085|0.085|0.084|0.08|0.082|0.081|0.082|0.086|0.085|0.08  0.11|0.112|0.11|0.111|0.111|0.109|0.112|0.114|0.112
+   Uq 19594.785714 0.084|0.084|0.085|0.085|0.084|0.082|0.081|0.082|0.082|0.085|0.084|0.08   0.11|0.112|0.112|0.11|0.11|0.109|0.111|0.114|0.111
+   RP 24411.367347 0.073|0.027|0.03|0.108|0.013|0.013|0.069|0.196|0.018|0.124|0.013|0.315  0.075|0.162|0.08|0.148|0.097|0.137|0.14|0.067|0.095
+  RPq 24411.367347 0.073|0.027|0.03|0.108|0.013|0.013|0.069|0.196|0.018|0.124|0.013|0.315  0.075|0.162|0.08|0.148|0.097|0.137|0.14|0.067|0.095
+ SRPq 17924.295918 0.09|0.046|0.055|0.094|0.028|0.025|0.083|0.176|0.031|0.136|0.022|0.216   0.081|0.154|0.089|0.139|0.1|0.128|0.137|0.07|0.101
+  S65 11312.673469 0.052|0.189|0.111|0.024|0.039|0.06|0.025|0.111|0.055|0.147|0.082|0.105 0.029|0.127|0.077|0.131|0.201|0.106|0.081|0.21|0.038
+   HG 11333.928571 0.087|0.072|0.072|0.066|0.066|0.066|0.099|0.107|0.072|0.09|0.068|0.136 0.089|0.132|0.089|0.127|0.155|0.12|0.107|0.089|0.091

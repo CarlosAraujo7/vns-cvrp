@@ -1,0 +1,10 @@
+[RPq] a escala c* = 1 venceu a calibracao: RPq = RP (a coluna de RP do Estudo 26 e copiada)
+=== exploratorio pos-hoc (Estudo 30): 98 instancias; moderacao por K e por n dos ganhos (Spearman) ===
+contraste  dif_media   rho_K    p_K   rho_n    p_n  rho_K_dado_n  p_K_dado_n  rho_n_dado_K  p_n_dado_K
+   RP - U    -0.3023 -0.3520 0.0004 -0.1589 0.1181       -0.3188      0.0014        0.0222      0.8286
+   Uq - U    -0.2037 -0.3675 0.0002 -0.2065 0.0414       -0.3118      0.0018       -0.0272      0.7907
+ SRPq - U    -0.1893 -0.3050 0.0023 -0.0698 0.4949       -0.3130      0.0017        0.1014      0.3207
+  RP - Uq    -0.0986  0.0236 0.8173  0.0979 0.3373       -0.0297      0.7714        0.0996      0.3293
+SRPq - Uq     0.0144  0.0465 0.6490  0.1445 0.1557       -0.0304      0.7660        0.1402      0.1684
+RP - SRPq    -0.1130 -0.0384 0.7076 -0.0716 0.4835       -0.0028      0.9783       -0.0606      0.5535
+correlacao de postos entre K e n nas 98 instancias: 0.502
