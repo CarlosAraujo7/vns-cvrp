@@ -1358,6 +1358,44 @@ def verifica_s31(num):
     return nm, nc
 
 
+def verifica_s32(num):
+    """Estudo 32: recomputa, so com a biblioteca padrao, a diferenca media, as vitorias, as derrotas e n de todos os contrastes de analise_etapa32.csv e o gap medio das tres misturas de cada problema
+    (analise_etapa32_dispersao.csv), direto dos CSV brutos (media das seeds viaveis por instancia). Bracos U, RP e S33 dos Estudos 21 (CVRP) e 28 (CVRPTW) e S33r1, S33r2 do Estudo 32."""
+    nm = nc = 0
+    an = RES / "analise_etapa32.csv"
+    if not an.exists():
+        return nm, nc
+    meds, unis = {}, {}
+    for bl, arq, pref in (("cvrp", "etapa21_eval_P21.csv", "s21_P21_"), ("tw", "etapa28_eval.csv", "s28_")):
+        por, cj = defaultdict(list), {}
+        _le_gaps(arq, lambda b, pref=pref: b[len(pref):] in ("U", "RP", "S33"), lambda b, pref=pref: f"{b[len(pref):]}@P21", por, cj)
+        _le_gaps(f"etapa32_eval_{bl}.csv", lambda b: True, lambda b, bl=bl: b.replace(f"s32_{bl}_r", "S33r") + "@P21", por, cj)
+        med = {k: statistics.fmean(v) for k, v in por.items()}
+        rots = {rot for (rot, _i) in med}
+        por_r = defaultdict(set)
+        for (rot, i) in med:
+            por_r[rot].add(i)
+        meds[bl], unis[bl] = med, sorted(set.intersection(*(por_r[r] for r in rots)))
+    for r in csv.DictReader(open(an, encoding="utf-8")):
+        med, uni = meds[r["bloco"]], unis[r["bloco"]]
+        a, b = r["a"], r["b"]
+        if (a, uni[0]) not in med or (b, uni[0]) not in med:
+            problemas.append(f"analise_etapa32.csv {r['id']}: braco ausente nos dados brutos")
+            continue
+        dif = [med[(a, i)] - med[(b, i)] for i in uni]
+        dif = [0.0 if abs(x) < 1e-9 else x for x in dif]
+        _confere_linha("analise_etapa32.csv", r, len(uni), dif, problemas)
+        nc += 1
+    for r in csv.DictReader(open(RES / "analise_etapa32_dispersao.csv", encoding="utf-8")):
+        med, uni = meds[r["bloco"]], unis[r["bloco"]]
+        for a in ("S33", "S33r1", "S33r2"):
+            g = statistics.fmean([med[(f"{a}@P21", i)] for i in uni])
+            if abs(g - float(r[f"gap_{a}"])) > 1e-6:
+                problemas.append(f"analise_etapa32_dispersao.csv {r['bloco']} {a}: {g:.5f} vs {r['gap_' + a]}")
+            nm += 1
+    return nm, nc
+
+
 def verifica_gaps(eval_csv, analise_csv, num, prefixo, braco_de_chave, extra_csvs=()):
     """Estudos 8-10: recomputa, so com a biblioteca padrao, a media de gap de cada braco (macros `<prefixo>_gap_*`) e a
     diferenca media, vitorias e derrotas de todos os contrastes do CSV de analise, direto do CSV bruto (media das seeds por
@@ -1593,6 +1631,11 @@ def main():
     cont += n31c
     if n31m or n31c:
         print(f"(2c) Estudo 31 (clonagem de operadores): {n31m} medias e {n31c} contrastes conferidos")
+    n32m, n32c = verifica_s32(num)
+    outros += n32m
+    cont += n32c
+    if n32m or n32c:
+        print(f"(2c) Estudo 32 (replicas do ajustador da mistura): {n32m} medias e {n32c} contrastes conferidos")
     print(f"(2) contrastes: {cont} conferidos (diferenca media, vitorias, derrotas)")
     print(f"execucoes lidas no total: {tot}")
     (RES / "verificacao_independente.json").write_text(json.dumps(

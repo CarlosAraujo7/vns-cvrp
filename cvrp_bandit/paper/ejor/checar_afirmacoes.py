@@ -331,6 +331,18 @@ def main():
         print(f"U23 (Estudo 31): com os operadores clonados a mistura ajustada piora (H210), os pesos nao mudam (H211), a mistura ainda vence a uniforme (H212) e os pesos vencem a mistura clonada (H213): {ok23}")
         if not ok23:
             falhas.append("U23")
+    d32 = ler("analise_etapa32.csv")
+    if d32 is not None:
+        # U24 (Estudo 32, replicas do ajustador): no CVRP os pesos vencem as duas misturas reajustadas (H214, H215: dif < 0 e p ajustado < 0,05) e nenhuma das tres misturas ajustadas vence a
+        # uniforme; no CVRPTW nenhuma replica vence os pesos de forma significativa (H216, H217) e as duas sao significativamente piores que a mistura original
+        h = lambda i: d32[d32.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        e = lambda bl, s: d32[(d32.bloco == bl) & (d32.id == s)].iloc[0]  # noqa: E731
+        ok24 = bool(all(h(i).dif_pp < 0 and h(i).p_holm < 0.05 for i in ("H214", "H215")) and all(not (h(i).dif_pp < 0 and h(i).p_holm < 0.05) for i in ("H216", "H217"))
+                    and all(not (e("cvrp", s).dif_pp < 0 and e("cvrp", s).p_holm < 0.05) for s in ("S33-U@P21", "S33r1-U@P21", "S33r2-U@P21"))
+                    and all(e("tw", s).dif_pp > 0 and e("tw", s).p_holm < 0.05 for s in ("S33r1-S33@P21", "S33r2-S33@P21")))
+        print(f"U24 (Estudo 32): no CVRP os pesos vencem as duas misturas reajustadas e nenhuma mistura vence a uniforme; no CVRPTW nenhuma replica vence os pesos e ambas sao piores que a original: {ok24}")
+        if not ok24:
+            falhas.append("U24")
     d22 = ler("analise_etapa22.csv")
     if d22 is not None:
         # U14 (Estudo 22, implantacao do conjunto de 21 operadores): nenhum dos dez contrastes primarios e secundarios (RP - U e RP - S* em cinco regimes) e significativamente negativo

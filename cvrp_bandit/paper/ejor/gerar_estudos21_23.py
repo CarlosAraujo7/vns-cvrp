@@ -921,9 +921,72 @@ def estudo31():
         "tab:s31f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE & Eq.", lin, "llcccc" + "c"))
 
 
+def estudo32():
+    """Estudo 32 (replicas do ajustador da mistura). Entradas 161 (pre-registro) e 165 (resultados); prefixos s32c (CVRP) e s32t (CVRPTW)."""
+    if not (RES / "analise_etapa32.csv").exists():
+        print("estudo32: sem analise_etapa32.csv, nada gerado")
+        return
+    aa = pd.read_csv(RES / "analise_etapa32.csv")
+    nomes_bloco = {"cvrp": "c", "tw": "t"}
+    for bl, sub in aa.groupby("bloco"):
+        macros_linhas(f"s32{nomes_bloco[bl]}", sub)
+        NUM[f"s32{nomes_bloco[bl]}_n_inst"] = str(int(sub.n_inst.iloc[0]))
+    flags_hipoteses("s32", RES / "analise_etapa32_hipoteses.csv", 214)
+    ds = pd.read_csv(RES / "analise_etapa32_dispersao.csv").set_index("bloco")
+    for bl, k in nomes_bloco.items():
+        r = ds.loc[bl]
+        NUM[f"s32{k}_disp_dp"], NUM[f"s32{k}_disp_amp"] = f"{r.dp:.2f}", f"{r.amplitude:.2f}"
+        for a in ("S33", "S33r1", "S33r2"):
+            NUM[f"s32{k}_gap_{a}"] = f"{r['gap_' + a]:.2f}"
+    for bl, k in nomes_bloco.items():
+        ev = pd.read_csv(RES / f"etapa32_eval_{bl}.csv")
+        NUM[f"s32{k}_nruns"] = milhar(len(ev))
+        NUM[f"s32{k}_nruns_tune"] = milhar(sum(len(pd.read_csv(RES / f"etapa32_ajuste_{bl}_r{i}.csv")) for i in (1, 2)))
+    sel = json.loads((RES / "etapa32_selecao.json").read_text())
+    for nome, v in sel.items():
+        k = nomes_bloco[nome.split("_")[0]]
+        rep = nome.split("_")[1]
+        g = v.get("gap_ajuste", v.get("melhor"))
+        if g is not None:
+            NUM[f"s32{k}_tune_{rep}"] = f"{float(g):.3f}"
+        NUM[f"s32{k}_uniforme_{rep}"] = "yes" if max(v["pesos_d"]) - min(v["pesos_d"]) < 1e-3 and max(v["pesos_r"]) - min(v["pesos_r"]) < 1e-3 else "no"
+    brier = []
+    hy = pd.read_csv(RES / "analise_etapa32_hipoteses.csv")
+    for p, ok in zip((0.85, 0.85, 0.70, 0.70), hy.confirmada):
+        brier.append((p - float(bool(ok))) ** 2)
+    NUM["s32_brier"] = f"{np.mean(brier):.3f}"
+    # tabelas
+    g = lambda bl, s: aa[(aa.bloco == bl) & (aa.id.str.replace(r"^H\d+ ", "", regex=True) == s)].iloc[0]  # noqa: E731
+    ci = lambda r: f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]"  # noqa: E731
+    lin = []
+    for nome, cid in (("Original mixture (Studies 21, 28)", "S33-U@P21"), ("Replica 1", "S33r1-U@P21"), ("Replica 2", "S33r2-U@P21"), ("Adaptive weights", "RP-U@P21")):
+        cells = [nome]
+        for bl, k in nomes_bloco.items():
+            r = g(bl, cid)
+            arm = cid.split("-")[0]
+            gap = ds.loc[bl, "gap_" + arm] if arm.startswith("S33") else None
+            cells += [f"{gap:.2f}" if gap is not None else "---", ci(r)]
+        lin.append(" & ".join(cells))
+    gt.escreve("tab_s32a.tex", gt.tabela(
+        "Study 32: the original tuned mixture and two replicas of its whole tuning run (new seeds), and the adaptive weights, in the pools of 21 operators of the ALNS of the CVRP (51 instances of Study 21) and of the "
+        "CVRPTW (56 Solomon instances of Study 28): mean gap of each mixture (\\%) and mean paired difference from uniform selection (pp [95\\% CI]). In the CVRP the second replica kept the uniform starting mixture.",
+        "tab:s32a", r"Arm & CVRP gap (\%) & CVRP $-$ uniform [CI] & CVRPTW gap (\%) & CVRPTW $-$ uniform [CI]", lin, "lcccc"))
+    lin = []
+    for cid, bl, nome in (("H214", "cvrp", "CVRP: RP $-$ replica 1"), ("H215", "cvrp", "CVRP: RP $-$ replica 2"), ("H216", "tw", "CVRPTW: replica 1 $-$ RP"), ("H217", "tw", "CVRPTW: replica 2 $-$ RP")):
+        r = aa[aa.id.str.startswith(cid + " ")].iloc[0]
+        lin.append(" & ".join([cid, nome, ci(r), gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}"]))
+    for cid, bl, nome in (("S33r1-S33@P21", "cvrp", "CVRP: replica 1 $-$ original (expl.)"), ("S33r2-S33@P21", "cvrp", "CVRP: replica 2 $-$ original (expl.)"),
+                          ("S33r1-S33@P21", "tw", "CVRPTW: replica 1 $-$ original (expl.)"), ("S33r2-S33@P21", "tw", "CVRPTW: replica 2 $-$ original (expl.)")):
+        r = g(bl, cid)
+        lin.append(" & ".join(["---", nome, ci(r), gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}"]))
+    gt.escreve("tab_s32f.tex", gt.tabela(
+        "Study 32: confirmatory tests (Holm over two within each problem) and the exploratory contrasts of each replica with the original mixture (unadjusted $p$); mean paired difference in pp [95\\% CI], wins/losses "
+        "of the first-named arm, minimum detectable effect at 80\\% power.", "tab:s32f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE", lin, "llcccc"))
+
+
 def main():
     fd = RES / "etapa22_rrt_delta0.json"
     if fd.exists():
         NUM["s22_delta0"] = f"{json.loads(fd.read_text())['delta0']:g}"
-    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31):
+    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32):
         f()

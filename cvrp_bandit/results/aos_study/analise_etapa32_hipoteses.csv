@@ -1,0 +1,5 @@
+hipotese,confirmada
+H214 RP - S33r1 (CVRP) significativamente negativo (Holm m=2),True
+H215 RP - S33r2 (CVRP) significativamente negativo (Holm m=2),True
+H216 S33r1 - RP (CVRPTW) significativamente negativo (Holm m=2),False
+H217 S33r2 - RP (CVRPTW) significativamente negativo (Holm m=2),False
