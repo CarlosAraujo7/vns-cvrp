@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Study 33: the counterfactual ladder of the adaptive weights (RP) in the pool of 21 operators of the CVRP, on the 98 instances of Study 26. Each rung is a contrast between arms (pp [95\% CI]); the last column is its share of the gain of the weights over uniform selection (ratio of means [95\% bootstrap CI], exploratory). SRPi and SRPit are open-loop replays of the allocation of the weights in the other seed of the same instance (overall and per quarter of the budget); PTC learns with the weights for the first half of the budget and then freezes them.}\label{tab:s33a}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcc}
+\toprule
+Rung & $\Delta$ [CI] & Share of RP $-$ U \\
+\midrule
+A: global allocation (SRPq $-$ U) & $-$0.19 [$-$0.32, $-$0.06] & $+$0.63 [$+$0.23, $+$1.10] \\
+I: allocation per instance (SRPi $-$ SRPq) & $-$0.14 [$-$0.25, $-$0.03] & $+$0.46 [$+$0.10, $+$0.98] \\
+T: allocation per quarter (SRPit $-$ SRPi) & $+$0.01 [$-$0.09, $+$0.12] & $-$0.04 [$-$0.42, $+$0.33] \\
+F: feedback within the run (RP $-$ SRPit) & $+$0.01 [$-$0.11, $+$0.13] & $-$0.04 [$-$0.61, $+$0.31] \\
+Sum: RP $-$ U & $-$0.30 [$-$0.43, $-$0.18] & 1 \\
+Probe-then-commit: PTC $-$ U & $-$0.27 [$-$0.40, $-$0.14] & $+$0.89 [$+$0.72, $+$1.02] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,69 @@
+=== 98 instancias (38 de X_FRESH, 60 de SYN_REP); f* do PTC = 0.5; gap medio (%) por braco ===
+braco
+SRPi     1.442
+SRPit    1.455
+RP       1.467
+PTC      1.500
+Uq       1.565
+SRPq     1.580
+HG       1.597
+S65      1.602
+U        1.769
+
+=== escada (Holm m=3), metodo (Holm m=2), equivalencia e exploratorios ===
+                id  n_inst  dif_pp   ic_lo   ic_hi  vit_a  der_a  emp  p_bruto  equiv_010  mde_pp  p_holm  signif_005 conjunto
+    H218 SRPi-SRPq      98 -0.1380 -0.2487 -0.0295     59     38    1   0.0299      False  0.1578  0.0897       False      NaN
+   H219 SRPit-SRPi      98  0.0134 -0.0890  0.1171     48     49    1   0.9584       True  0.1475  1.0000       False      NaN
+     H220 RP-SRPit      98  0.0116 -0.1101  0.1297     51     47    0   0.8137      False  0.1701  1.0000       False      NaN
+        H221 PTC-U      98 -0.2692 -0.3970 -0.1393     69     29    0   0.0000      False  0.1845  0.0000        True      NaN
+      H222 SRPit-U      98 -0.3139 -0.4316 -0.1912     72     26    0   0.0000      False  0.1738  0.0000        True      NaN
+       H223 PTC-RP      98  0.0331 -0.0055  0.0733     44     45    9   0.3584       True  0.0572  0.3584       False      NaN
+         PTC-SRPit      98  0.0447 -0.0820  0.1701     51     47    0   0.6540      False  0.1817  0.6540       False      NaN
+            PTC-Uq      98 -0.0655 -0.1976  0.0696     50     48    0   0.3766      False  0.1930  0.3766       False      NaN
+          PTC-SRPq      98 -0.0799 -0.2229  0.0618     64     34    0   0.0732      False  0.2013  0.0732       False      NaN
+            SRPi-U      98 -0.3273 -0.4540 -0.2024     69     29    0   0.0000      False  0.1811  0.0000        True      NaN
+        SRPit-SRPq      98 -0.1246 -0.2214 -0.0284     62     35    1   0.0111      False  0.1404  0.0111        True      NaN
+           SRPi-Uq      98 -0.1236 -0.2498 -0.0028     52     46    0   0.2621      False  0.1759  0.2621       False      NaN
+            SRPq-U      98 -0.1893 -0.3168 -0.0595     61     37    0   0.0021      False  0.1851  0.0021        True      NaN
+              RP-U      98 -0.3023 -0.4316 -0.1755     71     27    0   0.0000      False  0.1804  0.0000        True      NaN
+           RP-SRPq      98 -0.1130 -0.2499  0.0170     60     38    0   0.0162      False  0.1901  0.0162        True      NaN
+           PTC-S65      98 -0.1018 -0.2279  0.0302     66     31    1   0.0073      False  0.1860  0.0073        True      NaN
+            PTC-HG      98 -0.0966 -0.2262  0.0393     63     35    0   0.0067      False  0.1902  0.0067        True      NaN
+ SRPi-SRPq@X_FRESH      38 -0.0861 -0.2239  0.0599     24     14    0   0.1252      False  0.2031  0.1252       False  X_FRESH
+SRPit-SRPi@X_FRESH      38 -0.0540 -0.2040  0.1049     21     17    0   0.3499      False  0.2229  0.3499       False  X_FRESH
+  RP-SRPit@X_FRESH      38 -0.0597 -0.2347  0.0907     20     18    0   0.6257      False  0.2349  0.6257       False  X_FRESH
+    PTC-RP@X_FRESH      38  0.0720  0.0094  0.1369     15     23    0   0.0461      False  0.0917  0.0461        True  X_FRESH
+     PTC-U@X_FRESH      38 -0.3640 -0.5117 -0.2202     29      9    0   0.0000      False  0.2118  0.0000        True  X_FRESH
+ SRPi-SRPq@SYN_REP      60 -0.1709 -0.3297 -0.0230     35     24    1   0.0895      False  0.2238  0.0895       False  SYN_REP
+SRPit-SRPi@SYN_REP      60  0.0561 -0.0807  0.1912     27     32    1   0.4687      False  0.1951  0.4687       False  SYN_REP
+  RP-SRPit@SYN_REP      60  0.0567 -0.1043  0.2242     31     29    0   0.9355      False  0.2348  0.9355       False  SYN_REP
+    PTC-RP@SYN_REP      60  0.0085 -0.0395  0.0614     29     22    9   0.5996       True  0.0724  0.5996       False  SYN_REP
+     PTC-U@SYN_REP      60 -0.2092 -0.3970 -0.0227     40     20    0   0.0142      False  0.2690  0.0142        True  SYN_REP
+
+=== hipoteses (pre-registro, Entrada 167) ===
+  REFUTADA    H218 SRPi - SRPq significativamente negativo (escada, Holm m=3)
+  REFUTADA    H219 SRPit - SRPi significativamente negativo (escada, Holm m=3)
+  REFUTADA    H220 RP - SRPit significativamente negativo (escada, Holm m=3)
+  CONFIRMADA  H221 PTC - U significativamente negativo (metodo, Holm m=2)
+  CONFIRMADA  H222 SRPit - U significativamente negativo (metodo, Holm m=2)
+  CONFIRMADA  H223 PTC - RP equivalente (IC90% em +-0,10 pp)
+  confirmadas: 3 de 6 (esperado no pre-registro: 2.65); Brier 0.135
+
+=== exploratorio: partes da escada (razao de medias; IC95% por bootstrap de instancias) ===
+                                              parte  estimativa  ic_lo  ic_hi
+          A: (SRPq - U) / (RP - U), alocacao global       0.626  0.230  1.096
+I: (SRPi - SRPq) / (RP - U), alocacao por instancia       0.456  0.100  0.977
+      T: (SRPit - SRPi) / (RP - U), perfil no tempo      -0.044 -0.415  0.328
+          F: (RP - SRPit) / (RP - U), realimentacao      -0.038 -0.605  0.313
+                       (PTC - U) / (RP - U), metodo       0.891  0.721  1.022
+
+=== exploratorio: distancia L1 entre o uso do RP por instancia e os pesos de SRPq (destruicao): media 0.334 [min 0.047, max 0.850]; Spearman com SRPi - SRPq -0.147 (p 0.150); com K +0.155 (p 0.127)
+
+=== exploratorio: participacao media dos destruidores no RP por quarto do orcamento ===
+ quarto    d0    d1    d2    d3    d4    d5    d6    d7    d8    d9   d10   d11
+      1 0.081 0.073 0.088 0.083 0.061 0.061 0.087 0.106 0.070 0.098 0.061 0.132
+      2 0.083 0.053 0.063 0.089 0.027 0.032 0.091 0.154 0.046 0.118 0.033 0.213
+      3 0.092 0.041 0.043 0.077 0.011 0.017 0.089 0.201 0.023 0.150 0.014 0.241
+      4 0.096 0.036 0.033 0.069 0.006 0.012 0.081 0.232 0.015 0.168 0.008 0.243
+
+=== exploratorio: o PTC congela depois de 7761 atualizacoes em media (destruicao); iteracoes medias: U 10387, RP 24411, SRPq 17924, SRPi 24371, SRPit 24353, PTC 21468

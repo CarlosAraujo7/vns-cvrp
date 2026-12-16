@@ -984,9 +984,67 @@ def estudo32():
         "of the first-named arm, minimum detectable effect at 80\\% power.", "tab:s32f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE", lin, "llcccc"))
 
 
+def estudo33():
+    """Estudo 33 (escada de contrafactuais e o metodo 'sonda e compromisso'). Entradas 167 (pre-registro) e 168 (resultados); prefixo s33."""
+    if not (RES / "analise_etapa33.csv").exists():
+        print("estudo33: sem analise_etapa33.csv, nada gerado")
+        return
+    aa = pd.read_csv(RES / "analise_etapa33.csv")
+    macros_linhas("s33", aa)
+    flags_hipoteses("s33", RES / "analise_etapa33_hipoteses.csv", 218)
+    NUM["s33_n_inst"] = str(int(aa.n_inst.iloc[0]))
+    es = pd.read_csv(RES / "analise_etapa33_escada.csv")
+    for k, (_, r) in zip(("A", "I", "T", "F", "PTC"), es.iterrows()):
+        NUM[f"s33_esc_{k}"], NUM[f"s33_esc_{k}_lo"], NUM[f"s33_esc_{k}_hi"] = gt.sgn(r.estimativa), gt.sgn(r.ic_lo), gt.sgn(r.ic_hi)
+    ex = pd.read_csv(RES / "analise_etapa33_extra.csv").iloc[0]
+    NUM["s33_dist"], NUM["s33_rho_dist"], NUM["s33_p_dist"] = f"{ex.dist_media:.2f}", gt.sgn(ex.rho_dist_ganho), f"{ex.p_dist_ganho:.2f}"
+    NUM["s33_rho_distK"], NUM["s33_p_distK"] = gt.sgn(ex.rho_dist_K), f"{ex.p_dist_K:.2f}"
+    NUM["s33_brier"] = f"{ex.brier:.3f}"
+    sel = json.loads((RES / "etapa33_selecao.json").read_text())
+    NUM["s33_f"] = f"{sel['f_estrela']:.2f}"
+    for f, g in sel["gap_ajuste"].items():
+        NUM[f"s33_cal_{f.replace('.', '')}"] = f"{g:.3f}"
+    ev = pd.read_csv(RES / "etapa33_eval.csv")
+    NUM["s33_nruns"] = milhar(len(ev))
+    NUM["s33_nruns_rp"] = milhar(len(pd.read_csv(RES / "etapa33_rp_fases.csv")))
+    NUM["s33_nruns_cal"] = milhar(len(pd.read_csv(RES / "etapa33_calibracao.csv")))
+    # iteracoes medias por braco
+    e26 = pd.read_csv(RES / "etapa26_eval.csv")
+    e30 = pd.read_csv(RES / "etapa30_eval.csv")
+    for b, src in (("U", e26[e26.braco == "s26_U"]), ("RP", e26[e26.braco == "s26_RP"]), ("SRPq", e30[e30.braco == "s30_SRPq"]),
+                   ("SRPi", ev[ev.braco == "s33_SRPi"]), ("SRPit", ev[ev.braco == "s33_SRPit"]), ("PTC", ev[ev.braco == "s33_PTC"])):
+        NUM[f"s33_it_{b}"] = milhar(int(round(src.iteracoes.mean())))
+    pf = pd.read_csv(RES / "analise_etapa33_perfil.csv").set_index("quarto")
+    tres, aband = ["d7", "d9", "d11"], ["d4", "d5", "d10"]
+    NUM["s33_perf_tres_q1"], NUM["s33_perf_tres_q4"] = f"{100 * pf.loc[1, tres].sum():.0f}", f"{100 * pf.loc[4, tres].sum():.0f}"
+    NUM["s33_perf_ab_q1"], NUM["s33_perf_ab_q4"] = f"{100 * pf.loc[1, aband].sum():.0f}", f"{100 * pf.loc[4, aband].sum():.0f}"
+    # tabelas
+    g = lambda s: aa[aa.id.str.replace(r"^H\d+ ", "", regex=True) == s].iloc[0]  # noqa: E731
+    ci = lambda r: f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]"  # noqa: E731
+    lin = []
+    for rot, cid, k in (("A: global allocation (SRPq $-$ U)", "SRPq-U", "A"), ("I: allocation per instance (SRPi $-$ SRPq)", "SRPi-SRPq", "I"),
+                        ("T: allocation per quarter (SRPit $-$ SRPi)", "SRPit-SRPi", "T"), ("F: feedback within the run (RP $-$ SRPit)", "RP-SRPit", "F"),
+                        ("Sum: RP $-$ U", "RP-U", None), ("Probe-then-commit: PTC $-$ U", "PTC-U", "PTC")):
+        r = g(cid)
+        frac = "1" if k is None else f"{NUM['s33_esc_' + k]} [{NUM['s33_esc_' + k + '_lo']}, {NUM['s33_esc_' + k + '_hi']}]"
+        lin.append(" & ".join([rot, ci(r), frac]))
+    gt.escreve("tab_s33a.tex", gt.tabela(
+        "Study 33: the counterfactual ladder of the adaptive weights (RP) in the pool of 21 operators of the CVRP, on the 98 instances of Study 26. Each rung is a contrast between arms (pp [95\\% CI]); the last "
+        "column is its share of the gain of the weights over uniform selection (ratio of means [95\\% bootstrap CI], exploratory). SRPi and SRPit are open-loop replays of the allocation of the weights in the other "
+        "seed of the same instance (overall and per quarter of the budget); PTC learns with the weights for the first half of the budget and then freezes them.",
+        "tab:s33a", r"Rung & $\Delta$ [CI] & Share of RP $-$ U", lin, "lcc"))
+    lin = []
+    for h, nome in (("H218", "SRPi $-$ SRPq"), ("H219", "SRPit $-$ SRPi"), ("H220", "RP $-$ SRPit"), ("H221", "PTC $-$ U"), ("H222", "SRPit $-$ U"), ("H223", "PTC $-$ RP (equivalence)")):
+        r = aa[aa.id.str.startswith(h + " ")].iloc[0]
+        lin.append(" & ".join([h, nome, ci(r), gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}", "yes" if r.equiv_010 else "no"]))
+    gt.escreve("tab_s33f.tex", gt.tabela(
+        "Study 33: confirmatory tests (ladder, Holm over three; method, Holm over two; H223 equivalence within $\\pm0.10$~pp by the 90\\% CI); mean paired difference in pp [95\\% CI], wins/losses of the "
+        "first-named arm, minimum detectable effect at 80\\% power.", "tab:s33f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE & Eq.", lin, "llccccc"))
+
+
 def main():
     fd = RES / "etapa22_rrt_delta0.json"
     if fd.exists():
         NUM["s22_delta0"] = f"{json.loads(fd.read_text())['delta0']:g}"
-    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32):
+    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32, estudo33):
         f()

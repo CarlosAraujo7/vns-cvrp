@@ -343,6 +343,18 @@ def main():
         print(f"U24 (Estudo 32): no CVRP os pesos vencem as duas misturas reajustadas e nenhuma mistura vence a uniforme; no CVRPTW nenhuma replica vence os pesos e ambas sao piores que a original: {ok24}")
         if not ok24:
             falhas.append("U24")
+    d33 = ler("analise_etapa33.csv")
+    if d33 is not None:
+        # U25 (Estudo 33, escada): nenhuma parte da escada e significativa depois de Holm (H218-H220); o PTC e o SRPit vencem a uniforme (H221, H222); o PTC e equivalente ao RP (H223);
+        # a mistura por instancia (SRPi) nao e significativamente pior que o RP
+        h = lambda i: d33[d33.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        e = lambda s: d33[d33.id == s].iloc[0]  # noqa: E731
+        ok25 = bool(all(not h(i).signif_005 for i in ("H218", "H219", "H220")) and all(h(i).dif_pp < 0 and h(i).p_holm < 0.05 for i in ("H221", "H222"))
+                    and bool(h("H223").equiv_010) and not (h("H220").dif_pp < 0 and h("H220").p_holm < 0.05) and h("H220").ic_lo < 0 < h("H220").ic_hi
+                    and e("SRPi-U").dif_pp < e("RP-U").dif_pp + 0.1)
+        print(f"U25 (Estudo 33): nenhuma parte da escada e significativa depois de Holm; PTC e SRPit vencem a uniforme; o PTC e equivalente ao RP; a realimentacao (RP - SRPit) tem IC com o zero: {ok25}")
+        if not ok25:
+            falhas.append("U25")
     d22 = ler("analise_etapa22.csv")
     if d22 is not None:
         # U14 (Estudo 22, implantacao do conjunto de 21 operadores): nenhum dos dez contrastes primarios e secundarios (RP - U e RP - S* em cinco regimes) e significativamente negativo

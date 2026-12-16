@@ -1396,6 +1396,35 @@ def verifica_s32(num):
     return nm, nc
 
 
+def verifica_s33(num):
+    """Estudo 33: recomputa, so com a biblioteca padrao, a diferenca media, as vitorias, as derrotas e n de todos os contrastes de analise_etapa33.csv (inclusive por conjunto) direto dos CSV brutos
+    (bracos U, Uq, RP, S65, HG do Estudo 26, SRPq do Estudo 30 e SRPi, SRPit, PTC do Estudo 33) e confere que as 196 execucoes do RP repetidas sao identicas as do Estudo 26."""
+    nm = nc = 0
+    an = RES / "analise_etapa33.csv"
+    if not an.exists():
+        return nm, nc
+    por, cj = defaultdict(list), {}
+    _le_gaps("etapa26_eval.csv", lambda b: True, lambda b: b[len("s26_"):], por, cj)
+    _le_gaps("etapa30_eval.csv", lambda b: b == "s30_SRPq", lambda b: "SRPq", por, cj)
+    _le_gaps("etapa33_eval.csv", lambda b: True, lambda b: b[len("s33_"):], por, cj)
+    med = {k: statistics.fmean(v) for k, v in por.items()}
+    rots = {"U", "Uq", "RP", "S65", "HG", "SRPq", "SRPi", "SRPit", "PTC"}
+    uni = sorted(i for i in cj if all((a, i) in med for a in rots))
+    for r in csv.DictReader(open(an, encoding="utf-8")):
+        sub = [i for i in uni if not r.get("conjunto") or r["conjunto"] in ("", "nan") or cj[i] == r["conjunto"]]
+        dif = [med[(r["a"], i)] - med[(r["b"], i)] for i in sub]
+        dif = [0.0 if abs(x) < 1e-9 else x for x in dif]
+        _confere_linha("analise_etapa33.csv", r, len(sub), dif, problemas)
+        nc += 1
+    ref = {(r["instancia"], r["seed"]): r for r in csv.DictReader(open(RES / "etapa26_eval.csv", encoding="utf-8")) if r["braco"] == "s26_RP"}
+    for r in csv.DictReader(open(RES / "etapa33_rp_fases.csv", encoding="utf-8")):
+        o = ref[(r["instancia"], r["seed"])]
+        if any(r[c] != o[c] for c in ("custo", "iteracoes", "uso_d", "uso_r", "score_d", "score_r", "calls_d", "calls_r")):
+            problemas.append(f"etapa33_rp_fases.csv {r['instancia']} {r['seed']}: difere do Estudo 26")
+        nm += 1
+    return nm, nc
+
+
 def verifica_gaps(eval_csv, analise_csv, num, prefixo, braco_de_chave, extra_csvs=()):
     """Estudos 8-10: recomputa, so com a biblioteca padrao, a media de gap de cada braco (macros `<prefixo>_gap_*`) e a
     diferenca media, vitorias e derrotas de todos os contrastes do CSV de analise, direto do CSV bruto (media das seeds por
@@ -1636,6 +1665,11 @@ def main():
     cont += n32c
     if n32m or n32c:
         print(f"(2c) Estudo 32 (replicas do ajustador da mistura): {n32m} medias e {n32c} contrastes conferidos")
+    n33m, n33c = verifica_s33(num)
+    outros += n33m
+    cont += n33c
+    if n33m or n33c:
+        print(f"(2c) Estudo 33 (escada de contrafactuais): {n33c} contrastes conferidos e {n33m} execucoes do RP repetidas identicas as do Estudo 26")
     print(f"(2) contrastes: {cont} conferidos (diferenca media, vitorias, derrotas)")
     print(f"execucoes lidas no total: {tot}")
     (RES / "verificacao_independente.json").write_text(json.dumps(

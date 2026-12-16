@@ -1,0 +1,7 @@
+hipotese,confirmada
+"H218 SRPi - SRPq significativamente negativo (escada, Holm m=3)",False
+"H219 SRPit - SRPi significativamente negativo (escada, Holm m=3)",False
+"H220 RP - SRPit significativamente negativo (escada, Holm m=3)",False
+"H221 PTC - U significativamente negativo (metodo, Holm m=2)",True
+"H222 SRPit - U significativamente negativo (metodo, Holm m=2)",True
+"H223 PTC - RP equivalente (IC90% em +-0,10 pp)",True
