@@ -1311,6 +1311,53 @@ def verifica_s30(num):
     return nm, nc
 
 
+def verifica_s31(num):
+    """Estudo 31: recomputa, so com a biblioteca padrao, as medias dos macros `s31_gap_*` e a diferenca media, as vitorias, as derrotas e n de todos os contrastes de analise_etapa31.csv (inclusive as
+    diferencas em diferencas e os contrastes por conjunto de instancias), direto dos CSV brutos (media das seeds viaveis por instancia). Bracos do conjunto clonado ('@C'): U, RP e S33 do Estudo 31; de P7
+    ('@P7'): U e RP do Estudo 9 e S33 do Estudo 12 (as mesmas instancias e seeds)."""
+    nm = nc = 0
+    an = RES / "analise_etapa31.csv"
+    if not an.exists():
+        return nm, nc
+    por, cj = defaultdict(list), {}
+    for arq, br in (("etapa9_eval.csv", {"s9_U": "U@P7", "s9_RP": "RP@P7"}), ("etapa12_eval.csv", {"s12_static": "S33@P7"})):
+        _le_gaps(arq, lambda b, br=br: b in br, lambda b, br=br: br[b], por, cj)
+    _le_gaps("etapa31_eval.csv", lambda b: True, lambda b: f"{b[len('s31_'):]}@C", por, cj)
+    med = {k: statistics.fmean(v) for k, v in por.items()}
+    rots = {rot for (rot, _i) in med}
+    por_r = defaultdict(set)
+    for (rot, i) in med:
+        por_r[rot].add(i)
+    uni = sorted(set.intersection(*(por_r[r] for r in rots)))
+    for r in csv.DictReader(open(an, encoding="utf-8")):
+        id_ = re.sub(r"^H\d+ ", "", r["id"])
+        m = re.fullmatch(r"([A-Za-z0-9]+@[A-Za-z0-9]+)-([A-Za-z0-9]+@[A-Za-z0-9]+)(?:@(X|SYN_VAL))?", id_)
+        if m:
+            a, b, sub = m.groups()
+            inst = uni if sub is None else [i for i in uni if cj[i] == sub]
+            pos, neg = [(a, 1)], [(b, 1)]
+        else:
+            ex = _expr_contraste(r["id"], "31")
+            if ex is None:
+                problemas.append(f"analise_etapa31.csv: identificador nao reconhecido {r['id']}")
+                continue
+            pos, neg, _conj = ex
+            inst = uni
+        if any(rot not in rots for rot, _s in pos + neg):
+            problemas.append(f"analise_etapa31.csv {r['id']}: braco ausente nos dados brutos")
+            continue
+        dif = [sum(s * med[(rot, i)] for rot, s in pos) - sum(s * med[(rot, i)] for rot, s in neg) for i in inst]
+        dif = [0.0 if abs(x) < 1e-9 else x for x in dif]
+        _confere_linha("analise_etapa31.csv", r, len(inst), dif, problemas)
+        nc += 1
+    for chave, valor in num.items():
+        if chave.startswith("s31_gap_"):
+            pool, arm = chave[len("s31_gap_"):].split("_", 1)
+            if f"{arm}@{pool}" in rots:
+                nm += confere(chave, valor, statistics.fmean([med[(f"{arm}@{pool}", i)] for i in uni]), 3)
+    return nm, nc
+
+
 def verifica_gaps(eval_csv, analise_csv, num, prefixo, braco_de_chave, extra_csvs=()):
     """Estudos 8-10: recomputa, so com a biblioteca padrao, a media de gap de cada braco (macros `<prefixo>_gap_*`) e a
     diferenca media, vitorias e derrotas de todos os contrastes do CSV de analise, direto do CSV bruto (media das seeds por
@@ -1541,6 +1588,11 @@ def main():
     cont += n30c
     if n30m or n30c:
         print(f"(2c) Estudo 30 (o que os pesos adaptativos acrescentam a uma faixa de remocao calibrada): {n30m} medias e {n30c} contrastes conferidos")
+    n31m, n31c = verifica_s31(num)
+    outros += n31m
+    cont += n31c
+    if n31m or n31c:
+        print(f"(2c) Estudo 31 (clonagem de operadores): {n31m} medias e {n31c} contrastes conferidos")
     print(f"(2) contrastes: {cont} conferidos (diferenca media, vitorias, derrotas)")
     print(f"execucoes lidas no total: {tot}")
     (RES / "verificacao_independente.json").write_text(json.dumps(

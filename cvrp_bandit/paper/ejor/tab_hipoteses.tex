@@ -251,5 +251,14 @@ H201 & The tuned adaptive weights are significantly better than the adaptive wei
 H202 & The tuned HG-UCB is significantly better than uniform selection (secondary, Holm over three) (25\%). & Not confirmed (the default configuration won the tuning): \num{s29d_H202}~pp \num{s29ci_H202} (adjusted $p=\num{s29p_H202}$). \\
 H203 & The tuned HG-UCB is significantly better than the static mixture tuned with 33 evaluations (secondary) (3\%). & Not confirmed (significantly worse): \num{s29d_H203}~pp \num{s29ci_H203} (adjusted $p<10^{-4}$). \\
 H204 & The tuned HG-UCB is significantly better than HG-UCB as configured in Study 16 (secondary) (30\%). & Not confirmed: the default configuration was the best of the 33, so the arm is the same (difference zero by construction). \\
+H205 & The adaptive weights (default removal size, which won the calibration) are significantly better than uniform selection with the removal size scaled (primary, Holm over three) (45\%). & Not confirmed: \num{s30d_H205}~pp \num{s30ci_H205} (adjusted $p=\num{s30p_H205}$). \\
+H206 & The adaptive weights with the calibrated removal size are significantly better than the default weights (primary) (40\%). & Not confirmed: the default scale won the calibration, so the arm is the same (difference zero by construction). \\
+H207 & The adaptive weights are significantly better than the static replay of their mean allocation (primary) (65\%). & Confirmed (at the limit): \num{s30d_H207}~pp \num{s30ci_H207} (adjusted $p=\num{s30p_H207}$). \\
+H208 & The static replay of the mean allocation is significantly better than uniform selection with the removal size scaled (secondary, Holm over two) (35\%). & Not confirmed: \num{s30d_H208}~pp \num{s30ci_H208} (adjusted $p=\num{s30p_H208}$). \\
+H209 & The Spearman correlation of the advantage of the weights over uniform selection with the scaled removal size with the number of routes is significantly negative (secondary) (35\%). & Not confirmed: $\rho=\num{s30_rho_H209}$ (adjusted $p=\num{s30p_H209}$). \\
+H210 & The static mixture tuned with 33 evaluations over the pool with every operator tripled is equivalent (90\% interval within $\pm0.10$~pp) to the mixture over seven operators (40\%). & Not confirmed (significantly worse with the clones): \num{s31d_H210}~pp \num{s31ci_H210} (adjusted $p=\num{s31p_H210}$). \\
+H211 & The adaptive weights over the cloned pool are equivalent to the weights over seven operators (40\%). & Confirmed: \num{s31d_H211}~pp \num{s31ci_H211}. \\
+H212 & The tuned mixture over the cloned pool is significantly better than uniform selection over it (55\%). & Confirmed: \num{s31d_H212}~pp \num{s31ci_H212} (adjusted $p=\num{s31p_H212}$). \\
+H213 & The adaptive weights and the tuned mixture are equivalent over the cloned pool (35\%). & Not confirmed (the weights are better): \num{s31d_H213}~pp \num{s31ci_H213} (adjusted $p=\num{s31p_H213}$). \\
 \end{longtable}
 \end{center}

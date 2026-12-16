@@ -307,6 +307,30 @@ def main():
         print(f"U21 (Estudo 29): no CVRPTW com 21 operadores a mistura ajustada vence os pesos adaptativos ajustados (H199) e o HG-UCB (H203), e nenhum dos dois vence a uniforme (H200, H202): {ok21}")
         if not ok21:
             falhas.append("U21")
+    d30 = ler("analise_etapa30.csv")
+    if d30 is not None:
+        # U22 (Estudo 30, o que os pesos adaptativos acrescentam a uma faixa de remocao calibrada, CVRP com 21 operadores): os pesos nao superam significativamente a uniforme com a escala de q (H205),
+        # superam a repeticao estatica da sua alocacao media (H207, no limite), a alocacao media nao acrescenta nada a escala (H208) e a correlacao do que o RP acrescenta com o numero de rotas nao e
+        # significativa (H209); e a moderacao do ganho pelo numero de rotas existe na escala sozinha (Uq - U) e no RP - U e nao no RP - Uq (exploratorio pos hoc)
+        h = lambda i: d30[d30.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        ex30 = ler("analise_etapa30_expl.csv")
+        e = lambda c: ex30[ex30.contraste == c].iloc[0]  # noqa: E731
+        ok22 = bool(not (h("H205").dif_pp < 0 and h("H205").p_holm < 0.05) and h("H207").dif_pp < 0 and h("H207").p_holm < 0.05
+                    and not (h("H208").dif_pp < 0 and h("H208").p_holm < 0.05) and h("H209").p_holm >= 0.05
+                    and all(e(c).rho_K < 0 and e(c).p_K < 0.05 for c in ("RP - U", "Uq - U", "SRPq - U")) and all(e(c).p_K >= 0.05 for c in ("RP - Uq", "SRPq - Uq", "RP - SRPq")))
+        print(f"U22 (Estudo 30): com a escala de q os pesos nao superam a uniforme (H205), superam a repeticao estatica (H207) e a moderacao por K esta na escala (Uq - U) e nao no que o RP acrescenta: {ok22}")
+        if not ok22:
+            falhas.append("U22")
+    d31 = ler("analise_etapa31.csv")
+    if d31 is not None:
+        # U23 (Estudo 31, clonagem de operadores, CVRP): com cada operador triplicado a mistura ajustada piora de forma significativa (H210: dif > 0 e p ajustado < 0,05), os pesos adaptativos nao mudam
+        # (H211 equivalente), a mistura ainda vence a uniforme (H212) e os pesos vencem a mistura clonada (H213: dif < 0 e p ajustado < 0,05)
+        h = lambda i: d31[d31.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        ok23 = bool(h("H210").dif_pp > 0 and h("H210").p_holm < 0.05 and bool(h("H211").equiv_010) and h("H212").dif_pp < 0 and h("H212").p_holm < 0.05
+                    and h("H213").dif_pp < 0 and h("H213").p_holm < 0.05)
+        print(f"U23 (Estudo 31): com os operadores clonados a mistura ajustada piora (H210), os pesos nao mudam (H211), a mistura ainda vence a uniforme (H212) e os pesos vencem a mistura clonada (H213): {ok23}")
+        if not ok23:
+            falhas.append("U23")
     d22 = ler("analise_etapa22.csv")
     if d22 is not None:
         # U14 (Estudo 22, implantacao do conjunto de 21 operadores): nenhum dos dez contrastes primarios e secundarios (RP - U e RP - S* em cinco regimes) e significativamente negativo

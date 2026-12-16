@@ -801,10 +801,15 @@ def estudo30():
     NUM["s30_cstar_uq"] = f"{esc['c_estrela_Uq_estudo23']:g}"
     for c, g in esc["gap_ajuste_RPq"].items():
         NUM[f"s30_cal_{c.replace('.', 'p')}"] = f"{g:.3f}"
+    gs = sorted(esc["gap_ajuste_RPq"].values())
+    NUM["s30_cal_margem"] = f"{gs[1] - gs[0]:.2f}"                     # margem do vencedor da calibracao sobre o segundo
     for a in t.columns:
         NUM[f"s30_gap_{a}"], NUM[f"s30_g2_{a}"] = f"{t[a].mean():.3f}", gt.f2(t[a].mean())
     aa = pd.read_csv(RES / "analise_etapa30.csv")
     macros_linhas("s30", aa)
+    for k in [k for k, v in NUM.items() if k.startswith("s30") and "nan" in str(v)]:   # a correlacao (H209) nao tem IC95%: sem macro de IC
+        del NUM[k]
+    NUM["s30_rho_H209"] = f"{aa[aa.id.str.startswith('H209 ')].iloc[0].dif_pp:+.2f}"     # para usar dentro de $...$
     flags_hipoteses("s30", RES / "analise_etapa30_hipoteses.csv", 205)
     rz = pd.read_csv(RES / "analise_etapa30_razoes.csv")
     for i, r in rz.iterrows():
@@ -822,31 +827,103 @@ def estudo30():
              ("S65", "Static mixture, 65 evaluations"), ("HG", "HG-UCB")]
     lin = []
     for a, nome in nomes:
-        if a not in t.columns:
+        if a not in t.columns or (a == "RPq" and esc["c_estrela"] == 1.0):   # com c* = 1 a coluna RPq e copia de RP: uma linha so
             continue
         dU, dQ = t[a] - t["U"], t[a] - t["Uq"]
         lin.append(" & ".join([nome, f"{t[a].mean():.2f}", "---" if a == "U" else gt.sgn(dU.mean()), "---" if a == "U" else f"{int((dU < -1e-9).sum())}/{int((dU > 1e-9).sum())}",
                                "---" if a == "Uq" else gt.sgn(dQ.mean())]))
+    nota_c = ("The removal-size scale that won the calibration of the adaptive weights is " + f"{esc['c_estrela']:g}" + " (the default), so the calibrated weights (RPq) are the default weights (RP) and the two arms are one row. "
+              if esc["c_estrela"] == 1.0 else "")
     gt.escreve("tab_s30a.tex", gt.tabela(
         "Study 30: mean gap (\\%) on the 98 new instances in the pool of 21 operators of the ALNS of the CVRP; difference from uniform selection (pp, descriptive) with wins/losses, and difference from uniform "
-        "selection with the removal size scaled (Uq).", "tab:s30a", r"Arm & Gap (\%) & $\Delta$ vs.\ uniform & W/L & $\Delta$ vs.\ Uq", lin, "lcccc"))
-    rot = [("H205", "Primary", "RPq $-$ Uq"), ("H206", "Primary", "RPq $-$ RP"), ("H207", "Primary", "RPq $-$ SRPq"), ("H208", "Secondary", "SRPq $-$ Uq"),
-           ("H209", "Secondary", "Spearman correlation of RPq $-$ Uq with the number of routes")]
+        "selection with the removal size scaled (Uq). " + nota_c.strip(), "tab:s30a", r"Arm & Gap (\%) & $\Delta$ vs.\ uniform & W/L & $\Delta$ vs.\ Uq", lin, "lcccc"))
+    rot = [("H205", "RPq $-$ Uq"), ("H206", "RPq $-$ RP"), ("H207", "RPq $-$ SRPq"), ("H208", "SRPq $-$ Uq"), ("H209", "Spearman correlation of RPq $-$ Uq with the number of routes")]
     lin = []
-    for cid, g, nome in rot:
+    for cid, nome in rot:
         r = aa[aa.id.str.startswith(cid + " ")].iloc[0]
         if cid == "H209":
-            lin.append(" & ".join([g, nome, f"$\\rho={gt.sgn(r.dif_pp)}$", gt.padj(r.p_holm), "---", "---"]))
+            lin.append(" & ".join([cid, nome, f"$\\rho={r.dif_pp:+.2f}$", gt.padj(r.p_holm), "---", "---"]))
+        elif cid == "H206" and esc["c_estrela"] == 1.0:
+            lin.append(" & ".join([cid, nome, "0 (same arm)", "---", "---", "---"]))
         else:
-            lin.append(" & ".join([g, nome, f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]", gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}"]))
+            lin.append(" & ".join([cid, nome, f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]", gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}"]))
     gt.escreve("tab_s30f.tex", gt.tabela(
-        "Study 30: confirmatory tests (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over three (primary) or two (secondary); wins/losses of the first-named arm; MDE: minimum detectable effect at 80\\% power).",
-        "tab:s30f", r"Test & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE", lin, "llcccc"))
+        "Study 30: confirmatory tests (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over three (H205 to H207) or two (H208, H209); wins/losses of the first-named arm; MDE: minimum detectable effect "
+        "at 80\\% power). " + nota_c.strip(), "tab:s30f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE", lin, "llcccc"))
+    f_x = RES / "analise_etapa30_expl.csv"
+    if f_x.exists():
+        # exploratorio pos hoc (Entrada 162): moderacao pelo numero de rotas K dos ganhos de cada braco
+        for _, r in pd.read_csv(f_x).iterrows():
+            k = r.contraste.replace(" - ", "_")
+            NUM[f"s30_rhoK_{k}"], NUM[f"s30_pK_{k}"] = gt.sgn(r.rho_K), gt.padj(r.p_K)
+            NUM[f"s30_rhoKn_{k}"], NUM[f"s30_pKn_{k}"] = gt.sgn(r.rho_K_dado_n), gt.padj(r.p_K_dado_n)
+    f_sel = RES / "etapa30_srpq_pesos.json"
+    if f_sel.exists():
+        w = json.loads(f_sel.read_text())
+        NUM["s30_w_d_max"], NUM["s30_w_d_min"] = f"{max(w['pesos_d']):.3f}", f"{min(w['pesos_d']):.3f}"
+    uso_rp = uso.loc["RP", "uso_d"].split("|") if "uso_d" in uso.columns else []
+    if uso_rp:
+        NUM["s30_rp_d_max"] = f"{max(float(x) for x in uso_rp):.3f}"
+
+
+def estudo31():
+    if not (RES / "analise_etapa31.csv").exists():
+        print("estudo31: sem analise_etapa31.csv, nada gerado")
+        return
+    import analisar_etapa31 as a31
+    t = piv(a31.ler31())
+    NUM["s31_nruns"] = milhar(len(pd.read_csv(RES / "etapa31_eval.csv")))
+    NUM["s31_nruns_tune"] = milhar(len(pd.read_csv(RES / "etapa31_ajuste_static.csv")))
+    NUM["s31_n_inst"] = str(len(t))
+    for a in t.columns:
+        arm, pool = a.split("@")
+        NUM[f"s31_gap_{pool}_{arm}"], NUM[f"s31_g2_{pool}_{arm}"] = f"{t[a].mean():.3f}", gt.f2(t[a].mean())
+    aa = pd.read_csv(RES / "analise_etapa31.csv")
+    macros_linhas("s31", aa)
+    flags_hipoteses("s31", RES / "analise_etapa31_hipoteses.csv", 210)
+    tr = json.loads((RES / "etapa31_selecao.json").read_text())["trajetoria"]
+    NUM["s31_es_gap0"], NUM["s31_es_gap_fim"] = f"{tr[0]['gap_ajuste']:.3f}", f"{tr[-1]['gap_ajuste']:.3f}"
+    uso = pd.read_csv(RES / "analise_etapa31_uso.csv").set_index("braco")
+    for b in uso.index:
+        arm = b.split("@")[0]
+        NUM[f"s31_it_{arm}"] = milhar(int(round(uso.loc[b, "iteracoes"])))
+        for i, x in enumerate(str(uso.loc[b, "classe_d"]).split("|")):
+            NUM[f"s31_cd{i + 1}_{arm}"] = x
+        for i, x in enumerate(str(uso.loc[b, "classe_r"]).split("|")):
+            NUM[f"s31_cr{i + 1}_{arm}"] = x
+        NUM[f"s31_copia_max_{arm}"], NUM[f"s31_copia_min_{arm}"] = f"{uso.loc[b, 'copia_d_max']:.3f}", f"{uso.loc[b, 'copia_d_min']:.3f}"
+    for arm in ("RP", "S33"):
+        NUM[f"s31_it_ratio_{arm}"] = f"{uso.loc[arm + '@C', 'iteracoes'] / uso.loc['U@C', 'iteracoes']:.2f}"
+    NUM["s31_frac_folga"] = f"{(t['S33@C'] - t['U@C']).mean() / (t['S33@P7'] - t['U@P7']).mean():.2f}"
+    # decomposicao aproximada (Entrada 163): RP - S33 em P7, com as copias e com 21 operadores distintos (Estudo 21, as mesmas 51 instancias)
+    t21 = piv(dados21())
+    d7, dC, dD = (t["RP@P7"] - t["S33@P7"]).mean(), (t["RP@C"] - t["S33@C"]).mean(), (t21["RP@P21"] - t21["S33@P21"]).mean()
+    NUM["s31_dif_P7"], NUM["s31_dif_C"], NUM["s31_dif_P21"] = gt.sgn(d7), gt.sgn(dC), gt.sgn(dD)
+    NUM["s31_dec_clone"], NUM["s31_dec_dist"], NUM["s31_dec_frac"] = f"{d7 - dC:.2f}", f"{d7 - dD:.2f}", f"{(d7 - dC) / (d7 - dD):.2f}"
+    NUM["s31_n_inst_21"] = str(len(t21))
+    get = lambda s: aa[aa.id.str.replace(r"^H\d+ ", "", regex=True) == s].iloc[0]  # noqa: E731
+    ci = lambda r: f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]"  # noqa: E731
+    lin = []
+    for arm, nome, cid in (("U", "Uniform selection (control)", "U@C-U@P7"), ("RP", "Adaptive weights", "RP@C-RP@P7"), ("S33", "Static mixture, 33 evaluations", "S33@C-S33@P7")):
+        r = get(cid)
+        lin.append(" & ".join([nome, f"{t[arm + '@P7'].mean():.2f}", f"{t[arm + '@C'].mean():.2f}", ci(r), f"{int(r.vit_a)}/{int(r.der_a)}"]))
+    gt.escreve("tab_s31a.tex", gt.tabela(
+        "Study 31: mean gap (\\%) on the 51 instances with the seven operators of Studies 9 and 12 and with every operator tripled (21 operators of equal quality), and the difference (cloned minus seven, pp [95\\% CI]) "
+        "with wins/losses of the cloned pool.", "tab:s31a", r"Arm & 7 operators (\%) & 21 clones (\%) & $\Delta$ clones $-$ 7 operators [CI] & W/L", lin, "lcccc"))
+    rot = [("H210", "S33 clones $-$ S33 seven", True), ("H211", "RP clones $-$ RP seven", True), ("H212", "S33 clones $-$ U clones", False), ("H213", "RP clones $-$ S33 clones", True)]
+    lin = []
+    for cid, nome, eq in rot:
+        r = aa[aa.id.str.startswith(cid + " ")].iloc[0]
+        lin.append(" & ".join([cid, nome, ci(r), gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}", ("yes" if bool(r.equiv_010) else "no") if eq else "---"]))
+    gt.escreve("tab_s31f.tex", gt.tabela(
+        "Study 31: confirmatory tests (mean paired difference in pp [95\\% CI]; $p$: Wilcoxon test of a difference, Holm-adjusted over four; wins/losses of the first-named arm; MDE: minimum detectable effect at 80\\% power; "
+        "Eq.: the 90\\% interval of the mean difference lies within $\\pm0.10$ pp, the criterion of the pre-registered equivalence hypotheses H210, H211 and H213).",
+        "tab:s31f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE & Eq.", lin, "llcccc" + "c"))
 
 
 def main():
     fd = RES / "etapa22_rrt_delta0.json"
     if fd.exists():
         NUM["s22_delta0"] = f"{json.loads(fd.read_text())['delta0']:g}"
-    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30):
+    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31):
         f()

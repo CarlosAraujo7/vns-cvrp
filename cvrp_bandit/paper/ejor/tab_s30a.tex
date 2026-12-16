@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Study 30: mean gap (\%) on the 98 new instances in the pool of 21 operators of the ALNS of the CVRP; difference from uniform selection (pp, descriptive) with wins/losses, and difference from uniform selection with the removal size scaled (Uq). The removal-size scale that won the calibration of the adaptive weights is 1 (the default), so the calibrated weights (RPq) are the default weights (RP) and the two arms are one row.}\label{tab:s30a}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+Arm & Gap (\%) & $\Delta$ vs.\ uniform & W/L & $\Delta$ vs.\ Uq \\
+\midrule
+Uniform selection & 1.77 & --- & --- & $+$0.20 \\
+Uniform, removal size scaled & 1.57 & $-$0.20 & 65/32 & --- \\
+Adaptive weights & 1.47 & $-$0.30 & 71/27 & $-$0.10 \\
+Static replay of RPq usage & 1.58 & $-$0.19 & 61/37 & $+$0.01 \\
+Static mixture, 65 evaluations & 1.60 & $-$0.17 & 56/42 & $+$0.04 \\
+HG-UCB & 1.60 & $-$0.17 & 57/40 & $+$0.03 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
