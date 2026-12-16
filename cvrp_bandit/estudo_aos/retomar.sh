@@ -13,7 +13,8 @@ for f in $R/etapa21_ajuste_static_P12.csv $R/etapa21_ajuste_RP_P12.csv $R/etapa2
          $R/etapa22_eval_longabc.csv $R/etapa22_eval_longx.csv $R/etapa26_eval.csv $R/etapa27_eval.csv $R/etapa28_ajuste_static.csv $R/etapa28_validacao.csv $R/etapa28_eval.csv $R/etapa24_eval_P21.csv $R/etapa25_eval_acc.csv $R/etapa25_eval_short.csv \
          $R/etapa29_ajuste_RP.csv $R/etapa29_ajuste_HG.csv $R/etapa29_validacao.csv $R/etapa29_eval.csv \
          $R/etapa30_calibracao_q.csv $R/etapa30_validacao.csv $R/etapa30_eval.csv $R/etapa31_ajuste_static.csv $R/etapa31_eval.csv \
-         $R/etapa32_ajuste_cvrp_r1.csv $R/etapa32_ajuste_cvrp_r2.csv $R/etapa32_eval_cvrp.csv $R/etapa32_ajuste_tw_r1.csv $R/etapa32_ajuste_tw_r2.csv $R/etapa32_eval_tw.csv; do
+         $R/etapa32_ajuste_cvrp_r1.csv $R/etapa32_ajuste_cvrp_r2.csv $R/etapa32_eval_cvrp.csv $R/etapa32_ajuste_tw_r1.csv $R/etapa32_ajuste_tw_r2.csv $R/etapa32_eval_tw.csv \
+         $R/etapa33_rp_fases.csv $R/etapa33_calibracao.csv $R/etapa33_eval.csv; do
   if [ -f "$f" ]; then $PY estudo_aos/verifica_csv.py "$f" || echo "(a verificacao de $f falhou)"; fi
 done
 echo "estado do ES de P12:"; cat $R/etapa21_ajuste_static_P12_estado.json 2>/dev/null; echo
@@ -37,6 +38,7 @@ lanca fila_29.sh etapa29_fila_log.txt "FILA 29 CONCLUIDA"
 lanca fila_30.sh etapa30_fila_log.txt "FILA 30 CONCLUIDA"
 lanca fila_31.sh etapa31_fila_log.txt "FILA 31 CONCLUIDA"
 lanca fila_32.sh etapa32_fila_log.txt "FILA 32 CONCLUIDA"
+lanca fila_33.sh etapa33_fila_log.txt "FILA 33 CONCLUIDA"
 sleep 5
 pgrep -af "estudo_aos/fila_[23][0-9]" | cut -c1-70
 date +%H:%M:%S
