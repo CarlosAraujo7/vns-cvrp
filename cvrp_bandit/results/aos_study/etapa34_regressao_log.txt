@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (6 execucoes do Estudo 26 reproduzidas com as especificacoes do Estudo 34)
