@@ -1,0 +1,8 @@
+cvrp replica 1: gap de ajuste do incumbente 0.7358
+cvrp replica 2: gap de ajuste do incumbente 0.6996
+cvrp replica 1: gap de ajuste do incumbente 0.7358
+cvrp replica 2: gap de ajuste do incumbente 0.6996
+cvrp replica 1: gap de ajuste do incumbente 0.7358
+cvrp replica 2: gap de ajuste do incumbente 0.6996
+tw replica 1: gap de ajuste do incumbente 0.5257
+tw replica 2: gap de ajuste do incumbente 0.6654

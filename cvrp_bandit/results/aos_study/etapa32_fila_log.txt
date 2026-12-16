@@ -1,0 +1,12 @@
+[01:59:03] FILA 32 INICIADA
+[01:59:03] ajuste cvrp replica 1
+[03:28:52] ajuste cvrp replica 2
+[04:22:52] avaliacao cvrp
+[02:03:51] FILA 32 INICIADA
+[02:03:51] ajuste cvrp replica 1
+[02:04:12] ajuste cvrp replica 2
+[02:04:34] avaliacao cvrp
+[02:44:05] ajuste tw replica 1
+[03:26:50] ajuste tw replica 2
+[04:09:20] avaliacao tw
+FILA 32 CONCLUIDA

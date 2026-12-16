@@ -1,0 +1,10 @@
+eval Estudo 32 (CVRP, P21): 720 execucoes (r1, r2)
+    100/720  16.9 min
+eval Estudo 32 (CVRP, P21): 720 execucoes (r1, r2)
+    100/620  10.9 min
+    200/620  21.1 min
+    300/620  28.3 min
+    400/620  33.0 min
+    500/620  36.3 min
+    600/620  38.8 min
+eval Estudo 32 cvrp concluido

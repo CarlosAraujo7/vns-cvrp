@@ -1,0 +1,7 @@
+eval Estudo 32 (CVRPTW, P21): 560 execucoes (r1, r2)
+    100/560  2.0 min
+    200/560  3.6 min
+    300/560  5.4 min
+    400/560  6.9 min
+    500/560  8.8 min
+eval Estudo 32 tw concluido
