@@ -1,0 +1,5 @@
+RP com o uso por quarto: 196 execucoes
+    50/196  18.3 min
+    100/196  30.4 min
+    150/196  37.0 min
+RP com o uso por quarto: as 196 execucoes sao IDENTICAS as do Estudo 26

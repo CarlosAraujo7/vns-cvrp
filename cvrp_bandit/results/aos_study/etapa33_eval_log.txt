@@ -1,0 +1,13 @@
+eval Estudo 33 (P21, 98 instancias): 588 execucoes (SRPi, SRPit, PTC)
+    50/588  22.5 min
+    100/588  39.1 min
+    150/588  51.4 min
+    200/588  65.8 min
+    250/588  78.6 min
+    300/588  89.3 min
+    350/588  96.5 min
+    400/588  102.9 min
+    450/588  108.8 min
+    500/588  113.1 min
+    550/588  115.3 min
+eval Estudo 33 concluido

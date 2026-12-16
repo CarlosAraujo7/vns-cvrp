@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (12 execucoes: 3 do RP e 3 da S65 do Estudo 26 reproduzidas, e com elas o PTC com f = 1 identico ao RP e a mistura por quartos iguais identica a S65; o uso por quarto soma o uso total)

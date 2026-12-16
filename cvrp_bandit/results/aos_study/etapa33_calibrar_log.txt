@@ -1,0 +1,7 @@
+ajuste de f do PTC: 288 execucoes
+    50/288  2.8 min
+    100/288  5.0 min
+    150/288  6.8 min
+    200/288  8.6 min
+    250/288  11.1 min
+ajuste concluido

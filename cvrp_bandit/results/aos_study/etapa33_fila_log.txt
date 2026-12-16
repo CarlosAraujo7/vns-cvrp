@@ -1,0 +1,5 @@
+[05:02:05] FILA 33 INICIADA
+[05:04:33] RP com o uso por quarto
+[05:50:22] ajuste de f do PTC
+[06:03:28] avaliacao
+FILA 33 CONCLUIDA
