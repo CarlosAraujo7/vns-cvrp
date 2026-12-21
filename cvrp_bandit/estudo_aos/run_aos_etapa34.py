@@ -76,7 +76,7 @@ def modo_eval(workers):
     tar = tarefas34()
     print(f"eval Estudo 34: {len(tar)} execucoes (U nos niveis {NIVEIS34['U']}, RP nos niveis {NIVEIS34['RP']}) em {len(set((t[2], t[3]) for t in tar))} instancias", flush=True)
     with mp.Pool(workers) as pool:
-        r23.rodar23(tar, OUT34, pool)
+        r23.rodar23(tar, OUT34, pool, cada=1)                                 # grava cada execucao (com 2 processos um lote de 100 levaria horas)
     print("eval Estudo 34 concluido", flush=True)
 
 

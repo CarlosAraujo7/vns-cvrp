@@ -6,11 +6,12 @@ while pgrep -f "fila_3[0-3]\.sh" > /dev/null; do sleep 60; done
 source direcao1_local/venv/bin/activate
 set -e
 R=results/aos_study
+W=${W:-2}   # no maximo 2 processos, prioridade baixa (pedido do pesquisador, 21/12/2026: nao travar o computador); o numero de processos nao muda nenhum resultado (sementes por execucao)
 echo "[$(date +%H:%M:%S)] FILA 34 INICIADA"
 if ! grep -q "REGRESSAO EXATA: OK" "$R/etapa34_regressao_log.txt" 2>/dev/null; then
-  python3 -u estudo_aos/run_aos_etapa34.py --regressao --workers 11 >> "$R/etapa34_regressao_log.txt" 2>&1
+  nice -n 19 python3 -u estudo_aos/run_aos_etapa34.py --regressao --workers "$W" >> "$R/etapa34_regressao_log.txt" 2>&1
 fi
 grep -q "REGRESSAO EXATA: OK" "$R/etapa34_regressao_log.txt"
 echo "[$(date +%H:%M:%S)] avaliacao"
-python3 -u estudo_aos/run_aos_etapa34.py --eval --workers 11 >> "$R/etapa34_eval_log.txt" 2>&1
+nice -n 19 python3 -u estudo_aos/run_aos_etapa34.py --eval --workers "$W" >> "$R/etapa34_eval_log.txt" 2>&1
 echo "FILA 34 CONCLUIDA"

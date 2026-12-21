@@ -54,7 +54,7 @@ H26 & At least one adaptive policy is significantly worse than the random order 
 H27 & Policy-driven move orders are slower per generation than the original code path (exploratory; 90\%). & Confirmed: \num{s7_cpu_fixed}~ms per generation against \num{s7_cpu_ts}--\num{s7_cpu_hg}~ms (probability matching \num{s7_cpu_pm}~ms, with floating-point underflow). \\
 \midrule
 \multicolumn{3}{l}{\emph{Study 8 (log entry 101; committed as \texttt{960d40a} before its data)}} \\
-H28 & In the pool with four useless operators costing $8n^2$, at least one adaptive policy is Holm-significantly better than uniform selection by at least 0.2~pp (probability assigned: 90\%). & Confirmed: Thompson sampling \num{s8d_D4x8_ts}~pp (adjusted $p=\num{s8p_D4x8_ts}$). \\
+H28 & In the pool with four useless operators costing $8n^2$, at least one adaptive policy is Holm-significantly better than uniform selection by at least 0.2~pp (probability assigned: 90\%). & Confirmed: Thompson sampling \num{s8d_D4x8_ts}~pp (adjusted $p\num{s8p_D4x8_ts}$). \\
 H29 & The same holds in the pool with useless operators costing $4n^2$ (75\%). & Not confirmed: one significant policy (UCB1, \num{s8d_D4x4_ucb1c}~pp), none by 0.2~pp. \\
 H30 & The best adaptive policy in the $8n^2$ pool is the efficiency UCB or Thompson sampling (60\%). & Confirmed: Thompson sampling, then the efficiency UCB. \\
 H31 & Exploratory: the median recovery of the planted loss in the $8n^2$ pool is at least 40\% (55\%). & Not confirmed: median \num{s8_rec_med_D4x8}\%; \num{s8_rec_n40_D4x8} of 6 policies recover 40\% or more. \\
@@ -172,9 +172,9 @@ H118 & The retuned adaptive weights are significantly worse than the 33-evaluati
 H119 & Amendment 1: the tilted weights with default hyperparameters on the 65-evaluation mixture are significantly better than that mixture (second primary test, unadjusted) (25\%). & Not confirmed: \num{s20d_H119}~pp \num{s20ci_H119} ($p=\num{s20apr_H119}$). \\
 \midrule
 \multicolumn{3}{l}{\emph{Study 21, size of the operator set in the ALNS of the CVRP: 7, 12 and 21 operators (log entry 137, amendment in entry 139; committed before its data)}} \\
-H120 & In the pool of 21 operators the adaptive weights (default hyperparameters) are significantly better than the mixture tuned with 33 evaluations (primary, Holm over two) (35\%). & Confirmed: \num{s21d_H120}~pp \num{s21ci_H120} (adjusted $p=\num{s21p_H120}$). \\
-H121 & The difference of that contrast between the pool of 21 and the pool of 7 operators is significantly negative (primary, Holm over two) (30\%). & Confirmed: \num{s21d_H121}~pp \num{s21ci_H121} (adjusted $p=\num{s21p_H121}$). \\
-H122 & The tuned adaptive weights (33 evaluations) are significantly better than the 33-evaluation mixture in the pool of 21 (Holm over five) (30\%). & Confirmed: \num{s21d_H122}~pp \num{s21ci_H122} (adjusted $p=\num{s21p_H122}$). \\
+H120 & In the pool of 21 operators the adaptive weights (default hyperparameters) are significantly better than the mixture tuned with 33 evaluations (primary, Holm over two) (35\%). & Confirmed: \num{s21d_H120}~pp \num{s21ci_H120} (adjusted $p\num{s21p_H120}$). \\
+H121 & The difference of that contrast between the pool of 21 and the pool of 7 operators is significantly negative (primary, Holm over two) (30\%). & Confirmed: \num{s21d_H121}~pp \num{s21ci_H121} (adjusted $p\num{s21p_H121}$). \\
+H122 & The tuned adaptive weights (33 evaluations) are significantly better than the 33-evaluation mixture in the pool of 21 (Holm over five) (30\%). & Confirmed: \num{s21d_H122}~pp \num{s21ci_H122} (adjusted $p\num{s21p_H122}$). \\
 H123 & The 65-evaluation mixture is significantly better than the 33-evaluation one in the pool of 21 (50\%). & Confirmed: \num{s21d_H123}~pp \num{s21ci_H123} (adjusted $p=\num{s21p_H123}$). \\
 H124 & The adaptive weights are significantly better than uniform selection in the pool of 21 (90\%). & Confirmed: \num{s21d_H124}~pp \num{s21ci_H124} (adjusted $p=\num{s21p_H124}$). \\
 H125 & The 33-evaluation mixture is significantly better than uniform selection in the pool of 21 (90\%). & Not confirmed, and significantly in the opposite direction: \num{s21d_H125}~pp \num{s21ci_H125} (adjusted $p=\num{s21p_H125}$). \\
@@ -200,7 +200,7 @@ H152 & The mixture of greatest tuning effort is significantly better than unifor
 H153 & The mixture of 33 evaluations is significantly worse than uniform selection on the instances A, B and CMT (tertiary) (50\%). & Not confirmed: \num{s22d_H153}~pp \num{s22ci_H153} (adjusted $p=\num{s22p_H153}$). \\
 \midrule
 \multicolumn{3}{l}{\emph{Study 23, fidelity of the scoring and mechanism of the advantage of the adaptive weights (log entry 141; committed before its data)}} \\
-H154 & The adaptive weights with the faithful scoring are significantly better than uniform selection in the pool of 21 (primary, Holm over three) (75\%). & Confirmed: \num{s23d_H154}~pp \num{s23ci_H154} (adjusted $p=\num{s23p_H154}$). \\
+H154 & The adaptive weights with the faithful scoring are significantly better than uniform selection in the pool of 21 (primary, Holm over three) (75\%). & Confirmed: \num{s23d_H154}~pp \num{s23ci_H154} (adjusted $p\num{s23p_H154}$). \\
 H155 & The same weights are significantly better than the mixture of greatest tuning effort in the pool of 21 (primary) (55\%). & Confirmed: \num{s23d_H155}~pp \num{s23ci_H155} (adjusted $p=\num{s23p_H155}$). \\
 H156 & The faithful scoring is significantly better than the 33-evaluation mixture in the pool of 7 operators (primary) (20\%). & Not confirmed: \num{s23d_H156}~pp \num{s23ci_H156} (adjusted $p=\num{s23p_H156}$). \\
 H157 & The faithful scoring differs significantly from the earlier scoring in the pool of 21 (secondary, Holm over six; either sign) (55\%). & Not confirmed: \num{s23d_H157}~pp \num{s23ci_H157} (adjusted $p=\num{s23p_H157}$). \\
@@ -227,10 +227,10 @@ H177 & The adaptive weights are significantly better than uniform selection with
 H178 & The adaptive weights are significantly better than uniform selection with a quarter of the budget (primary) (60\%). & Confirmed: \num{s25d_H178}~pp \num{s25ci_H178} (adjusted $p=\num{s25p_H178}$). \\
 H179 & The adaptive weights are significantly better than the mixture of 65 evaluations with record-to-record travel (secondary, Holm over two) (50\%). & Not confirmed: \num{s25d_H179}~pp \num{s25ci_H179} (adjusted $p=\num{s25p_H179}$). \\
 H180 & The adaptive weights are significantly better than the mixture of 65 evaluations with a quarter of the budget (secondary) (50\%). & Confirmed: \num{s25d_H180}~pp \num{s25ci_H180} (adjusted $p=\num{s25p_H180}$). \\
-H181 & The adaptive weights are significantly better than uniform selection on the 98 new instances (primary, Holm over three) (85\%). & Confirmed: \num{s26d_H181}~pp \num{s26ci_H181} (adjusted $p=\num{s26p_H181}$). \\
+H181 & The adaptive weights are significantly better than uniform selection on the 98 new instances (primary, Holm over three) (85\%). & Confirmed: \num{s26d_H181}~pp \num{s26ci_H181} (adjusted $p\num{s26p_H181}$). \\
 H182 & The adaptive weights are significantly better than the mixture of 65 evaluations on the 98 new instances (primary) (70\%). & Confirmed: \num{s26d_H182}~pp \num{s26ci_H182} (adjusted $p=\num{s26p_H182}$). \\
 H183 & HG-UCB is significantly better than uniform selection on the 98 new instances (primary) (10\%). & Confirmed, against the expectation: \num{s26d_H183}~pp \num{s26ci_H183} (adjusted $p=\num{s26p_H183}$). \\
-H184 & The adaptive weights are significantly better than uniform selection on the 38 new instances X of 200 to 401 nodes (secondary, Holm over five) (60\%). & Confirmed: \num{s26d_H184}~pp \num{s26ci_H184} (adjusted $p=\num{s26p_H184}$). \\
+H184 & The adaptive weights are significantly better than uniform selection on the 38 new instances X of 200 to 401 nodes (secondary, Holm over five) (60\%). & Confirmed: \num{s26d_H184}~pp \num{s26ci_H184} (adjusted $p\num{s26p_H184}$). \\
 H185 & The adaptive weights are significantly better than uniform selection on the 60 new synthetic instances (secondary) (75\%). & Confirmed: \num{s26d_H185}~pp \num{s26ci_H185} (adjusted $p=\num{s26p_H185}$). \\
 H186 & Uniform selection with the removal size scaled is significantly better than uniform selection on the 98 new instances (secondary) (55\%). & Confirmed: \num{s26d_H186}~pp \num{s26ci_H186} (adjusted $p=\num{s26p_H186}$). \\
 H187 & The Spearman correlation of the advantage of the adaptive weights with the number of routes is significantly negative (secondary) (70\%). & Confirmed: $\rho=\num{s26d_H187}$ (adjusted $p=\num{s26p_H187}$). \\
@@ -260,7 +260,7 @@ H210 & The static mixture tuned with 33 evaluations over the pool with every ope
 H211 & The adaptive weights over the cloned pool are equivalent to the weights over seven operators (40\%). & Confirmed: \num{s31d_H211}~pp \num{s31ci_H211}. \\
 H212 & The tuned mixture over the cloned pool is significantly better than uniform selection over it (55\%). & Confirmed: \num{s31d_H212}~pp \num{s31ci_H212} (adjusted $p=\num{s31p_H212}$). \\
 H213 & The adaptive weights and the tuned mixture are equivalent over the cloned pool (35\%). & Not confirmed (the weights are better): \num{s31d_H213}~pp \num{s31ci_H213} (adjusted $p=\num{s31p_H213}$). \\
-H214 & In the CVRP pool of 21 operators the adaptive weights are significantly better than the mixture of the first repeated tuning run (85\%). & Confirmed: \num{s32cd_H214}~pp \num{s32cci_H214} (adjusted $p=\num{s32cp_H214}$). \\
+H214 & In the CVRP pool of 21 operators the adaptive weights are significantly better than the mixture of the first repeated tuning run (85\%). & Confirmed: \num{s32cd_H214}~pp \num{s32cci_H214} (adjusted $p\num{s32cp_H214}$). \\
 H215 & The same against the mixture of the second repeated tuning run (85\%). & Confirmed: \num{s32cd_H215}~pp \num{s32cci_H215} (adjusted $p=\num{s32cp_H215}$; that mixture is the uniform starting point). \\
 H216 & In the CVRPTW pool of 21 operators the mixture of the first repeated tuning run is significantly better than the adaptive weights (70\%). & Not confirmed: \num{s32td_H216}~pp \num{s32tci_H216} (adjusted $p=\num{s32tp_H216}$; MDE \num{s32tmde_H216}~pp). \\
 H217 & The same for the mixture of the second repeated tuning run (70\%). & Not confirmed: \num{s32td_H217}~pp \num{s32tci_H217} (adjusted $p=\num{s32tp_H217}$; MDE \num{s32tmde_H217}~pp). \\

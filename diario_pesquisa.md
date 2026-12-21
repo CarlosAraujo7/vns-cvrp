@@ -3093,3 +3093,42 @@ Releitura do texto compilado nas passagens alteradas pelo Estudo 20 (resumo, Se�
 **Numeração.** Estudo 34 = BER (esta entrada); hipóteses H224 a H229.
 **Arquivos desta entrada:** `estudo_aos/run_aos_etapa34.py` (executor, regressão, avaliação), `estudo_aos/analisar_etapa34.py`, `estudo_aos/fila_34.sh`, `estudo_aos/retomar.sh` (fila 34 e seu CSV), `results/aos_study/etapa34_regressao_log.txt`.
 **Impacto:** a primeira medida de efeito comum a todos os braços do trabalho nas mesmas instâncias, em unidades de orçamento, com o teste de se a vantagem adaptativa é um multiplicador de orçamento ou uma vantagem de partida.
+
+## 171. Leitura de revisor do manuscrito depois da integração dos Estudos 30 a 33; logística da fila 34 com dois processos (21/12/2026)
+
+**Contexto.** Pedido do pesquisador em 21/12: retomar a execução com no máximo dois processos, em prioridade baixa e com pouca RAM, para não travar o computador, e seguir com pesquisa paralela leve para consolidar o trabalho. Depois: "Pode seguir com a leitura de revisor". Pela regra master, esta é a auditoria de revisor do ciclo, sobre o PDF compilado em 16/12 (texto principal de 48 páginas, suplemento de 108). Nenhuma leitura integral tinha sido feita desde que os Estudos 30 a 33 entraram.
+
+**Logística da fila 34 (não muda nenhum resultado).** A fila foi parada em 16/12 antes de gravar qualquer execução e o CSV vazio foi removido. Em 21/12, às 16:55, foi relançada com `W=${W:-2}` em `fila_34.sh`, `nice -n 19` nos dois comandos e gravação de cada execução (`cada=1` em `run_aos_etapa34.py`, que antes gravava a cada 100). Cada execução tem semente própria e a regressão exata já tinha passado, então o número de processos não muda nenhum custo. Medido: dois processos de cerca de 140 MB cada, perto de 750 MB no WSL inteiro. Às 18:20 havia 16 execuções gravadas, as maiores primeiro, porque as tarefas são ordenadas por nível × n².
+
+**Escopo da leitura.**
+- Texto principal: inteiro.
+- Suplemento: o desenho dos Estudos 30 a 33 (S8.24 a S8.27), os resultados dos Estudos 30 a 33 (S9.34 a S9.37), as linhas H205 a H223 da Tabela S26, a Tabela S27, a introdução da Seção 9 e a lista de commits da S3. O resto do suplemento já tinha passado pelas leituras das Entradas 123, 131 e 157 e só mudou nos pontos acima.
+
+**Achados corrigidos (todos factuais ou tipográficos, sem mudança de conclusão).**
+1. Tipografia, "p = <10⁻⁴": quando a macro do valor p já traz o "<", a construção `$p=\num{...}$` imprimia "p = <10⁻⁴". Aparecia em 15 lugares: 3 em `sec_results.tex`, 4 em `sec_results_detail.tex` e 8 em `tab_hipoteses.tex`. Corrigido para `$p\num{...}$`; os valores estão congelados porque cada análise roda uma vez só.
+2. Afirmação falsa como escrita (Seção 5.5, Estudo 28): "unlike in the CVRP (the mixture gains at most 0.17 pp over uniform selection there...)". No CVRP com sete operadores a mistura ganha 0,37 pp (Estudo 12), então o limite vale só para o conjunto de 21. Agora: "unlike in the CVRP pool of 21 operators".
+3. Discordância entre os testes omitida no texto principal (Estudo 31). H210 tem p ajustado de 0,024 com o intervalo bootstrap da média [-0,03; 0,27]; H213 tem 0,024 com [-0,23; 0,03]. Os dois intervalos incluem zero, o suplemento diz isso e o texto principal não dizia, embora dissesse o mesmo do Estudo 30. Acrescentado; a decomposição de "cerca de um terço" depende desses contrastes.
+4. Tabela 5, célula do Estudo 33: "a mixture frozen after half the budget" descrevia errado o PTC, que congela os pesos, não uma mistura. Agora: "freezing the weights after half the budget is equivalent to adapting throughout".
+5. Limitações, plataforma: a lista dos ALNS com 21 operadores não incluía os Estudos 32 e 33 (CVRP) nem o 32 (CVRPTW). Corrigido.
+6. Limitações, instâncias: o Estudo 15 (teste prospectivo no TSP e no CVRPTW) faltava nas listas do TSP e do CVRPTW. Corrigido.
+7. Seção 4.2: a lista dos estudos com Solomon não incluía os Estudos 29 e 32. Corrigido.
+8. Conclusão: "three independent tuning runs of a static mixture never beat uniform selection" contradizia a discussão, segundo a qual a mistura de 65 avaliações vence a uniforme nas 98 instâncias novas (-0,17 pp). Agora: "on the first 51 instances".
+9. RQ4: "freezing them after half of the budget loses nothing" afirmava identidade, quando o resultado é equivalência (+0,03 [-0,01; 0,07]). Agora: "loses nothing detectable (equivalent within ±0.10 pp)".
+10. Seção 5.4 (Estudo 8): "the larger pool" era ambíguo, porque os dois conjuntos inflados têm o mesmo tamanho e diferem no custo dos operadores plantados (4n² ou 8n² avaliações por aplicação). Agora a frase diz isso e fala em "the costlier pool".
+11. Suplemento S8.24: "about two thirds of that gain (Study 23)". No Estudo 23 a fração foi de cerca de metade; os dois terços são do Estudo 26. Corrigido para "(Study 26; about half in Study 23)".
+12. Introdução da Seção 9 do suplemento: dizia "All runs of Studies 1-6 and 8-14 were feasible" e "the sets of Studies 8-14", herança de quando havia 14 estudos. Agora segue o texto principal: tudo viável exceto 13 execuções do Estudo 7 e 2 do Estudo 17. O texto também passa a dizer "Studies 8-33".
+
+Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trecho ocorre exatamente uma vez e preserva os fins de linha CRLF; as diferenças de fim de linha foram conferidas com `git diff --ignore-space-at-eol`. `checar_macros.py` e `checar_afirmacoes.py` passaram; o resumo tem 249 palavras. Compilado duas vezes em prioridade baixa: 48 e 108 páginas, sem "??" e sem "p = <".
+
+**Achados não corrigidos (prosa, decisão do pesquisador).**
+- (a) Resumo: em "it vanishes with few routes or four times the budget", o "it" vem depois da frase da mistura copiada e do PTC, e o referente (a vantagem) fica ambíguo. Além disso, "four times the budget" é uma estimativa nas instâncias X (Estudo 22: 0,74% contra 0,73%), não um teste. O texto principal diz "in the estimate"; o resumo não, e está em 249 de 250 palavras.
+- (b) Duas medidas de ruído de ajuste aparecem com números diferentes: "tuning noise (0.22 pp)" nas limitações (Estudo 4: a mesma uniforme medida duas vezes no ajuste) e "about 0.1 pp" na Seção 5.5 (Estudo 32: uma avaliação de 72 execuções no ALNS). As duas estão corretas, mas um revisor pode lê-las como contraditórias; basta nomear o contexto de cada uma.
+- (c) A Tabela 5 recomenda os pesos adaptativos para "12 or more operators". Isso é consistente com os dados (com 12 operadores os pesos vencem a uniforme por 0,18 pp e empatam com a mistura), mas a vantagem sobre a mistura só aparece com 21.
+- (d) Os rótulos da Figura 1 e as Tabelas 3 e 5 saem desalinhados no texto extraído do PDF (pdftotext). Isso não indica defeito no PDF, mas convém conferir visualmente na revisão da prosa.
+
+**Auditoria do ciclo (como revisor).** Nenhum achado muda uma conclusão. O defeito mais sério era o 2, uma frase que, lida isoladamente, contradiz o Estudo 12. O 3 e o 8 eram afirmações maiores que a evidência no texto principal. Os demais eram listas de estudos desatualizadas pela integração sucessiva dos estudos novos, um padrão que se repete (ver Entrada 123): cada integração deveria procurar as listas de estudos por problema, por número de operadores e por conjunto de instâncias. Fica como item fixo da lista de integração do Estudo 34: `grep -n "Studies [0-9]"` nas seções de desenho, limitações e conclusões.
+
+**Numeração.** Esta entrada ocupa o número 171. Os resultados do Estudo 34 passam a ser a Entrada 172.
+
+**Arquivos desta entrada:** `paper/ejor/sec_results.tex`, `sec_results_detail.tex`, `tab_hipoteses.tex`, `sec_discussion.tex`, `sec_design.tex`, `sec_design_detail.tex`; `estudo_aos/fila_34.sh` (W=2, nice), `estudo_aos/run_aos_etapa34.py` (cada=1); `CLAUDE.md`.
+**Impacto:** o manuscrito volta a ser internamente consistente depois de quatro integrações seguidas (Estudos 30 a 33), sem mudar números nem conclusões; a fila do Estudo 34 roda sem travar a máquina.
