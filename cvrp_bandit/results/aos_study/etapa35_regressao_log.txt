@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (3 execucoes do Estudo 34, uniforme no nivel 3, reproduzidas com as especificacoes do Estudo 35)
