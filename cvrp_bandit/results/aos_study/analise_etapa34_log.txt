@@ -1,0 +1,101 @@
+=== 98 instancias (38 de X_FRESH, 60 de SYN_REP); gap medio (%) por braco@nivel ===
+braco
+U@3        1.135
+RP@2       1.149
+U@2        1.321
+SRPi@1     1.442
+SRPit@1    1.455
+RP@1       1.467
+U@1.5      1.477
+PTC@1      1.500
+Uq@1       1.565
+SRPq@1     1.580
+HG@1       1.597
+S65@1      1.602
+U@1        1.769
+RP@0.5     1.773
+U@0.5      2.256
+
+=== curva da uniforme (gap medio; diferenca contra o nivel 1 com IC95%) ===
+ nivel  gap_U  dif_vs_1   ic_lo   ic_hi  gap_U_isotonico
+   0.5 2.2556    0.4864  0.3447  0.6231           2.2556
+   1.0 1.7692    0.0000  0.0000  0.0000           1.7692
+   1.5 1.4771   -0.2921 -0.4114 -0.1764           1.4771
+   2.0 1.3213   -0.4479 -0.5747 -0.3280           1.3213
+   3.0 1.1349   -0.6343 -0.7562 -0.5157           1.1349
+
+=== BER (nivel 1 de todos os bracos; RP tambem em 0,5 e 2) ===
+braco  nivel   gap   ber censura  ic_lo  ic_hi  ic90_lo  ic90_hi  frac_cens_baixo  frac_cens_alto
+   RP    0.5 1.773 1.990          1.659  2.379    1.708    2.313              0.0           0.000
+   RP    1.0 1.467 1.529          1.298  1.880    1.330    1.808              0.0           0.000
+   RP    2.0 1.149 1.455          1.137  1.500    1.183    1.500              0.0           0.421
+   Uq    1.0 1.565 1.327          1.122  1.601    1.154    1.558              0.0           0.000
+  S65    1.0 1.602 1.262          1.097  1.487    1.123    1.438              0.0           0.000
+   HG    1.0 1.597 1.271          1.094  1.454    1.123    1.419              0.0           0.000
+ SRPq    1.0 1.580 1.301          1.096  1.569    1.130    1.528              0.0           0.000
+ SRPi    1.0 1.442 1.601          1.341  1.965    1.374    1.891              0.0           0.000
+SRPit    1.0 1.455 1.562          1.312  1.873    1.344    1.828              0.0           0.000
+  PTC    1.0 1.500 1.453          1.229  1.782    1.263    1.726              0.0           0.000
+
+=== R = BER_RP(2) / BER_RP(0,5) = 0.731; IC95% [0.541, 0.871]; IC90% [0.568, 0.848]; p bootstrap (ln R = 0) 0.0004
+
+=== familia (Holm m=4) e exploratorios ===
+                  id  n_inst  dif_pp   ic_lo   ic_hi  p_bruto  vit_a  der_a  emp equiv_010  mde_pp  p_holm  signif_005 conjunto
+            H226 lnR      98 -0.3133 -0.6137 -0.1384   0.0004    NaN    NaN  NaN       NaN     NaN  0.0016        True      NaN
+     H227 RP@0.5-U@1      98  0.0036 -0.1377  0.1433   0.4730   48.0   50.0  0.0     False  0.2029  0.4730       False      NaN
+      H228 curvatura      98  0.0385 -0.1905  0.2493   0.1632   43.0   54.0  1.0     False  0.3230  0.3264       False      NaN
+       H229 RP@2-U@2      98 -0.1722 -0.2869 -0.0541   0.0006   67.0   31.0  0.0     False  0.1661  0.0018        True      NaN
+        RP@0.5-U@0.5      98 -0.4828 -0.6328 -0.3319   0.0000   79.0   18.0  1.0     False  0.2182  0.0000        True      NaN
+            RP@1-U@1      98 -0.3023 -0.4260 -0.1756   0.0000   71.0   27.0  0.0     False  0.1804  0.0000        True      NaN
+            RP@2-U@2      98 -0.1722 -0.2865 -0.0535   0.0006   67.0   31.0  0.0     False  0.1661  0.0006        True      NaN
+            RP@2-U@3      98  0.0141 -0.1120  0.1459   0.6311   50.0   48.0  0.0     False  0.1822  0.6311       False      NaN
+          RP@1-U@1.5      98 -0.0102 -0.1346  0.1182   0.5457   54.0   44.0  0.0     False  0.1817  0.5457       False      NaN
+RP@0.5-U@0.5@X_FRESH      38 -0.5729 -0.7470 -0.3910   0.0000   36.0    2.0  0.0     False  0.2540  0.0000        True  X_FRESH
+    RP@1-U@1@X_FRESH      38 -0.4359 -0.5862 -0.2880   0.0000   32.0    6.0  0.0     False  0.2155  0.0000        True  X_FRESH
+    RP@2-U@2@X_FRESH      38 -0.3574 -0.5085 -0.2003   0.0000   32.0    6.0  0.0     False  0.2205  0.0000        True  X_FRESH
+RP@0.5-U@0.5@SYN_REP      60 -0.4257 -0.6488 -0.2097   0.0002   43.0   16.0  1.0     False  0.3180  0.0002        True  SYN_REP
+    RP@1-U@1@SYN_REP      60 -0.2177 -0.3973 -0.0422   0.0164   39.0   21.0  0.0     False  0.2579  0.0164        True  SYN_REP
+    RP@2-U@2@SYN_REP      60 -0.0550 -0.2086  0.0996   0.2508   35.0   25.0  0.0     False  0.2238  0.2508       False  SYN_REP
+
+=== hipoteses (pre-registro, Entrada 170) ===
+  CONFIRMADA  H224 BER_RP(1) em [1,15; 1,60] (estimativa pontual nao censurada)
+  REFUTADA    H225 R = BER_RP(2) / BER_RP(0,5) com IC90% em [0,87; 1,15]
+  REFUTADA    H226 R < 1 (Holm m=4)
+  REFUTADA    H227 RP@0,5 - U@1 significativamente positivo (Holm m=4)
+  REFUTADA    H228 curvatura U@0,5 - 2 U@1 + U@2 significativamente positiva (Holm m=4)
+  CONFIRMADA  H229 RP@2 - U@2 significativamente negativo (Holm m=4)
+  (avaliabilidade: BER_RP(1) True, BER_RP(0,5) True, BER_RP(2) False)
+  confirmadas: 2 de 6 (esperado no pre-registro: 3.60); Brier 0.255
+
+=== exploratorio: BER por conjunto ===
+conjunto braco  nivel   gap   ber censura  ic_lo  ic_hi  ic90_lo  ic90_hi  frac_cens_baixo  frac_cens_alto
+ X_FRESH    Uq    1.0 1.627 1.864          1.312  2.258    1.364    2.206              0.0           0.000
+ X_FRESH    RP    1.0 1.524 2.175          1.767  2.527    1.842    2.463              0.0           0.000
+ X_FRESH   S65    1.0 1.770 1.403          1.129  1.891    1.166    1.796              0.0           0.000
+ X_FRESH    HG    1.0 1.838 1.243          0.984  1.562    1.020    1.524              0.0           0.000
+ X_FRESH  SRPq    1.0 1.724 1.528          1.184  1.970    1.223    1.899              0.0           0.000
+ X_FRESH  SRPi    1.0 1.638 1.823          1.370  2.167    1.412    2.126              0.0           0.000
+ X_FRESH SRPit    1.0 1.584 2.022          1.372  2.381    1.432    2.319              0.0           0.000
+ X_FRESH   PTC    1.0 1.596 1.986          1.433  2.314    1.480    2.263              0.0           0.000
+ X_FRESH    RP    0.5 1.969 1.980          1.640  2.667    1.694    2.513              0.0           0.000
+ X_FRESH    RP    2.0 1.235 1.500    alto  1.270  1.500    1.309    1.500              0.0           0.620
+ SYN_REP    Uq    1.0 1.527 1.160          0.932  1.402    0.977    1.361              0.0           0.000
+ SYN_REP    RP    1.0 1.431 1.303          1.068  1.607    1.103    1.554              0.0           0.000
+ SYN_REP   S65    1.0 1.495 1.205          0.995  1.449    1.033    1.401              0.0           0.000
+ SYN_REP    HG    1.0 1.444 1.283          1.048  1.513    1.092    1.468              0.0           0.000
+ SYN_REP  SRPq    1.0 1.489 1.215          0.959  1.524    1.004    1.469              0.0           0.000
+ SYN_REP  SRPi    1.0 1.318 1.495          1.237  2.001    1.276    1.896              0.0           0.001
+ SYN_REP SRPit    1.0 1.374 1.397          1.178  1.710    1.210    1.660              0.0           0.000
+ SYN_REP   PTC    1.0 1.439 1.290          1.034  1.619    1.077    1.562              0.0           0.000
+ SYN_REP    RP    0.5 1.649 1.999          1.485  2.486    1.558    2.406              0.0           0.000
+ SYN_REP    RP    2.0 1.094 1.268          0.858  1.500    0.892    1.500              0.0           0.335
+
+=== exploratorio: BER_RP(1) por corda de dois pontos (nivel 1 e nivel r) contra a curva inteira ===
+  r  ber_corda  ber_curva   vies
+0.5      1.539      1.529  0.010
+1.5      1.521      1.529 -0.007
+2.0      1.597      1.529  0.068
+3.0      1.688      1.529  0.160
+
+=== exploratorio: BER_RP(1) por instancia: mediana 1.798 (quartis 0.986, 2.973); censuradas: 25 acima, 10 abaixo; Spearman com K +0.487 (p 0.000)
+=== exploratorio: iteracoes medias: U@0.5 5124, U@1 10387, U@1.5 15655, U@2 20889, U@3 31418, RP@0.5 10996, RP@1 24411, RP@2 51382; a uniforme em b* = 1.529 faria cerca de 15955 iteracoes, contra 24411 do RP (razao 1.53)

@@ -1,0 +1,7 @@
+hipotese,confirmada
+"H224 BER_RP(1) em [1,15; 1,60] (estimativa pontual nao censurada)",True
+"H225 R = BER_RP(2) / BER_RP(0,5) com IC90% em [0,87; 1,15]",False
+H226 R < 1 (Holm m=4),False
+"H227 RP@0,5 - U@1 significativamente positivo (Holm m=4)",False
+"H228 curvatura U@0,5 - 2 U@1 + U@2 significativamente positiva (Holm m=4)",False
+H229 RP@2 - U@2 significativamente negativo (Holm m=4),True

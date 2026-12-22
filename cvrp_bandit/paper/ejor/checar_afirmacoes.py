@@ -355,6 +355,21 @@ def main():
         print(f"U25 (Estudo 33): nenhuma parte da escada e significativa depois de Holm; PTC e SRPit vencem a uniforme; o PTC e equivalente ao RP; a realimentacao (RP - SRPit) tem IC com o zero: {ok25}")
         if not ok25:
             falhas.append("U25")
+    d34, b34 = ler("analise_etapa34.csv"), ler("analise_etapa34_ber.csv")
+    if d34 is not None and b34 is not None:
+        # U26 (Estudo 34, BER): a BER dos pesos no nivel 1 esta em [1,15; 1,60], sem censura, com IC acima de 1; o IC de todos os bracos do nivel 1 fica acima de 1; com metade do orcamento
+        # os pesos nao diferem de forma significativa da uniforme no orcamento inteiro (H227) e a BER em 0,5 nao tem IC acima de 2; o RP com o orcamento inteiro nao difere da uniforme com 1,5;
+        # a vantagem persiste com o dobro do orcamento (H229); a BER em 2 tem mais de 5% de reamostras censuradas (H225 e H226 nao avaliaveis)
+        h = lambda i: d34[d34.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        e = lambda s: d34[d34.id == s].iloc[0]  # noqa: E731
+        bb = lambda a, n: b34[(b34.braco == a) & (b34.nivel == n)].iloc[0]  # noqa: E731
+        n1 = b34[b34.nivel == 1.0]
+        ok26 = bool(1.15 <= bb("RP", 1.0).ber <= 1.60 and bb("RP", 1.0).frac_cens_alto == 0 and bb("RP", 1.0).frac_cens_baixo == 0 and (n1.ic_lo > 1).all() and len(n1) == 8
+                    and h("H227").p_holm >= 0.05 and bb("RP", 0.5).ic_lo < 2 and e("RP@1-U@1.5").p_bruto >= 0.05
+                    and h("H229").dif_pp < 0 and h("H229").p_holm < 0.05 and bb("RP", 2.0).frac_cens_alto > 0.05)
+        print(f"U26 (Estudo 34): BER dos pesos no nivel 1 em [1,15; 1,60] e todo IC do nivel 1 acima de 1; metade do orcamento empata com a uniforme inteira sem BER acima de 2; RP@1 empata com U@1,5; a vantagem persiste em 2x; BER em 2x censurada em mais de 5%: {ok26}")
+        if not ok26:
+            falhas.append("U26")
     d22 = ler("analise_etapa22.csv")
     if d22 is not None:
         # U14 (Estudo 22, implantacao do conjunto de 21 operadores): nenhum dos dez contrastes primarios e secundarios (RP - U e RP - S* em cinco regimes) e significativamente negativo

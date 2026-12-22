@@ -3132,3 +3132,66 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 
 **Arquivos desta entrada:** `paper/ejor/sec_results.tex`, `sec_results_detail.tex`, `tab_hipoteses.tex`, `sec_discussion.tex`, `sec_design.tex`, `sec_design_detail.tex`; `estudo_aos/fila_34.sh` (W=2, nice), `estudo_aos/run_aos_etapa34.py` (cada=1); `CLAUDE.md`.
 **Impacto:** o manuscrito volta a ser internamente consistente depois de quatro integrações seguidas (Estudos 30 a 33), sem mudar números nem conclusões; a fila do Estudo 34 roda sem travar a máquina.
+
+## 172. Resultados e auditoria do Estudo 34: a vantagem dos pesos adaptativos vale cerca de 1,5 vez o orçamento da uniforme; com metade do orçamento os pesos empatam com a uniforme no orçamento inteiro, sem que se possa dizer que economizam metade; a vantagem persiste com o dobro do orçamento; se ela encolhe em orçamento fica indeterminado (censura); 2 de 6 hipóteses (22/12/2026)
+
+**Pedido do pesquisador (21/12/2026):** "Pode seguir quando a fila terminar" (depois de "Pode seguir com a preparação da integração do Estudo 34"; autorização geral de 26/11, "Autorizo tudo, pode prosseguir").
+
+**Preparação, antes de qualquer análise (21/12/2026, commit `869e9ac`):** `estudo34()` em `gerar_estudos21_23.py` (macros s34 e as tabelas `tab_s34a`, `tab_s34c`, `tab_s34f`), `verifica_s34` em `verificacao_independente.py` e `fig_ber()` em `gerar_figuras.py`, todos exercitados com dados FABRICADOS fora do repositório (a verificação detectou três erros plantados); o desenho do Estudo 34 no suplemento (S8.28) e a sua entrada em S3. `analisar_etapa34.py` não foi tocado depois do pré-registro (`3d20046`).
+
+**Dados.** Fila `fila_34.sh` relançada em 21/12 às 16:55 com dois processos em prioridade baixa, concluída em 745 min: 1.176 execuções (U nos níveis 0,5, 1,5, 2 e 3; RP nos níveis 0,5 e 2; 196 cada), todas viáveis, 98 instâncias, seeds 1000 e 1001, nenhuma chave duplicada (`verifica_csv.py`). Dados commitados ANTES da análise (`6ac27d9`, no remoto). Análise rodada UMA vez: `results/aos_study/analise_etapa34_log.txt`.
+
+**Curva da uniforme (gap médio, %):** 2,256 (0,5x), 1,769 (1x), 1,477 (1,5x), 1,321 (2x), 1,135 (3x). Já é monótona (a isotônica coincide com os pontos). Diferença contra 1x: +0,49 [+0,34; +0,62], -0,29 [-0,41; -0,18], -0,45 [-0,57; -0,33], -0,63 [-0,76; -0,52] pp. Inclinação por unidade de ln b: -0,70, -0,72, -0,54, -0,46 pp (decrescente em módulo de 1x em diante).
+
+**BER (b* / b0):**
+- RP@0,5: 1,99 [1,66; 2,38]; RP@1: **1,53 [1,30; 1,88]**; RP@2: 1,45 [1,14; 1,50], com 42,1% das reamostras censuradas na cota 1,5 (o RP com o dobro do orçamento passa da uniforme com o triplo em 42% das reamostras; RP@2 - U@3 = +0,01 [-0,11; +0,15] pp).
+- Atlas no nível 1 (exploratório): SRPi 1,60, SRPit 1,56, RP 1,53, PTC 1,45, Uq 1,33, SRPq 1,30, HG 1,27, S65 1,26; nenhum IC contém 1 (o menor limite inferior é 1,09, HG). Por conjunto: em X_FRESH a BER do RP@1 é 2,18 [1,77; 2,53] e em SYN_REP 1,30 [1,07; 1,61]; RP@2 é censurado em X_FRESH (>= 1,50, 62% das reamostras) e 1,27 [0,86; 1,50] em SYN_REP.
+
+**Hipóteses (regras da Entrada 170):**
+- **H224 CONFIRMADA:** BER_RP(1) = 1,53, dentro de [1,15; 1,60], não censurada (0% das reamostras).
+- **H225 NÃO AVALIÁVEL (conta como não confirmada):** BER_RP(2) tem 42,1% das reamostras censuradas (limite: 5%). O script imprime 'REFUTADA'; pela regra da Entrada 170 o rótulo correto é 'não avaliável'. O IC90% de R, [0,57; 0,85], também não caberia em [0,87; 1,15].
+- **H226 NÃO AVALIÁVEL (conta como não confirmada):** mesma razão. R = 0,73 [0,54; 0,87], p bootstrap 0,0004, Holm 0,0016, mas as reamostras censuradas entram com a cota INFERIOR de BER_RP(2) (1,5), o que puxa R para baixo: a significância de R < 1 pode ser produto da censura e não é interpretada. Regra (b): indeterminado, relatado com o IC de R e a ressalva.
+- **H227 REFUTADA:** RP@0,5 - U@1 = +0,004 [-0,14; +0,14] pp, 48 vitórias contra 50, Holm 0,47, MDE 0,20. Regra (c): o RP com metade do orçamento NÃO é detectavelmente pior que a uniforme com o orçamento inteiro, mas também não é equivalente dentro de ±0,10 pp; e a afirmação 'economiza metade do orçamento' NÃO é feita, porque BER_RP(0,5) = 1,99 com IC [1,66; 2,38] não fica acima de 2.
+- **H228 REFUTADA:** curvatura U@0,5 - 2 U@1 + U@2 = +0,04 [-0,19; +0,25] pp, Holm 0,33, MDE 0,32. Regra (d) não acionada. As cordas de dois pontos (exploratório) quase não erram para orçamentos menores ou próximos (0,5x: 1,54; 1,5x: 1,52; curva: 1,53) e superestimam para orçamentos maiores (2x: 1,60; 3x: 1,69), o que é coerente com a inclinação que diminui acima de 1x.
+- **H229 CONFIRMADA:** RP@2 - U@2 = -0,17 [-0,29; -0,05] pp, 67 vitórias contra 31, Holm 0,0018. Exploratório: em X_FRESH -0,36 [-0,51; -0,20], em SYN_REP -0,06 [-0,21; +0,10] (n.s.).
+- **2 de 6 confirmadas (esperado 3,60); Brier 0,255.** Os erros de previsão: H227 (80%) e H228 (75%), que eu esperava, e as duas não avaliáveis.
+
+**Exploratórios.**
+- Em pp, a vantagem do RP sobre a uniforme diminui com o orçamento: -0,48 (0,5x), -0,30 (1x), -0,17 (2x). Em unidades de orçamento ela é 1,99, 1,53 e pelo menos 1,45 (com censura). Se o valor em orçamento encolhe, não há como dizer com uma curva que acaba em 3x.
+- RP@1 - U@1,5 = -0,01 [-0,13; +0,12] pp: o RP com o orçamento inteiro empata com a uniforme com 1,5 vez o orçamento, o que confirma a BER de cerca de 1,5 por um contraste direto.
+- BER por instância (curva própria): mediana 1,80 (quartis 0,99 e 2,97), 25 censuradas acima e 10 abaixo; Spearman com K +0,49 (p < 10^-4): a vantagem em orçamento cresce com o número de rotas, como a vantagem em pp nos Estudos 26 e 27.
+- Iterações: o RP faz 24.411 iterações no nível 1, a uniforme no orçamento equivalente b* faria cerca de 15.955 (razão 1,53); o RP faz 2,35 vezes as iterações da uniforme com o mesmo orçamento, então a vantagem em orçamento é menor que o excesso de iterações: as iterações a mais do RP são mais baratas e, uma por uma, valem menos.
+
+**Auditoria (como revisor).**
+1. O script de análise classifica H225 e H226 como 'REFUTADA' em vez de 'não avaliável'. A contagem de confirmadas não muda (2), o Brier também não (calculado com as duas como não confirmadas). As tabelas do manuscrito usam `s34_aval_R` e marcam '(n.e.)': o texto deve dizer 'não avaliável' e NUNCA citar o p de R < 1 como evidência.
+2. A estimativa pontual BER_RP(2) = 1,45 não é censurada, mas fica a 0,05 da cota: a grade de orçamentos da uniforme (até 3x) é curta para o RP com 2x. Isso era um risco visto no ensaio de 21/12 (o código já tratava o caso) e não pode ser consertado agora sem um estudo novo (U@4 ou U@6).
+3. A frase 'a vantagem vale cerca de 1,5 vez o orçamento' (H224 e o contraste direto RP@1 - U@1,5) é o número principal; o 1,28 e o 1,30 do Estudo 25 eram de outras instâncias (51 e 21 X) e não são substituídos: são anotados como medidas de outros conjuntos.
+4. O IC de BER_RP(1) vai até 1,88: o texto deve dar o IC, não só o ponto.
+5. Ameaças da Entrada 170 continuam válidas; a ameaça (5), cronograma de temperatura, importa para ler 'orçamento equivalente' como uma execução nova mais longa.
+
+**Numeração.** Entrada 172; a integração ao manuscrito vem na Entrada 173.
+**Arquivos desta entrada:** `results/aos_study/etapa34_eval.csv` (e logs da fila), `results/aos_study/analise_etapa34*.csv`, `analise_etapa34_log.txt`.
+**Impacto:** a primeira medida de efeito comum a todos os braços nas mesmas 98 instâncias, em unidades de orçamento: os pesos adaptativos valem cerca de 1,5 vez o orçamento da uniforme (1,26 a 1,60 para os outros braços); a afirmação 'metade do orçamento' não se sustenta; se a vantagem é um multiplicador constante ou uma vantagem de partida fica em aberto.
+
+## 173. Integração do Estudo 34 ao manuscrito e auditoria (22/12/2026)
+
+**Pedido do pesquisador (21/12/2026):** "Pode seguir quando a fila terminar".
+
+**Feito.** `gerar_tabelas.py` (336 macros s34; `tab_s34a`, `tab_s34c`, `tab_s34f`; os arquivos que só mudaram de fim de linha foram restaurados) e `fig_um.py fig_ber` (a figura foi vista: legível). A afirmação U26 entrou em `checar_afirmacoes.py`: BER dos pesos no nível 1 em [1,15; 1,60], sem censura; todo IC do nível 1 acima de 1; metade do orçamento empata com a uniforme inteira, sem BER em 0,5 com IC acima de 2; RP@1 empata com U@1,5; a vantagem persiste em 2x; BER em 2x censurada em mais de 5%.
+- **Suplemento:** seção de resultados S9.38 (dados, magnitude, multiplicador ou vantagem de partida, metade do orçamento, curvatura, dobro do orçamento, por instância e por iteração, interpretação pelas regras da Entrada 170, ameaças), as três tabelas e a figura; as linhas H224 a H229 na tabela de hipóteses (H225 e H226 'não avaliáveis', contadas como não confirmadas); a linha 34 na tabela de estudos.
+- **Texto principal:** parágrafo novo na Seção 5.5 depois do Estudo 33; a frase do Estudo 25 (1,28x) passa a dizer que é uma corda de dois pontos e remete ao Estudo 34; a discussão, a tabela de orientação, o RQ4 e as contribuições da introdução dão a BER de 1,53; limitação nova ('Budget equivalence').
+- **Resumo:** 'worth 1.53 times its budget' e 'thirty-four'; três cortes para caber em 250 palavras (wc): 'simple', 'on the same instance' para 'of the instance' e 'but two retuned mixtures did not significantly' para 'two retuned ones not significantly'. O pesquisador pode reescrever.
+- **Contagem e listas:** 'thirty-four' em `main.tex`, `sec_design.tex` e `sec_intro.tex`. As listas por problema e pool e a de pré-registros foram conferidas com `grep "Studies [0-9]"`: `sec_design.tex` (18 a 34; exceções 21 a 27, 30, 33 e 34), limitações (Plataforma, Instâncias 30--34, Pré-especificação 6 a 34) e 'Studies 8--34' em `sec_results_detail.tex`.
+
+**Checagens.** `checar_macros.py` OK (resumo ~250 palavras); `checar_afirmacoes.py` OK (U1 a U26); `verificacao_independente.py` OK: 1.485 contrastes, 15 deles do Estudo 34, e 51 valores do Estudo 34. Compilado duas vezes (`suptab.tex` regenerado do `.aux`): texto principal com 49 páginas e suplemento com 112, sem '??'.
+
+**Auditoria (como revisor).**
+1. O texto nunca usa o p de R < 1 como evidência. Ele aparece só na tabela f, marcado '(n.e.)', e a tabela de hipóteses diz 'biased downwards'.
+2. 'Tie' (empate) é usado para RP@0,5 contra U@1 e para RP@1 contra U@1,5. Nos dois casos o texto dá o IC, e em S9.38 diz explicitamente 'not shown equivalent within ±0.10 pp'.
+3. A BER de 1,53 é das 98 instâncias. O 1,28 do Estudo 25 continua sendo das 51 instâncias, sem substituição, como manda a auditoria da Entrada 172.
+4. A seção 9.38 dá a fração censurada (42,1%) e explica por que H225 e H226 não são avaliáveis.
+5. Pendências de prosa da Entrada 171, itens (a) a (d): continuam com o pesquisador.
+
+**Numeração.** Entrada 173. Não há estudo novo pré-registrado; a fila está vazia.
+**Arquivos desta entrada:** `paper/ejor/` (`main.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`, `sec_intro.tex`, `sec_design.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s34a/c/f.tex`, `fig_ber.pdf`, `numeros.tex/json`, `suptab.tex`, `checar_afirmacoes.py`), `results/aos_study/analise_etapa34*`, `verificacao_independente.json`, `CLAUDE.md`.
+**Impacto:** o manuscrito passa a ter uma medida de efeito comum, em orçamento, para todos os braços nas 98 instâncias; a afirmação 'metade do orçamento' fica explicitamente fora; a questão 'multiplicador ou vantagem de partida' fica declarada como aberta.

@@ -270,5 +270,11 @@ H220 & The adaptive weights are significantly better than SRPit (feedback within
 H221 & Probe-then-commit (PTC) is significantly better than uniform selection (80\%). & Confirmed: \num{s33d_H221}~pp \num{s33ci_H221}. \\
 H222 & SRPit is significantly better than uniform selection (85\%). & Confirmed: \num{s33d_H222}~pp \num{s33ci_H222}. \\
 H223 & PTC is equivalent to the adaptive weights (90\% interval within $\pm0.10$~pp) (25\%). & Confirmed: \num{s33d_H223}~pp \num{s33ci_H223}. \\
+H224 & In the CVRP pool of 21 operators, on the 98 instances of Study 26, the budget-equivalence ratio (BER) of the adaptive weights at the reference budget is in [1.15, 1.60] and not censored (65\%). & Confirmed: \num{s34_ber_RP_1} [\num{s34_ber_RP_1_lo}, \num{s34_ber_RP_1_hi}]. \\
+H225 & The ratio $R$ of the BER of the weights at twice and at half the budget has a 90\% interval within [0.87, 1.15] (a constant budget multiplier) (15\%). & Not evaluable (counted as not confirmed): \num{s34_ber_RP_2_cens}\% of the resamples of the BER at twice the budget are censored. \\
+H226 & $R<1$: the value of the advantage in budget shrinks with the budget (40\%). & Not evaluable (counted as not confirmed): same censoring; $R=\num{s34_R}$ [\num{s34_R_lo}, \num{s34_R_hi}], biased downwards. \\
+H227 & The weights at half the budget are significantly worse than uniform selection at the full budget (80\%). & Not confirmed: \num{s34d_H227}~pp \num{s34ci_H227} (adjusted $p=\num{s34p_H227}$; MDE \num{s34mde_H227}~pp). \\
+H228 & The curve of uniform selection is convex in the logarithm of the budget, $g(0.5)-2g(1)+g(2)>0$ (75\%). & Not confirmed: \num{s34d_H228}~pp \num{s34ci_H228} (adjusted $p=\num{s34p_H228}$; MDE \num{s34mde_H228}~pp). \\
+H229 & The weights are significantly better than uniform selection at twice the budget (85\%). & Confirmed: \num{s34d_H229}~pp \num{s34ci_H229} (adjusted $p=\num{s34p_H229}$). \\
 \end{longtable}
 \end{center}
