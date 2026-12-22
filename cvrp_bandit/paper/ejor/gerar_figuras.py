@@ -436,7 +436,55 @@ def fig_replica():
     plt.close(fig)
 
 
+def fig_ber():
+    """Estudo 34: (a) gap medio da selecao uniforme em funcao do orcamento (escala log; pontos e ajuste isotonico) e os pesos adaptativos (RP) em 0,5, 1 e 2 vezes o orcamento, com a seta horizontal ate
+    o orcamento em que a uniforme alcanca o mesmo gap (b* = BER x b0); (b) a BER de cada braco no orcamento 1 com o IC95% bootstrap (a marca vazada indica censura)."""
+    fb, fc = RES / "analise_etapa34_ber.csv", RES / "analise_etapa34_curva.csv"
+    if not fb.exists():
+        return
+    ber, cu = pd.read_csv(fb), pd.read_csv(fc)
+    ber["censura"] = ber.censura.fillna("")
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.9), gridspec_kw={"width_ratios": [1.15, 1]})
+    ax = axs[0]
+    ax.plot(cu.nivel, cu.gap_U_isotonico, color="#1b5e9b", lw=1.2, label="Uniform (isotonic fit)")
+    ax.errorbar(cu.nivel, cu.gap_U, yerr=[cu.dif_vs_1 - cu.ic_lo, cu.ic_hi - cu.dif_vs_1], fmt="o", ms=3.5, color="#1b5e9b", capsize=2, lw=0.8, label="Uniform (mean; 95% CI of the difference from 1)")
+    rp = ber[ber.braco == "RP"].sort_values("nivel")
+    ax.scatter(rp.nivel, rp.gap, color="#d95f02", marker="s", s=22, zorder=4, label="Adaptive weights (RP)")
+    for _, r in rp.iterrows():
+        b_star = r.ber * r.nivel
+        ax.annotate("", xy=(b_star, r.gap), xytext=(r.nivel, r.gap), arrowprops=dict(arrowstyle="->", color="#d95f02", lw=0.9, ls="--" if r.censura else "-"))
+        txt = {"alto": "$\\geq$", "baixo": "$\\leq$"}.get(r.censura, "") + f"{r.ber:.2f}x"
+        ax.annotate(txt, (np.sqrt(r.nivel * b_star), r.gap), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=6, color="#d95f02")
+    ax.set_xscale("log")
+    ax.set_xticks(list(cu.nivel))
+    ax.set_xticklabels([f"{b:g}" for b in cu.nivel])
+    ax.minorticks_off()
+    ax.set_xlabel("Budget (multiple of $1500n^2$ distance evaluations)", fontsize=7)
+    ax.set_ylabel("Mean gap (%)", fontsize=7)
+    ax.set_title("(a) budget needed by uniform selection", fontsize=7)
+    ax.legend(fontsize=5.2, frameon=False, loc="upper right")
+    ax = axs[1]
+    nomes = {"Uq": "Uniform, calibrated removal", "S65": "Tuned static mixture", "HG": "HG-UCB", "SRPq": "Replay, global", "SRPi": "Replay, per instance",
+             "SRPit": "Replay, per quarter", "PTC": "Probe-then-commit", "RP": "Adaptive weights"}
+    b1 = ber[ber.nivel == 1.0].set_index("braco").reindex([a for a in nomes if a in set(ber.braco)])
+    ys = np.arange(len(b1))[::-1]
+    for y, (a, r) in zip(ys, b1.iterrows()):
+        cor = "#d95f02" if a == "RP" else "0.25"
+        ax.plot([r.ic_lo, r.ic_hi], [y, y], color=cor, lw=1.2)
+        ax.scatter([r.ber], [y], color="white" if r.censura else cor, edgecolors=cor, s=16, zorder=3)
+    ax.axvline(1, color="k", lw=0.8)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([nomes[a] for a in b1.index], fontsize=6)
+    ax.set_xlabel("Budget-equivalence ratio at budget 1", fontsize=7)
+    ax.set_title("(b) BER of each arm (95% CI)", fontsize=7)
+    for a in axs:
+        a.tick_params(labelsize=6.5)
+    fig.tight_layout()
+    fig.savefig(AQUI / "fig_ber.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_forest, fig_estrutura, fig_pool, fig_operadores, fig_sintese, fig_hibrido, fig_poolsize, fig_deslocamentos, fig_replica):
+    for f in (fig_forest, fig_estrutura, fig_pool, fig_operadores, fig_sintese, fig_hibrido, fig_poolsize, fig_deslocamentos, fig_replica, fig_ber):
         f()
         print("ok", f.__name__)
