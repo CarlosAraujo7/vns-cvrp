@@ -996,6 +996,7 @@ def estudo33():
     es = pd.read_csv(RES / "analise_etapa33_escada.csv")
     for k, (_, r) in zip(("A", "I", "T", "F", "PTC"), es.iterrows()):
         NUM[f"s33_esc_{k}"], NUM[f"s33_esc_{k}_lo"], NUM[f"s33_esc_{k}_hi"] = gt.sgn(r.estimativa), gt.sgn(r.ic_lo), gt.sgn(r.ic_hi)
+        NUM[f"s33_esc_{k}_u"] = gt.f2(r.estimativa)   # parcela sem sinal, para uso em prosa
     ex = pd.read_csv(RES / "analise_etapa33_extra.csv").iloc[0]
     NUM["s33_dist"], NUM["s33_rho_dist"], NUM["s33_p_dist"] = f"{ex.dist_media:.2f}", gt.sgn(ex.rho_dist_ganho), f"{ex.p_dist_ganho:.2f}"
     NUM["s33_rho_distK"], NUM["s33_p_distK"] = gt.sgn(ex.rho_dist_K), f"{ex.p_dist_K:.2f}"

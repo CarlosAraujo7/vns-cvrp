@@ -3218,3 +3218,13 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 **Checagens.** `checar_macros.py` OK; `checar_afirmacoes.py` OK (U1-U26); compilado duas vezes: texto principal com 50 páginas e suplemento com 112, sem '??'.
 **Arquivos desta entrada:** `paper/ejor/sec_design.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`; `CLAUDE.md`.
 **Impacto:** o manuscrito continua internamente consistente depois da integração do Estudo 34.
+
+
+## 175. Parcelas do Estudo 33 sem sinal na prosa (22/12/2026)
+
+**Pedido do pesquisador:** corrigir o sinal da parcela do Estudo 33 (observação deixada na Entrada 174).
+
+**O que mudou.** `gerar_estudos21_23.py` passa a gerar, para cada degrau do Estudo 33, a macro `s33_esc_{k}_u` com a parcela pontual sem o sinal tipográfico (as macros com sinal, usadas nas tabelas e nos intervalos do suplemento, não mudam). O texto principal (Estudo 33 em `sec_results.tex`) usa agora `s33_esc_I_u` ('about 0.46 of the gain') e o suplemento (S9, `sec_results_detail.tex`) usa `s33_esc_PTC_u` ('0.89 of their gain'). Nos intervalos listados no suplemento o sinal continua, porque há limites negativos.
+
+**Nenhum número ou conclusão mudou.** `checar_macros.py` OK; `checar_afirmacoes.py` OK (U1-U26); compilado: texto principal com 50 páginas e suplemento com 112, sem '??'.
+**Arquivos desta entrada:** `paper/ejor/gerar_estudos21_23.py`, `numeros.tex`, `numeros.json`, `sec_results.tex`, `sec_results_detail.tex`.
