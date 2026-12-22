@@ -3195,3 +3195,26 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 **Numeração.** Entrada 173. Não há estudo novo pré-registrado; a fila está vazia.
 **Arquivos desta entrada:** `paper/ejor/` (`main.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`, `sec_intro.tex`, `sec_design.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s34a/c/f.tex`, `fig_ber.pdf`, `numeros.tex/json`, `suptab.tex`, `checar_afirmacoes.py`), `results/aos_study/analise_etapa34*`, `verificacao_independente.json`, `CLAUDE.md`.
 **Impacto:** o manuscrito passa a ter uma medida de efeito comum, em orçamento, para todos os braços nas 98 instâncias; a afirmação 'metade do orçamento' fica explicitamente fora; a questão 'multiplicador ou vantagem de partida' fica declarada como aberta.
+
+## 174. Leitura de revisor do manuscrito depois da integração do Estudo 34 (22/12/2026)
+
+**Pedido do pesquisador (22/12/2026):** "Pode seguir com a leitura de revisor".
+
+**Lido:** o texto principal inteiro (PDF compilado: resumo, introdução, desenho, resultados, discussão, limitações, conclusões) e, no suplemento, o desenho do Estudo 34 (S8.28), os resultados (S9.38) e as tabelas S86 a S88.
+
+**Achados corrigidos.** Nenhum número e nenhuma conclusão mudaram.
+1. **Seção 4.2 (instâncias).** A lista dizia só que os Estudos 21 a 25 usam as instâncias X e de validação e que os 26 e 27 usam as instâncias novas, e omitia os estudos que as reutilizam (a lição da Entrada 171). Agora diz que os Estudos 30, 33 e 34 reutilizam as 98 instâncias novas do Estudo 26 e que os 31 e 32 usam as do Estudo 21.
+2. **Seção 5.5 (Estudo 34), atlas.** Dizia que todo braço tem 'a ratio above one'; o que o dado sustenta é que todo IC de 95% fica acima de 1, e é isso que o texto diz agora.
+3. **Seção 5.5 e S9.38, cordas.** As 'cordas do Estudo 25' foram calculadas aqui com os dados do Estudo 34; o texto agora diz 'cordas como as do Estudo 25' ('computed here' no suplemento).
+4. **S9.38, H229.** A frase 'beat ... by -0.17 pp' tinha sinal duplo; agora é 'by 0.17 pp (-0.17 pp [IC]; ...)'.
+5. **S9.38, p da correlação com K.** Aparecia como 'p =< 10^-4'; agora é 'p < 10^-4'.
+6. **S9.38, iterações.** A frase 'the weights run more iterations than their budget value (1.53 times)' estava confusa. Agora o texto dá as iterações da uniforme no orçamento equivalente (15.955) e no mesmo orçamento (10.387, do Estudo 26), e diz que os pesos fazem 1,53 vez as iterações da uniforme no orçamento equivalente: as iterações deles são mais baratas e, uma por uma, valem menos.
+7. **Conclusões, síntese final.** O parágrafo de síntese não trazia o valor em orçamento; agora diz que a vantagem vale cerca de 1,53 vez o orçamento da uniforme, no trecho do pool grande.
+
+**Conferido sem achado:** o resumo (250 palavras) é coerente com o Estudo 34 (a vantagem persiste no dobro do orçamento nas instâncias novas; 'vanishes ... four times the budget' é do Estudo 22, nas X antigas, 'in the estimate'). O p de R < 1 nunca é usado como evidência. A seção 4.8 usa as contagens geradas da verificação independente (949 médias, 1.485 contrastes). As listas de estudos estão consistentes nas limitações, no desenho (4.1) e no suplemento.
+
+**Não corrigido (observação, para o pesquisador):** a parcela de cada degrau do Estudo 33 sai com sinal no texto ('about +0.46 of the gain'); é a formatação da macro e é tipográfica. As pendências de prosa (a)-(d) da Entrada 171 continuam com o pesquisador.
+
+**Checagens.** `checar_macros.py` OK; `checar_afirmacoes.py` OK (U1-U26); compilado duas vezes: texto principal com 50 páginas e suplemento com 112, sem '??'.
+**Arquivos desta entrada:** `paper/ejor/sec_design.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`; `CLAUDE.md`.
+**Impacto:** o manuscrito continua internamente consistente depois da integração do Estudo 34.
