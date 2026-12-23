@@ -3258,3 +3258,22 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 **Numeração.** Estudo 35 = extensão da curva da uniforme (esta entrada); hipóteses H230 a H233.
 **Arquivos desta entrada:** `estudo_aos/run_aos_etapa35.py` (executor, regressão, avaliação), `estudo_aos/analisar_etapa35.py`, `estudo_aos/fila_35.sh`, `estudo_aos/retomar.sh` (fila 35 e seu CSV), `results/aos_study/etapa35_regressao_log.txt`, `CLAUDE.md` (ponto de retomada).
 **Impacto:** decide, sem a censura do Estudo 34, se a vantagem dos pesos adaptativos é um multiplicador de orçamento constante ou uma vantagem de partida que a uniforme alcança com mais orçamento.
+
+
+## 177. Preparação da integração do Estudo 35, antes de qualquer análise dos seus dados (22/12/2026)
+
+**Pedido do pesquisador (22/12/2026):** "Pode seguir com a preparação da integração do Estudo 35" (a fila `fila_35.sh` roda desde as 20:25, com 2 processos em prioridade baixa).
+
+**Feito (nada dos dados do Estudo 35 foi lido; a fila continua gravando `results/aos_study/etapa35_eval.csv`, que NÃO entra neste commit):**
+1. `estudo35(res=None)` em `paper/ejor/gerar_estudos21_23.py` (chamado por `gerar_tabelas.main()`; só roda se `analise_etapa35.csv` existir): macros `s35` (contrastes, flags H230-H233, R e seus IC, p da H231, BER e censuras do RP em 0,5/1/2 e do atlas na curva de sete níveis, também por conjunto, a curva e o ajuste isotônico, cordas, BER por instância do RP em 1 e 2 com o Spearman com K, iterações em b*, a maior mudança de uma BER do nível 1 entre as curvas de cinco e de sete níveis, `s35_dber_max_1`, e a avaliabilidade de R) e as tabelas `tab_s35a.tex` (BER do RP nas curvas de cinco e de sete níveis, lado a lado), `tab_s35c.tex` (a curva em sete níveis, com a origem de cada nível) e `tab_s35f.tex` (testes confirmatórios, n.e. para H230/H231 não avaliáveis).
+2. `verifica_s35` em `estudo_aos/verificacao_independente.py`: recomputa só com a biblioteca padrão e direto dos CSV brutos (Estudos 26, 30, 33, 34 e 35) todos os contrastes de `analise_etapa35.csv` (inclusive ln R e a curvatura U@1 - 2 U@2 + U@4), as BER e suas censuras (geral e por conjunto), a curva e o ajuste isotônico, R, a BER por instância do RP em 1 e 2 com o Spearman com K, as cordas e as macros `s35_gap_U_*`; confere 392 execuções e chaves únicas.
+3. `fig_ber35(res=None)` em `paper/ejor/gerar_figuras.py` (rodar só `fig_um.py fig_ber35`): a curva de sete níveis (os níveis novos com marca vazada) e as setas do RP; a figura do Estudo 34 (`fig_ber`) não muda.
+4. Suplemento: desenho do Estudo 35 (S8.29, `sec:s35design`, em `sec_design_detail.tex`, com a declaração de que as estimativas pontuais eram conhecidas) e a S3 (commit `6adc702`, entrada 176, 'Studies 18 to 35').
+
+**Ensaio com dados FABRICADOS, fora do repositório** (`scratchpad/ensaio35.py`): um `etapa35_eval.csv` fabricado a partir da uniforme do Estudo 34 no nível 3 (gap x 0,90 e x 0,80 mais ruído), `analisar_etapa35.py` gravando na pasta do ensaio, `estudo35()` com as tabelas desviadas para lá, `verifica_s35` (0 problemas: 13 contrastes e 63 valores) e oito erros plantados um a um (uma BER, um contraste, ln R, o ajuste isotônico, a mediana da BER por instância, uma corda, uma censura por conjunto e uma macro), TODOS detectados; a figura foi gerada e conferida. Os números do ensaio são fabricados e não foram usados para nada.
+
+**Regressão do pipeline real:** `gerar_tabelas.py` (estudo35: nada gerado; 14.925 números, os mesmos), `verificacao_independente.py` OK (1.485 contrastes, saída idêntica), `checar_macros.py` OK, `checar_afirmacoes.py` OK (U1-U26); compilado duas vezes: texto principal 50 páginas, suplemento 113 (era 112: o desenho novo), sem '??'.
+
+**Falta depois dos dados:** U27 em `checar_afirmacoes.py` (com as afirmações que o resultado sustentar), os resultados no suplemento (S9, com `\input` de `tab_s35a/c/f` e a figura), H230-H233 na tabela de hipóteses, a linha 35 da tabela de estudos, o texto principal (trocar o 'undetermined' do Estudo 34 pelo resultado, pelas regras (a)-(f) da Entrada 176), 'thirty-five', as listas de estudos por problema e instâncias.
+**Arquivos desta entrada:** `paper/ejor/gerar_estudos21_23.py`, `paper/ejor/gerar_figuras.py`, `estudo_aos/verificacao_independente.py`, `paper/ejor/sec_design_detail.tex`, `paper/ejor/supplement.tex`, `paper/ejor/suptab.tex`.
+**Impacto:** a integração do Estudo 35 fica pronta e testada antes da análise única, como nos Estudos 30 a 34.

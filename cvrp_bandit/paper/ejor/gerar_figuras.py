@@ -484,7 +484,42 @@ def fig_ber():
     plt.close(fig)
 
 
+def fig_ber35(res=None):
+    """Estudo 35: gap medio da selecao uniforme em funcao do orcamento na curva de sete niveis (escala log; pontos e ajuste isotonico; 4 e 6 vezes sao deste estudo) e os pesos adaptativos (RP) em
+    0,5, 1 e 2 vezes o orcamento, com a seta horizontal ate o orcamento em que a uniforme alcanca o mesmo gap (b* = BER x b0). `res`: pasta dos CSV (padrao RES; o ensaio usa outra)."""
+    res = RES if res is None else Path(res)
+    fb, fc = res / "analise_etapa35_ber.csv", res / "analise_etapa35_curva.csv"
+    if not fb.exists():
+        return
+    ber, cu = pd.read_csv(fb), pd.read_csv(fc)
+    ber["censura"] = ber.censura.fillna("")
+    fig, ax = plt.subplots(figsize=(3.6, 2.8))
+    ax.plot(cu.nivel, cu.gap_U_isotonico, color="#1b5e9b", lw=1.2, label="Uniform (isotonic fit)")
+    velho, novo = cu[cu.nivel <= 3.0], cu[cu.nivel > 3.0]
+    for parte, mk, rot in ((velho, "o", "Uniform, Studies 26 and 34 (95% CI of the difference from 1)"), (novo, "D", "Uniform, this study")):
+        ax.errorbar(parte.nivel, parte.gap_U, yerr=[parte.dif_vs_1 - parte.ic_lo, parte.ic_hi - parte.dif_vs_1], fmt=mk, ms=3.5, color="#1b5e9b", mfc="white" if mk == "D" else "#1b5e9b",
+                    capsize=2, lw=0.8, label=rot)
+    rp = ber[ber.braco == "RP"].sort_values("nivel")
+    ax.scatter(rp.nivel, rp.gap, color="#d95f02", marker="s", s=22, zorder=4, label="Adaptive weights (RP)")
+    for _, r in rp.iterrows():
+        b_star = r.ber * r.nivel
+        ax.annotate("", xy=(b_star, r.gap), xytext=(r.nivel, r.gap), arrowprops=dict(arrowstyle="->", color="#d95f02", lw=0.9, ls="--" if r.censura else "-"))
+        txt = {"alto": "$\\geq$", "baixo": "$\\leq$"}.get(r.censura, "") + f"{r.ber:.2f}x"
+        ax.annotate(txt, (np.sqrt(r.nivel * b_star), r.gap), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=6, color="#d95f02")
+    ax.set_xscale("log")
+    ax.set_xticks(list(cu.nivel))
+    ax.set_xticklabels([f"{b:g}" for b in cu.nivel])
+    ax.minorticks_off()
+    ax.set_xlabel("Budget (multiple of $1500n^2$ distance evaluations)", fontsize=7)
+    ax.set_ylabel("Mean gap (%)", fontsize=7)
+    ax.legend(fontsize=5.2, frameon=False, loc="upper right")
+    ax.tick_params(labelsize=6.5)
+    fig.tight_layout()
+    fig.savefig((AQUI if res == RES else res) / "fig_ber35.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_forest, fig_estrutura, fig_pool, fig_operadores, fig_sintese, fig_hibrido, fig_poolsize, fig_deslocamentos, fig_replica, fig_ber):
+    for f in (fig_forest, fig_estrutura, fig_pool, fig_operadores, fig_sintese, fig_hibrido, fig_poolsize, fig_deslocamentos, fig_replica, fig_ber, fig_ber35):
         f()
         print("ok", f.__name__)
