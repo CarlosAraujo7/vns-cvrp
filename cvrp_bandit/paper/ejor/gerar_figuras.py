@@ -519,7 +519,59 @@ def fig_ber35(res=None):
     plt.close(fig)
 
 
+def fig_ber36(res=None):
+    """Estudo 36: (a) gap medio da selecao uniforme em funcao do orcamento na curva de oito niveis (escala log; pontos e ajuste isotonico; 8 vezes e deste estudo) e os pesos adaptativos (RP) em
+    0,5, 1, 2 e 4 vezes o orcamento (4 vezes e deste estudo), com a seta horizontal ate o orcamento em que a uniforme alcanca o mesmo gap (b* = BER x b0); (b) a BER do RP em funcao de b0 com o IC95%
+    (um multiplicador constante e uma reta horizontal). `res`: pasta dos CSV (padrao RES; o ensaio usa outra)."""
+    res = RES if res is None else Path(res)
+    fb, fc = res / "analise_etapa36_ber.csv", res / "analise_etapa36_curva.csv"
+    if not fb.exists():
+        return
+    ber, cu = pd.read_csv(fb), pd.read_csv(fc)
+    ber["censura"] = ber.censura.fillna("")
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 2.8), gridspec_kw=dict(width_ratios=[1.45, 1]))
+    ax.plot(cu.nivel, cu.gap_U_isotonico, color="#1b5e9b", lw=1.2, label="Uniform (isotonic fit)")
+    velho, novo = cu[cu.nivel <= 6.0], cu[cu.nivel > 6.0]
+    for parte, mk, rot in ((velho, "o", "Uniform, Studies 26, 34 and 35 (95% CI of the difference from 1)"), (novo, "D", "Uniform, this study")):
+        ax.errorbar(parte.nivel, parte.gap_U, yerr=[parte.dif_vs_1 - parte.ic_lo, parte.ic_hi - parte.dif_vs_1], fmt=mk, ms=3.5, color="#1b5e9b", mfc="white" if mk == "D" else "#1b5e9b",
+                    capsize=2, lw=0.8, label=rot)
+    rp = ber[ber.braco == "RP"].sort_values("nivel")
+    for parte, cheio, rot in ((rp[rp.nivel < 4.0], True, "Adaptive weights (RP), Studies 26 and 34"), (rp[rp.nivel >= 4.0], False, "Adaptive weights (RP), this study")):
+        ax.scatter(parte.nivel, parte.gap, color="#d95f02", facecolors="#d95f02" if cheio else "white", marker="s", s=22, zorder=4, label=rot)
+    for _, r in rp.iterrows():
+        b_star = r.ber * r.nivel
+        ax.annotate("", xy=(b_star, r.gap), xytext=(r.nivel, r.gap), arrowprops=dict(arrowstyle="->", color="#d95f02", lw=0.9, ls="--" if r.censura else "-"))
+        txt = {"alto": "$\\geq$", "baixo": "$\\leq$"}.get(r.censura, "") + f"{r.ber:.2f}x"
+        ax.annotate(txt, (np.sqrt(r.nivel * b_star), r.gap), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=6, color="#d95f02")
+    ax.set_xscale("log")
+    ax.set_xticks(list(cu.nivel))
+    ax.set_xticklabels([f"{b:g}" for b in cu.nivel])
+    ax.minorticks_off()
+    ax.set_xlabel("Budget (multiple of $1500n^2$ distance evaluations)", fontsize=7)
+    ax.set_ylabel("Mean gap (%)", fontsize=7)
+    ax.set_title("(a) budget needed by uniform selection", fontsize=7)
+    ax.legend(fontsize=5.0, frameon=False, loc="upper right")
+    ax.tick_params(labelsize=6.5)
+    bx.errorbar(rp.nivel, rp.ber, yerr=[rp.ber - rp.ic_lo, rp.ic_hi - rp.ber], fmt="s", ms=4, color="#d95f02", capsize=2, lw=0.9)
+    for _, r in rp.iterrows():
+        if r.censura:
+            bx.annotate({"alto": "$\\geq$", "baixo": "$\\leq$"}[r.censura], (r.nivel, r.ber), textcoords="offset points", xytext=(6, 0), fontsize=6, color="#d95f02")
+    bx.axhline(1.0, color="0.6", lw=0.7, ls=":")
+    bx.set_xscale("log")
+    bx.set_xticks(list(rp.nivel))
+    bx.set_xticklabels([f"{b:g}" for b in rp.nivel])
+    bx.minorticks_off()
+    bx.set_xlim(0.4, 5.0)
+    bx.set_xlabel("Budget of the adaptive weights, $b_0$", fontsize=7)
+    bx.set_ylabel("Budget-equivalence ratio (95% CI)", fontsize=7)
+    bx.set_title("(b) BER of the adaptive weights", fontsize=7)
+    bx.tick_params(labelsize=6.5)
+    fig.tight_layout()
+    fig.savefig((AQUI if res == RES else res) / "fig_ber36.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    for f in (fig_forest, fig_estrutura, fig_pool, fig_operadores, fig_sintese, fig_hibrido, fig_poolsize, fig_deslocamentos, fig_replica, fig_ber, fig_ber35):
+    for f in (fig_forest, fig_estrutura, fig_pool, fig_operadores, fig_sintese, fig_hibrido, fig_poolsize, fig_deslocamentos, fig_replica, fig_ber, fig_ber35, fig_ber36):
         f()
         print("ok", f.__name__)

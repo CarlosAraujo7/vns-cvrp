@@ -3443,3 +3443,59 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 **Numeração.** Estudo 36 = os pesos com quatro vezes o orçamento (esta entrada); hipóteses H234 a H237.
 **Arquivos desta entrada:** `estudo_aos/run_aos_etapa36.py` (executor, regressão, avaliação), `estudo_aos/analisar_etapa36.py`, `estudo_aos/fila_36.sh`, `estudo_aos/retomar.sh` (a fila 36 e seu CSV), `results/aos_study/etapa36_regressao_log.txt`, `CLAUDE.md` (ponto de retomada).
 **Impacto:** testa com o maior intervalo de orçamento disponível se o valor em orçamento da vantagem dos pesos encolhe, e se a vantagem desaparece com 4x também nas instâncias novas com muitas rotas.
+
+## 182. Preparação da integração do Estudo 36, antes de qualquer análise dos seus dados (23/12/2026)
+
+**Pedido do pesquisador (23/12/2026):** "Pode seguir quando a fila terminar". A fila `fila_36.sh` roda desde as 11:06 com 2 processos em prioridade baixa. A preparação segue o padrão da Entrada 177: ela reduz o que fica para depois da análise única e é testada antes de qualquer dado.
+
+**Feito.** Nenhum dado do Estudo 36 foi lido. A fila continua gravando `results/aos_study/etapa36_eval.csv`, que NÃO entra neste commit. O gerador e a verificação só rodam se `analise_etapa36.csv` existir.
+1. `estudo36(res=None)` em `paper/ejor/gerar_estudos21_23.py`, chamado por `gerar_tabelas.main()`.
+   - **Macros s36:**
+     - os contrastes e as flags H234-H237;
+     - R4, Q e R2, com os IC95% e IC90% e os p bootstrap;
+     - o p bruto e o de Holm da H235;
+     - a inclinação de ln BER contra ln b0, com IC;
+     - as BER e as censuras do RP em 0,5, 1, 2 e 4 e do atlas, também por conjunto;
+     - a curva de oito níveis e o ajuste isotônico, e as cordas até 8x;
+     - a BER por instância do RP em 1, 2 e 4, com o Spearman com K;
+     - as iterações em b*;
+     - `s36_dber_max`, a maior mudança de uma BER entre as curvas de sete e de oito níveis;
+     - `s36_aval_R4` e `s36_aval_Q`.
+   - **Tabelas:**
+     - `tab_s36a.tex`: a BER do RP nas curvas de sete e de oito níveis, mais as colunas por conjunto;
+     - `tab_s36c.tex`: a curva com a origem de cada nível;
+     - `tab_s36f.tex`: os testes confirmatórios, com p ajustado por Holm e 'n.e.' quando não avaliável.
+2. `verifica_s36` em `estudo_aos/verificacao_independente.py`. Só com a biblioteca padrão e direto dos CSV brutos dos Estudos 26, 30, 33, 34, 35 e 36, recomputa:
+   - todos os contrastes, inclusive ln R4;
+   - as BER e as censuras, geral e por conjunto;
+   - a curva e o ajuste isotônico;
+   - R4, Q, R2 e a inclinação;
+   - a BER por instância em 1, 2 e 4 e o Spearman;
+   - as cordas e as macros `s36_gap_U_*`.
+   Também confere 392 execuções e chaves únicas.
+3. `fig_ber36(res=None)` em `paper/ejor/gerar_figuras.py` (rodar só `fig_um.py fig_ber36`). Painel (a): a curva de oito níveis e as setas do RP, com o nível novo da uniforme e o RP@4 em marcas vazadas. Painel (b): a BER do RP contra b0, com o IC; um multiplicador constante aparece como uma reta horizontal.
+4. Suplemento: o desenho do Estudo 36 (S8.30, `sec:s36design`), com a declaração de que os resultados dos Estudos 34 e 35 eram conhecidos e de que H235 não é independente da H231. Em S3: o commit `b6baa7b`, a entrada 181 e 'Studies 18 to 36'.
+
+**Ensaio com dados FABRICADOS, fora do repositório** (`scratchpad/ensaio36.py`):
+- **Dados fabricados:** um `etapa36_eval.csv` montado a partir do RP@2 do Estudo 34 (gap x 0,80) e da U@6 do Estudo 35 (gap x 0,93), mais ruído.
+- **O que rodou:** `analisar_etapa36.py`, gravando na pasta do ensaio; `estudo36()`, com as tabelas desviadas para lá (376 macros, nenhuma chave esperada ausente); `verifica_s36`, com 0 problemas em 11 contrastes e 78 valores.
+- **Erros plantados um a um:** uma BER, um contraste, ln R4, as vitórias de H237, o ajuste isotônico em 8x, a mediana da BER por instância em 4x, Q, a inclinação, uma corda, uma censura por conjunto e uma macro. TODOS foram detectados.
+  - Na primeira rodada a censura plantada caiu numa linha que já estava censurada no dado fabricado e não mudava nada. Era um defeito do ensaio, não da verificação; com outra linha ela foi detectada.
+- **Figura:** gerada e vista (legível).
+- Os números do ensaio são fabricados e não foram usados para nada.
+
+**Regressão do pipeline real:**
+- `gerar_tabelas.py`: estudo36 não gerou nada; 15.253 números, os mesmos.
+- `verificacao_independente.py` OK: 1.498 contrastes, saída idêntica.
+- `checar_macros.py` OK; `checar_afirmacoes.py` OK (U1-U27).
+- Compilado duas vezes: texto principal 50 páginas, suplemento 117 (era 116; a diferença é o desenho novo), sem '??'.
+
+**Falta depois dos dados:**
+- U28 em `checar_afirmacoes.py`;
+- os resultados no suplemento (S9, com `\input` de `tab_s36a/c/f` e a figura);
+- H234-H237 na tabela de hipóteses e a linha 36 na tabela de estudos;
+- o texto principal: resultados, discussão, limitação, RQ4, introdução e talvez o resumo (regra (b) da Entrada 181);
+- 'thirty-six' e as listas de estudos.
+
+**Arquivos desta entrada:** `paper/ejor/gerar_estudos21_23.py`, `paper/ejor/gerar_figuras.py`, `estudo_aos/verificacao_independente.py`, `paper/ejor/sec_design_detail.tex`, `paper/ejor/supplement.tex`, `paper/ejor/suptab.tex`.
+**Impacto:** a integração do Estudo 36 fica pronta e testada antes da análise única.

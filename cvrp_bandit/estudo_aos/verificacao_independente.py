@@ -1647,6 +1647,111 @@ def verifica_s35(num, base35=None):
     return nm, nc
 
 
+def verifica_s36(num, base36=None):
+    """Estudo 36: recomputa, so com a biblioteca padrao e direto dos CSV brutos (media das 2 seeds viaveis por instancia), a diferenca media, as vitorias, as derrotas e n de todos os contrastes de
+    analise_etapa36.csv (e ln R4 da H235); a curva da uniforme em oito niveis e o seu ajuste isotonico; a estimativa pontual e a censura de todas as BER (geral e por conjunto); R4, Q, R2 e a inclinacao
+    de ln BER_RP contra ln b0; a BER por instancia do RP em 1, 2 e 4 (mediana, quartis, censuras) e a sua correlacao de Spearman com K; e as BER de corda. Nivel 1: Estudos 26, 30 e 33; niveis 0,5 a 3
+    da uniforme e 0,5 e 2 do RP: etapa34_eval.csv; niveis 4 e 6 da uniforme: etapa35_eval.csv; RP@4 e U@8: etapa36_eval.csv (392 execucoes, sem chave duplicada). `base36`: pasta dos arquivos do
+    Estudo 36 (padrao RES; o ensaio usa outra). Os intervalos bootstrap nao sao refeitos."""
+    import math
+    nm = nc = 0
+    b36 = RES if base36 is None else Path(base36)
+    an = b36 / "analise_etapa36.csv"
+    if not an.exists():
+        return nm, nc
+    niv = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0)
+    por, cj = defaultdict(list), {}
+    _le_gaps("etapa26_eval.csv", lambda b: True, lambda b: b[len("s26_"):] + "@1", por, cj)
+    _le_gaps("etapa30_eval.csv", lambda b: b == "s30_SRPq", lambda b: "SRPq@1", por, cj)
+    _le_gaps("etapa33_eval.csv", lambda b: True, lambda b: b[len("s33_"):] + "@1", por, cj)
+    _le_gaps("etapa34_eval.csv", lambda b: True, lambda b, r: f"{b[len('s34_'):]}@{float(r['nivel']):g}", por, cj, com_linha=True)
+    _le_gaps("etapa35_eval.csv", lambda b: True, lambda b, r: f"{b[len('s35_'):]}@{float(r['nivel']):g}", por, cj, com_linha=True)
+    _le_gaps("etapa36_eval.csv", lambda b: True, lambda b, r: f"{b[len('s36_'):]}@{float(r['nivel']):g}", por, cj, base=b36, com_linha=True)
+    chaves = [(r["braco"], r["nivel"], r["instancia"], r["seed"]) for r in csv.DictReader(open(b36 / "etapa36_eval.csv", encoding="utf-8"))]
+    if len(chaves) != len(set(chaves)):
+        problemas.append("etapa36_eval.csv: chaves (braco, nivel, instancia, seed) duplicadas")
+    if base36 is None and len(chaves) != 392:
+        problemas.append(f"etapa36_eval.csv: {len(chaves)} execucoes, esperadas 392")
+    med = {k: statistics.fmean(v) for k, v in por.items()}
+    rots = {f"U@{b:g}" for b in niv} | {"RP@0.5", "RP@1", "RP@2", "RP@4"} | {f"{a}@1" for a in ("Uq", "S65", "HG", "SRPq", "SRPi", "SRPit", "PTC")}
+    uni = sorted(i for i in cj if all((a, i) in med for a in rots))
+    sub_de = lambda c: uni if c in ("", "nan", None) else [i for i in uni if cj[i] == c]  # noqa: E731
+    val = lambda a, i: (med[("U@1", i)] - 2 * med[("U@2", i)] + med[("U@4", i)]) if a == "curv124" else (0.0 if a == "zero" else med[(a, i)])  # noqa: E731
+    gmed = lambda a, inst: statistics.fmean(med[(a, i)] for i in inst)  # noqa: E731
+
+    def ber_pt(a, b0, inst):
+        g = _pav_dec([gmed(f"U@{b:g}", inst) for b in niv])
+        bs, c = _b_estrela(g, gmed(f"{a}@{b0:g}", inst), niv)
+        return bs / b0, c
+
+    for r in csv.DictReader(open(an, encoding="utf-8")):
+        if r["id"].startswith("H235 "):
+            lnr = math.log(ber_pt("RP", 4.0, uni)[0] / ber_pt("RP", 0.5, uni)[0])
+            if abs(lnr - float(r["dif_pp"])) > 1e-9:
+                problemas.append(f"analise_etapa36.csv H235: ln R4 {lnr:.6f} vs {float(r['dif_pp']):.6f}")
+            nc += 1
+            continue
+        sub = sub_de(r.get("conjunto"))
+        dif = [val(r["a"], i) - val(r["b"], i) for i in sub]
+        dif = [0.0 if abs(x) < 1e-9 else x for x in dif]
+        r = {**r, **{c: str(int(float(r[c]))) for c in ("vit_a", "der_a", "n_inst")}}       # gravadas como float (a linha da H235 nao tem vitorias)
+        _confere_linha("analise_etapa36.csv", r, len(sub), dif, problemas)
+        nc += 1
+    for arq, por_conj in (("analise_etapa36_ber.csv", False), ("analise_etapa36_ber_conjunto.csv", True)):
+        for r in csv.DictReader(open(b36 / arq, encoding="utf-8")):
+            inst = sub_de(r["conjunto"]) if por_conj else uni
+            v, c = ber_pt(r["braco"], float(r["nivel"]), inst)
+            g = gmed(f"{r['braco']}@{float(r['nivel']):g}", inst)
+            if abs(v - float(r["ber"])) > 1e-9 or c != r["censura"] or abs(g - float(r["gap"])) > 1e-9:
+                problemas.append(f"{arq} {r.get('conjunto', '')} {r['braco']}@{r['nivel']}: BER {v:.6f}/{c!r} vs {r['ber']}/{r['censura']!r}; gap {g:.6f} vs {r['gap']}")
+            nm += 1
+    gU = [gmed(f"U@{b:g}", uni) for b in niv]
+    iso = _pav_dec(gU)
+    for k, r in enumerate(csv.DictReader(open(b36 / "analise_etapa36_curva.csv", encoding="utf-8"))):
+        if abs(gU[k] - float(r["gap_U"])) > 1e-9 or abs(iso[k] - float(r["gap_U_isotonico"])) > 1e-9 or abs(gU[k] - gU[1] - float(r["dif_vs_1"])) > 1e-9:
+            problemas.append(f"analise_etapa36_curva.csv nivel {r['nivel']}: {gU[k]:.6f}/{iso[k]:.6f} vs {r['gap_U']}/{r['gap_U_isotonico']}")
+        nm += 1
+    ex = next(csv.DictReader(open(b36 / "analise_etapa36_extra.csv", encoding="utf-8")))
+    K = {}
+    for c in ("X_FRESH", "SYN_REP"):
+        for r in csv.DictReader(open(ROOT_INST / c / "metadata.csv", encoding="utf-8")):
+            K[r["nome"]] = float(r["rotas_ref"])
+    bp = {b: ber_pt("RP", b, uni)[0] for b in (0.5, 1.0, 2.0, 4.0)}
+    xs = [math.log(b) for b in (0.5, 1.0, 2.0, 4.0)]
+    ys = [math.log(bp[b]) for b in (0.5, 1.0, 2.0, 4.0)]
+    mx, my = statistics.fmean(xs), statistics.fmean(ys)
+    inc = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    confs = [("R4", bp[4.0] / bp[0.5], ex["R4"]), ("Q", bp[4.0] / bp[1.0], ex["Q"]), ("R2", bp[2.0] / bp[0.5], ex["R2"]), ("inclinacao", inc, ex["inclinacao"])]
+    for b0 in (1.0, 2.0, 4.0):
+        bi, ci = [], []
+        for i in uni:
+            g = _pav_dec([med[(f"U@{b:g}", i)] for b in niv])
+            bs, c = _b_estrela(g, med[(f"RP@{b0:g}", i)], niv)
+            bi.append(bs / b0)
+            ci.append(c)
+        q1, md, q3 = statistics.quantiles(bi, n=4, method="inclusive")
+        t = f"{b0:g}"
+        confs += [(f"ber{t}_inst_mediana", md, ex[f"ber{t}_inst_mediana"]), (f"ber{t}_inst_q1", q1, ex[f"ber{t}_inst_q1"]), (f"ber{t}_inst_q3", q3, ex[f"ber{t}_inst_q3"]),
+                  (f"ber{t}_inst_cens_alto", ci.count("alto"), ex[f"ber{t}_inst_cens_alto"]), (f"ber{t}_inst_cens_baixo", ci.count("baixo"), ex[f"ber{t}_inst_cens_baixo"]),
+                  (f"rho{t}_K", _spearman([K[i] for i in uni], bi), ex[f"rho{t}_K"])]
+    for nome, v, ref in confs:
+        if abs(v - float(ref)) > 1e-6:
+            problemas.append(f"analise_etapa36_extra.csv {nome}: {v:.6f} vs {ref}")
+        nm += 1
+    b1 = ber_pt("RP", 1.0, uni)[0]
+    for r in csv.DictReader(open(b36 / "analise_etapa36_corda.csv", encoding="utf-8")):
+        rr = float(r["r"])
+        f = math.exp((gmed("RP@1", uni) - gU[1]) * math.log(rr) / (gmed(f"U@{rr:g}", uni) - gU[1]))
+        if abs(f - float(r["ber_corda"])) > 1e-9 or abs(b1 - float(r["ber_curva"])) > 1e-9:
+            problemas.append(f"analise_etapa36_corda.csv r={r['r']}: {f:.6f} vs {r['ber_corda']}")
+        nm += 1
+    for chave, valor in num.items():
+        if chave.startswith("s36_gap_U_"):
+            b = {"05": 0.5, "1": 1.0, "15": 1.5, "2": 2.0, "3": 3.0, "4": 4.0, "6": 6.0, "8": 8.0}[chave[len("s36_gap_U_"):]]
+            nm += confere(chave, valor, gmed(f"U@{b:g}", uni), 3)
+    return nm, nc
+
+
 def verifica_gaps(eval_csv, analise_csv, num, prefixo, braco_de_chave, extra_csvs=()):
     """Estudos 8-10: recomputa, so com a biblioteca padrao, a media de gap de cada braco (macros `<prefixo>_gap_*`) e a
     diferenca media, vitorias e derrotas de todos os contrastes do CSV de analise, direto do CSV bruto (media das seeds por
@@ -1902,6 +2007,11 @@ def main():
     cont += n35c
     if n35m or n35c:
         print(f"(2c) Estudo 35 (curva da uniforme em sete niveis): {n35c} contrastes e {n35m} valores (BER, curva, R, BER por instancia, cordas, macros) conferidos")
+    n36m, n36c = verifica_s36(num)
+    outros += n36m
+    cont += n36c
+    if n36m or n36c:
+        print(f"(2c) Estudo 36 (os pesos com 4x o orcamento, curva em oito niveis): {n36c} contrastes e {n36m} valores (BER, curva, R4, Q, R2, inclinacao, BER por instancia, cordas, macros) conferidos")
     print(f"(2) contrastes: {cont} conferidos (diferenca media, vitorias, derrotas)")
     print(f"execucoes lidas no total: {tot}")
     (RES / "verificacao_independente.json").write_text(json.dumps(

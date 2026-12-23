@@ -1261,9 +1261,121 @@ def estudo35(res=None):
         "tab:s35f", r"Hyp. & Prediction & Estimate [CI] & $p$ & Conf.", lin, "llccc"))
 
 
+def estudo36(res=None):
+    """Estudo 36 (os pesos com quatro vezes o orcamento e a uniforme com oito). Entradas 181 (pre-registro) e de resultados; prefixo s36. `res`: pasta dos arquivos do Estudo 36 (padrao RES; o ensaio usa
+    outra). A curva tem oito niveis (0,5; 1; 1,5; 2; 3 dos Estudos 26 e 34; 4 e 6 do Estudo 35; 8 deste estudo); o RP tem quatro (0,5; 1; 2 dos Estudos 26 e 34; 4 deste estudo)."""
+    res = RES if res is None else Path(res)
+    if not (res / "analise_etapa36.csv").exists():
+        print("estudo36: sem analise_etapa36.csv, nada gerado")
+        return
+    aa = pd.read_csv(res / "analise_etapa36.csv")
+    macros_linhas("s36", aa[aa.vit_a.notna()])
+    flags_hipoteses("s36", res / "analise_etapa36_hipoteses.csv", 234)
+    NUM["s36_n_inst"] = str(int(aa.n_inst.iloc[0]))
+    ev = pd.read_csv(res / "etapa36_eval.csv")
+    NUM["s36_nruns"] = milhar(len(ev))
+    NUM["s36_nruns_tot"] = milhar(len(ev) + 392 + 1176 + 98 * 2 * 9)             # mais os 392 do Estudo 35, os 1.176 do Estudo 34 e o nivel 1 reutilizado (9 bracos x 98 instancias x 2 seeds)
+    NUM["s36_ninv"] = str(int((~ev.viavel.astype(bool)).sum()))
+    ex = pd.read_csv(res / "analise_etapa36_extra.csv").iloc[0]
+    h35 = aa[aa.id.str.startswith("H235 ")].iloc[0]
+    for k in ("R4", "Q", "R2"):
+        NUM[f"s36_{k}"], NUM[f"s36_{k}_lo"], NUM[f"s36_{k}_hi"] = f"{ex[k]:.2f}", f"{ex[k + '_ic_lo']:.2f}", f"{ex[k + '_ic_hi']:.2f}"
+        NUM[f"s36_{k}90_lo"], NUM[f"s36_{k}90_hi"] = f"{ex[k + '_ic90_lo']:.2f}", f"{ex[k + '_ic90_hi']:.2f}"
+        NUM[f"s36_p{k}"] = gt.padj(ex[f"p_ln{k}"])
+    NUM["s36p_H235"], NUM["s36apr_H235"] = gt.padj(h35.p_holm), f"{h35.p_bruto:.3f}"
+    NUM["s36_inc"], NUM["s36_inc_lo"], NUM["s36_inc_hi"] = gt.sgn(ex.inclinacao), gt.sgn(ex.inclinacao_ic_lo), gt.sgn(ex.inclinacao_ic_hi)
+    for b in ("1", "2", "4"):
+        NUM[f"s36_beri{b}_med"], NUM[f"s36_beri{b}_q1"], NUM[f"s36_beri{b}_q3"] = f"{ex[f'ber{b}_inst_mediana']:.2f}", f"{ex[f'ber{b}_inst_q1']:.2f}", f"{ex[f'ber{b}_inst_q3']:.2f}"
+        NUM[f"s36_beri{b}_cens_alto"], NUM[f"s36_beri{b}_cens_baixo"] = str(int(ex[f"ber{b}_inst_cens_alto"])), str(int(ex[f"ber{b}_inst_cens_baixo"]))
+        NUM[f"s36_rho{b}_K"], NUM[f"s36_p{b}_K"] = gt.sgn(ex[f"rho{b}_K"]), gt.padj(ex[f"p{b}_K"])
+        NUM[f"s36_it_Ubstar{b}"], NUM[f"s36_it_RP{b}"] = milhar(int(round(ex[f"it_U_bstar{b}"]))), milhar(int(round(ex[f"it_RP{b}"])))
+        NUM[f"s36_it_ratio{b}"] = f"{ex[f'it_RP{b}'] / ex[f'it_U_bstar{b}']:.2f}"
+    NUM["s36_brier"] = f"{ex.brier:.3f}"
+    nv = lambda b: f"{b:g}".replace(".", "")  # noqa: E731
+    ber = pd.read_csv(res / "analise_etapa36_ber.csv")
+    for _, r in ber.iterrows():
+        k = f"s36_ber_{r.braco}_{nv(r.nivel)}"
+        NUM[k], NUM[k + "_lo"], NUM[k + "_hi"] = _ber_txt(r), f"{r.ic_lo:.2f}", f"{r.ic_hi:.2f}"
+        NUM[k + "_lo90"], NUM[k + "_hi90"] = f"{r.ic90_lo:.2f}", f"{r.ic90_hi:.2f}"
+        NUM[k + "_cens"] = f"{100 * (r.frac_cens_baixo + r.frac_cens_alto):.1f}"
+    porc = pd.read_csv(res / "analise_etapa36_ber_conjunto.csv")
+    for _, r in porc.iterrows():
+        k = f"s36_ber{'X' if r.conjunto == 'X_FRESH' else 'S'}_{r.braco}_{nv(r.nivel)}"
+        NUM[k], NUM[k + "_lo"], NUM[k + "_hi"] = _ber_txt(r), f"{r.ic_lo:.2f}", f"{r.ic_hi:.2f}"
+        NUM[k + "_cens"] = f"{100 * (r.frac_cens_baixo + r.frac_cens_alto):.1f}"
+    cu = pd.read_csv(res / "analise_etapa36_curva.csv")
+    for _, r in cu.iterrows():
+        k = nv(r.nivel)
+        NUM[f"s36_gap_U_{k}"], NUM[f"s36_gUiso_{k}"] = f"{r.gap_U:.3f}", f"{r.gap_U_isotonico:.3f}"
+        NUM[f"s36_dU_{k}"], NUM[f"s36_dU_{k}_lo"], NUM[f"s36_dU_{k}_hi"] = gt.sgn(r.dif_vs_1), gt.sgn(r.ic_lo), gt.sgn(r.ic_hi)
+    NUM["s36_n_iso_viol"] = str(int((cu.gap_U - cu.gap_U_isotonico).abs().gt(1e-12).sum()))   # niveis em que a regressao isotonica mudou a media
+    co = pd.read_csv(res / "analise_etapa36_corda.csv")
+    for _, r in co.iterrows():
+        NUM[f"s36_corda_{nv(r.r)}"], NUM[f"s36_vies_{nv(r.r)}"] = f"{r.ber_corda:.2f}", gt.sgn(r.vies)
+    # mudanca das BER do nivel 1 e do RP em 0,5 e 2 entre a curva de sete niveis (Estudo 35) e a de oito (exploratorio)
+    f35 = RES / "analise_etapa35_ber.csv"
+    if f35.exists():
+        b35 = pd.read_csv(f35).set_index(["braco", "nivel"])
+        dmax = max(abs(r.ber - b35.loc[(r.braco, r.nivel)].ber) for _, r in ber.iterrows() if (r.braco, r.nivel) in b35.index)
+        NUM["s36_dber_max"] = f"{dmax:.2f}"
+    else:
+        b35 = None
+    # tabela a: a BER do RP em 0,5, 1, 2 e 4 nas curvas de sete (Estudo 35) e de oito niveis
+    lb = ber.set_index(["braco", "nivel"])
+    lc = porc.set_index(["conjunto", "braco", "nivel"])
+    cens = lambda r: f"{100 * (r.frac_cens_baixo + r.frac_cens_alto):.1f}"  # noqa: E731
+    lin = []
+    for b in (0.5, 1.0, 2.0, 4.0):
+        r = lb.loc[("RP", b)]
+        if b35 is not None and ("RP", b) in b35.index:
+            q = b35.loc[("RP", b)]
+            c35 = [f"{_ber_txt(q)} [{q.ic_lo:.2f}, {q.ic_hi:.2f}]", cens(q)]
+        else:
+            c35 = ["--", "--"]
+        cel = lambda c: _ber_txt(lc.loc[(c, "RP", b)]) if (c, "RP", b) in lc.index else "--"  # noqa: E731
+        lin.append(" & ".join([f"{b:g}", f"{r.gap:.3f}"] + c35 + [f"{_ber_txt(r)} [{r.ic_lo:.2f}, {r.ic_hi:.2f}]", cens(r), cel("X_FRESH"), cel("SYN_REP")]))
+    gt.escreve("tab_s36a.tex", gt.tabela(
+        "Study 36: budget-equivalence ratio (BER) of the adaptive weights (RP) at 0.5, 1, 2 and 4 times the budget on the 98 instances of Study 26, read off the isotonic curve of uniform selection with "
+        "seven levels (0.5 to 6 times the budget, Study 35) and with eight (the same plus 8 times, this study); the weights at 4 times the budget are new. 95\\% CI by instance bootstrap (10{,}000 "
+        "resamples); $\\geq$ marks a lower bound (the arm is better than uniform selection at the largest budget of the curve); Cens.: share of resamples censored. The last two columns use the "
+        "eight-level curve of each set of instances.",
+        "tab:s36a", r"$b_0$ & Gap (\%) & BER, 7 levels [95\% CI] & Cens. (\%) & BER, 8 levels [95\% CI] & Cens. (\%) & New X & Synthetic", lin, "cccccccc"))
+    # tabela c: a curva da uniforme em oito niveis
+    fonte = {1.0: "Study 26", 4.0: "Study 35", 6.0: "Study 35", 8.0: "new"}
+    lin = []
+    for _, r in cu.iterrows():
+        b = r.nivel
+        dif = "0" if b == 1.0 else f"{gt.sgn(r.dif_vs_1)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]"
+        lin.append(" & ".join([f"{b:g}", f"{r.gap_U:.3f}", f"{r.gap_U_isotonico:.3f}", dif, fonte.get(b, "Study 34")]))
+    gt.escreve("tab_s36c.tex", gt.tabela(
+        "Study 36: mean gap (\\%) of uniform selection at each multiple of the budget on the 98 instances of Study 26; Iso.: the isotonic (non-increasing) fit used for the BER; differences from the "
+        "budget 1 in pp [95\\% CI]; Source: the study whose runs are used.",
+        "tab:s36c", r"Budget & Uniform & Iso. & Uniform $-$ uniform at 1 & Source", lin, "ccccc"))
+    # tabela f: os testes confirmatorios
+    hy = pd.read_csv(res / "analise_etapa36_hipoteses.csv")
+    ok = dict(zip([h.split()[0] for h in hy.hipotese], hy.confirmada))
+    r05, r1, r4 = lb.loc[("RP", 0.5)], lb.loc[("RP", 1.0)], lb.loc[("RP", 4.0)]
+    aval = lambda x: (not isinstance(x.censura, str) or x.censura == "") and x.frac_cens_baixo + x.frac_cens_alto <= 0.05  # noqa: E731
+    ne35 = "" if aval(r05) and aval(r4) else " (n.e.)"
+    ne36 = "" if aval(r1) and aval(r4) else " (n.e.)"
+    NUM["s36_aval_R4"], NUM["s36_aval_Q"] = ("yes" if not ne35 else "no"), ("yes" if not ne36 else "no")
+    g = lambda h: aa[aa.id.str.startswith(h + " ")].iloc[0]  # noqa: E731
+    ci = lambda r: f"{gt.sgn(r.dif_pp)} [{gt.sgn(r.ic_lo)}, {gt.sgn(r.ic_hi)}]"  # noqa: E731
+    sim = lambda h: "yes" if ok[h] else "no"  # noqa: E731
+    lin = [" & ".join(["H234", r"RP at 4 $-$ uniform at 4 $<0$", ci(g("H234")), gt.padj(g("H234").p_holm), sim("H234")]),
+           " & ".join(["H235", r"$R_4$ = BER$_\mathrm{RP}(4)$/BER$_\mathrm{RP}(0.5)$ $< 1$", f"{ex.R4:.2f} [{ex.R4_ic_lo:.2f}, {ex.R4_ic_hi:.2f}]{ne35}", gt.padj(h35.p_holm), sim("H235")]),
+           " & ".join(["H236", r"$Q$ = BER$_\mathrm{RP}(4)$/BER$_\mathrm{RP}(1)$, 90\% CI in [0.87, 1.15]", f"{ex.Q:.2f} [{ex.Q_ic90_lo:.2f}, {ex.Q_ic90_hi:.2f}] (90\\%){ne36}", "--", sim("H236")]),
+           " & ".join(["H237", r"Uniform at 8 $-$ uniform at 6 $<0$", ci(g("H237")), gt.padj(g("H237").p_holm), sim("H237")])]
+    gt.escreve("tab_s36f.tex", gt.tabela(
+        "Study 36: confirmatory tests (Entry 181 of the log). H234, H235 and H237 form one Holm family of three; H236 is an equivalence test. $R_4$ and $Q$ compare the BER of the adaptive weights at four "
+        "times the budget with those at half and at the reference budget on the eight-level curve. Estimates in pp or as ratios [95\\% CI unless stated]; a BER censored at the edge of the curve, or with "
+        "more than 5\\% of censored resamples, makes H235 or H236 not evaluable (n.e.; counted as not confirmed); $p$: Holm-adjusted within the family of three.",
+        "tab:s36f", r"Hyp. & Prediction & Estimate [CI] & $p$ & Conf.", lin, "llccc"))
+
+
 def main():
     fd = RES / "etapa22_rrt_delta0.json"
     if fd.exists():
         NUM["s22_delta0"] = f"{json.loads(fd.read_text())['delta0']:g}"
-    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32, estudo33, estudo34, estudo35):
+    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32, estudo33, estudo34, estudo35, estudo36):
         f()
