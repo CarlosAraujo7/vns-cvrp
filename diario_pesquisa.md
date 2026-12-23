@@ -3353,3 +3353,22 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 - `results/aos_study/analise_etapa35*`, `verificacao_independente.json`, `CLAUDE.md`.
 
 **Impacto:** a censura do Estudo 34 sai do manuscrito. A vantagem dos pesos vale cerca de 1,5 vez o orçamento da uniforme tanto no orçamento de referência quanto no dobro. A questão 'multiplicador ou vantagem de partida' fica declarada como aberta, com um intervalo sem censura.
+
+## 180. Leitura de revisor do manuscrito depois da integração do Estudo 35 (23/12/2026)
+
+**Pedido do pesquisador (23/12/2026):** "pode seguir com o recomendado", depois da integração do Estudo 35 (Entrada 179). A leitura de revisor segue o padrão da Entrada 174.
+
+**Lido no PDF:** a seção S9.39 inteira, o desenho S8.29, as tabelas S89 a S91 e a figura S10, e cada menção ao Estudo 35 no texto principal (resultados, discussão, limitação, RQ4, introdução). Também procurei por grep afirmações que o Estudo 35 tornou velhas: 'five budgets', 'end of the curve', 'undetermined', 'censor'.
+
+**Correções (nenhum número nem conclusão mudou):**
+1. Seção 5.3 (o Estudo 25): 'Study 34 measures it on new instances with a curve of five budgets' passa a 'Studies 34 and 35 measure it on new instances with curves of five and seven budgets'.
+2. S9.39: 'Uniform selection at six times the budget ... beats them (+0.31 pp ...)' tinha sinal e verbo redundantes. Agora diz 'beats them by 0.31 pp [0.21, 0.43]', com a macro sem sinal `s35a_RP_2_U_6`.
+
+**Conferido sem mudança:**
+- as menções a 'end of the curve' e 'undetermined in Study 34' descrevem o Estudo 34 e são seguidas do Estudo 35;
+- o desenho S8.29 já fala no passado sobre o Estudo 34 e declara as estimativas conhecidas;
+- não há contagem global de hipóteses nem calibração entre estudos que precise da soma do Estudo 35.
+
+**Checagens:** verificação independente OK (1.498 contrastes); macros OK; afirmações U1-U27 OK; texto principal 50 páginas, suplemento 116, sem '??'.
+**Numeração.** Entrada 180. A fila está vazia e não há estudo novo pré-registrado.
+**Arquivos desta entrada:** `paper/ejor/sec_results.tex`, `paper/ejor/sec_results_detail.tex`.
