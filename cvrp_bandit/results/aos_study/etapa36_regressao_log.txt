@@ -1,0 +1,1 @@
+REGRESSAO EXATA: OK (3 execucoes: 2 do RP do Estudo 34 no nivel 2 e 1 da uniforme do Estudo 35 no nivel 4, reproduzidas com as especificacoes do Estudo 36)

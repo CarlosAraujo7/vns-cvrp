@@ -3372,3 +3372,74 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 **Checagens:** verificação independente OK (1.498 contrastes); macros OK; afirmações U1-U27 OK; texto principal 50 páginas, suplemento 116, sem '??'.
 **Numeração.** Entrada 180. A fila está vazia e não há estudo novo pré-registrado.
 **Arquivos desta entrada:** `paper/ejor/sec_results.tex`, `paper/ejor/sec_results_detail.tex`.
+
+## 181. Pré-registro do Estudo 36: os pesos adaptativos com quatro vezes o orçamento (e a uniforme com oito), para decidir se o valor em orçamento da vantagem encolhe e se a vantagem persiste com 4x nas 98 instâncias (23/12/2026, ANTES de qualquer dado)
+
+**Pedido do pesquisador (23/12/2026):** "pode seguir com o pré-registro do Estudo 36". A proposta, ao fim da Entrada 180, era o braço que ficou fora do Estudo 35: o RP com 4 vezes o orçamento.
+
+**Pergunta.** No Estudo 35 (Entrada 178), sem censura, a BER do RP foi 1,99 (0,5x), 1,53 (1x) e 1,45 [1,14; 1,87] (2x). Com isso R = BER(2)/BER(0,5) = 0,73 [0,54; 0,98]; R < 1 tem p bruto 0,029 e Holm 0,059, e a questão 'multiplicador constante ou vantagem de partida' ficou indeterminada. Aqui o RP é rodado com 4x, o que dobra a distância em ln b entre os dois pontos da razão (de 0,5x→2x para 0,5x→4x). A uniforme é rodada com 8x para que BER_RP(4) só fique censurada se for >= 2. Uma segunda pergunta: no Estudo 22 a vantagem desaparecia nas instâncias X com 4x o orçamento (Entrada 149; é a frase 'it vanishes with ... four times the budget' do resumo). Ela também desaparece nas 98 instâncias do Estudo 26?
+
+**O que já se sabe (declarado agora).** BER_RP(0,5) = 1,99 e BER_RP(1) = 1,53 não mudam com o nível novo (U@8), a menos que a regressão isotônica junte U@6 com U@8; as reamostras mudam pouco. O que é novo é tudo o que envolve o RP@4. As probabilidades abaixo foram dadas sabendo dos resultados dos Estudos 34 e 35. H235 reutiliza o mesmo BER_RP(0,5) da H231 do Estudo 35: NÃO é um teste independente da mesma pergunta, e sim uma versão com um intervalo de orçamento duas vezes maior.
+
+**Braços novos** (P21 do CVRP, as especificações CONGELADAS de U e RP do Estudo 26, as mesmas 98 instâncias, seeds 1000 e 1001; executor `run_aos_etapa36.py`, que chama `executar_23` com o nível; um orçamento maior é uma execução nova com resfriamento mais lento):
+- **RP** no nível 4 e **U** no nível 8 (x 1.500 n^2).
+- **Reutilizados sem nova execução:** U nos níveis 0,5; 1; 1,5; 2; 3; 4; 6 (Estudos 26, 34, 35); RP nos níveis 0,5; 1; 2 (Estudos 26, 34); o atlas do nível 1 (Estudos 26, 30, 33).
+
+**Regressão exata (antes de qualquer dado):** 3 execuções (2 do RP do Estudo 34 no nível 2 e 1 da uniforme do Estudo 35 no nível 4; até 220 clientes, sorteadas com semente 36) foram reproduzidas EXATAMENTE com as especificações do Estudo 36. **Resultado: OK (3 execuções)**, `results/aos_study/etapa36_regressao_log.txt`. A fila repete a checagem (pula se já OK) e para se ela falhar.
+
+**Custo:** 2 x 196 = 392 execuções, as maiores cargas primeiro. Pelo tempo medido nos Estudos 34 e 35 (RP@2 5,1 h de CPU, U@6 16,7 h), RP@4 deve levar cerca de 11 h de CPU e U@8 cerca de 24 h. São cerca de 35 h de CPU, umas 18 h de parede com 2 processos em prioridade baixa (`nice -n 19`; o pedido de 21/12 era no máximo 2 processos e pouca RAM). Cada execução é gravada ao terminar. A fila `fila_36.sh` é retomável por chave e está incluída no `retomar.sh`.
+
+**Definições (as dos Estudos 34 e 35, com oito níveis).** A curva da uniforme é a isotônica NÃO CRESCENTE (PAV, pesos iguais) dos gaps médios de U em {0,5; 1; 1,5; 2; 3; 4; 6; 8}, interpolada LINEARMENTE em ln b. b* = o nível em que a curva vale o gap médio do braço; num trecho plano, o menor nível. BER_A(b0) = b* / b0. A censura fica em 0,5 (cota superior) e em 8 (cota inferior: BER_RP(4) >= 2).
+
+O IC é por bootstrap de instâncias: 10.000 reamostras, semente 0, a mesma reamostragem para todas as colunas e a curva recalculada em cada reamostra. As razões são:
+- R4 = BER_RP(4) / BER_RP(0,5);
+- Q = BER_RP(4) / BER_RP(1).
+Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxon pareado bilateral, IC95% bootstrap e MDE = 2,8 DP / raiz(n).
+
+**Análise (`analisar_etapa36.py`, rodada UMA vez).** O `--ensaio` já exercitou o código com a curva fabricada dos Estudos 34 e 35 e BER verdadeira constante de 1,35 em todos os níveis:
+- estimou 1,39, 1,29, 1,35 e 1,34 em 0,5, 1, 2 e 4;
+- R4 = 0,96, não significativo (H235 não confirmada, como devia);
+- Q com IC90% largo demais para a equivalência (H236 não confirmada);
+- nada foi gravado.
+
+**Hipóteses e probabilidades (antes dos dados):**
+- **Família de Holm (m = 3, alfa 0,05):**
+  - **H234:** RP@4 - U@4 significativamente NEGATIVO, isto é, a vantagem persiste com 4x nas 98 instâncias. **55%.** Se BER_RP(4) for cerca de 1,4, o RP@4 vale a uniforme com cerca de 5,6x, perto de 0,87% contra 1,01% de U@4: diferença de cerca de -0,14 pp contra um MDE de cerca de 0,15. Se a BER encolher para 1,2, a diferença é de cerca de -0,07 e não seria detectada.
+  - **H235:** R4 < 1 (o valor em orçamento cai entre 0,5x e 4x). **60%** (com ln R4 entre -0,3 e -0,5 e erro-padrão de cerca de 0,15, o z fica entre 2 e 3; inclui o risco de não avaliabilidade abaixo).
+  - **H237:** U@8 - U@6 significativamente NEGATIVO (a uniforme ainda melhora de 6x para 8x; a curva não é plana onde se lê b*). **60%** (U@6 - U@4 foi -0,18 pp para um fator 1,5; para o fator 1,33 a extrapolação dá cerca de -0,12, contra um MDE de cerca de 0,13).
+- **H236 (equivalência, fora da família):** Q com IC90% dentro de [0,87; 1,15], ou seja, valor constante do orçamento de referência em diante. **5%** (o IC de duas BER com erro-padrão de cerca de 0,13 em ln cada não cabe numa faixa de ±0,14 em ln).
+- Esperado: **1,80 de 4.**
+
+**Avaliabilidade (a regra dos Estudos 34 e 35).** H235 depende de BER_RP(0,5) e BER_RP(4); H236 de BER_RP(1) e BER_RP(4). Se a estimativa pontual de uma delas for censurada, ou se mais de 5% das suas reamostras forem censuradas, a hipótese é 'não avaliável' e conta como NÃO confirmada. Risco declarado: se a BER em 4x for cerca de 1,6 ou mais, as reamostras acima de 2 podem passar de 5%. Estimo esse risco em 10 a 15%, já descontado na probabilidade de H235.
+
+**Exploratórios (rotular como tais):**
+- a curva da uniforme em oito níveis;
+- a BER do RP em 0,5, 1, 2 e 4 e o atlas do nível 1 na curva de oito níveis (deve ser igual ao do Estudo 35), também por conjunto;
+- R2 = BER_RP(2)/BER_RP(0,5) (o R do Estudo 35) na curva de oito níveis;
+- a inclinação de ln BER_RP contra ln b0 nos quatro níveis do RP (mínimos quadrados, IC bootstrap);
+- os contrastes RP@4 - U@6, RP@4 - U@8 (o RP com 4x vale o dobro?), RP@4 - RP@2 (o retorno do próprio RP) e U@8 - U@4;
+- RP@4 - U@4 e U@8 - U@6 por conjunto;
+- as cordas de dois pontos para BER_RP(1), r em {0,5; 1,5; 2; 3; 4; 6; 8};
+- a BER por instância do RP em 1, 2 e 4 e o Spearman com K;
+- as iterações da uniforme em b* contra as do RP em 1, 2 e 4.
+
+**Regras de interpretação (fixadas agora).**
+- **(a) R4 e Q.** Se H235 for confirmada: o texto diz que o valor em orçamento da vantagem dos pesos cai com o orçamento (de cerca de 2 com metade do orçamento para BER_RP(4) com quatro vezes, com R4 e seu IC); uma parte da vantagem é de partida. Se H236 for confirmada: o valor é constante do orçamento de referência em diante. Se nenhuma das duas: continua indeterminado, com os IC de R4 e de Q.
+- **(b) H234.** Se for confirmada: a vantagem persiste com 4x nas 98 instâncias. A frase do resumo e do texto ('it vanishes with four times the budget', do Estudo 22) passa a ser dita como restrita às instâncias X do Estudo 22, com o resultado novo ao lado. Se não for confirmada: não detectável com 4x (IC e MDE), coerente com o Estudo 22, sem afirmar que desaparece.
+- **(c) H237.** Se não for confirmada, a BER em 4x é lida num trecho quase plano da curva: o texto diz que ela é mal determinada, qualquer que seja H235.
+- **(d) Estudos anteriores.** Nada dos Estudos 34 e 35 é reescrito: H225 e H226 continuam 'não avaliáveis', H231 continua 'não confirmada'. O Estudo 36 é um teste novo, parcialmente dependente (a mesma BER_RP(0,5)); o texto diz isso.
+- **(e) Número principal.** Continua sendo BER_RP(1), salvo uma junção isotônica nova.
+- **(f) Censura.** Uma BER censurada é relatada como cota.
+
+**Ameaças declaradas.**
+1. Interpolação linear em ln b entre pontos da grade; os dois níveis da razão caem em trechos de grade diferentes. No ensaio com BER verdadeira constante, R4 deu 0,96: um viés de cerca de 0,05 é possível.
+2. As estimativas do Estudo 35 eram conhecidas, e H235 não é independente de H231.
+3. Duas seeds por instância.
+4. Um orçamento maior muda o cronograma de temperatura: é uma execução nova, não uma continuação.
+5. Só P21 do CVRP nas 98 instâncias.
+6. A curva termina em 8x, com o risco de censura acima.
+7. O Estudo 22 mediu outras instâncias X (as 21 do Estudo 21, até 194 clientes, três seeds): uma diferença entre as duas não separa o efeito do orçamento do efeito das instâncias.
+
+**Numeração.** Estudo 36 = os pesos com quatro vezes o orçamento (esta entrada); hipóteses H234 a H237.
+**Arquivos desta entrada:** `estudo_aos/run_aos_etapa36.py` (executor, regressão, avaliação), `estudo_aos/analisar_etapa36.py`, `estudo_aos/fila_36.sh`, `estudo_aos/retomar.sh` (a fila 36 e seu CSV), `results/aos_study/etapa36_regressao_log.txt`, `CLAUDE.md` (ponto de retomada).
+**Impacto:** testa com o maior intervalo de orçamento disponível se o valor em orçamento da vantagem dos pesos encolhe, e se a vantagem desaparece com 4x também nas instâncias novas com muitas rotas.
