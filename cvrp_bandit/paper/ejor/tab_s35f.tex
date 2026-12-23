@@ -1,0 +1,17 @@
+\begin{table}[t]
+\caption{Study 35: confirmatory tests (Entry 176 of the log). H230 is an equivalence test; H231 to H233 form one Holm family of three. $R$ compares the BER of the adaptive weights at twice and at half the budget on the seven-level curve. Estimates in pp or as ratios [95\% CI unless stated]; a BER censored at the edge of the curve, or with more than 5\% of censored resamples, makes H230 and H231 not evaluable (n.e.; counted as not confirmed); $p$: Holm-adjusted within the family of three.}\label{tab:s35f}
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llccc}
+\toprule
+Hyp. & Prediction & Estimate [CI] & $p$ & Conf. \\
+\midrule
+H230 & $R$ = BER$_\mathrm{RP}(2)$/BER$_\mathrm{RP}(0.5)$, 90\% CI in [0.87, 1.15] & 0.73 [0.57, 0.94] (90\%) & -- & no \\
+H231 & $R < 1$ & 0.73 [0.54, 0.98] & 0.059 & no \\
+H232 & RP at 2 $-$ uniform at 4 $>0$ & $+$0.14 [$+$0.03, $+$0.25] & 0.059 & no \\
+H233 & Uniform at 6 $-$ uniform at 3 $<0$ & $-$0.30 [$-$0.40, $-$0.21] & \ensuremath{<10^{-4}} & yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

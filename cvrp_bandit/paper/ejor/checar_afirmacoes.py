@@ -370,6 +370,27 @@ def main():
         print(f"U26 (Estudo 34): BER dos pesos no nivel 1 em [1,15; 1,60] e todo IC do nivel 1 acima de 1; metade do orcamento empata com a uniforme inteira sem BER acima de 2; RP@1 empata com U@1,5; a vantagem persiste em 2x; BER em 2x censurada em mais de 5%: {ok26}")
         if not ok26:
             falhas.append("U26")
+    d35, b35, x35 = ler("analise_etapa35.csv"), ler("analise_etapa35_ber.csv"), ler("analise_etapa35_extra.csv")
+    if d35 is not None and b35 is not None and x35 is not None and b34 is not None:
+        # U27 (Estudo 35, curva da uniforme ate 6x): a BER dos pesos em 2x deixa de ser censurada e tem IC abaixo de 2; as BER do nivel 1 nao mudam em relacao ao Estudo 34;
+        # R tem IC95% abaixo de 1, mas R < 1 nao sobrevive a Holm (H231) e o IC90% nao cabe em [0,87; 1,15] (H230); RP@2 - U@4 e positivo com p bruto < 0,05 e Holm >= 0,05 (H232);
+        # a uniforme melhora de 3x para 6x (H233); a curvatura nao e significativa; a uniforme com 6x vence o RP com 2x; a corda com 6x superestima a BER do nivel 1
+        h = lambda i: d35[d35.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        e = lambda s: d35[d35.id == s].iloc[0]  # noqa: E731
+        bb = lambda a, n: b35[(b35.braco == a) & (b35.nivel == n)].iloc[0]  # noqa: E731
+        x = x35.iloc[0]
+        n1_35 = b35[b35.nivel == 1.0].set_index("braco").ber
+        n1_34 = b34[b34.nivel == 1.0].set_index("braco").ber
+        r2 = bb("RP", 2.0)
+        ok27 = bool(r2.frac_cens_alto == 0 and r2.frac_cens_baixo == 0 and r2.ic_hi < 2 and bb("RP", 0.5).frac_cens_baixo == 0 and bb("RP", 0.5).frac_cens_alto == 0
+                    and len(n1_35) == 8 and (n1_35 - n1_34.reindex(n1_35.index)).abs().max() < 0.005
+                    and x.R_ic_hi < 1 and x.p_lnR < 0.05 and h("H231").p_holm >= 0.05 and x.R_ic90_lo < 0.87
+                    and h("H232").dif_pp > 0 and h("H232").p_bruto < 0.05 and h("H232").p_holm >= 0.05
+                    and h("H233").dif_pp < 0 and h("H233").p_holm < 0.05 and e("curvatura U@1-2U@2+U@4").p_bruto >= 0.05
+                    and e("RP@2-U@6").dif_pp > 0 and e("RP@2-U@6").p_holm < 0.05 and e("RP@2-U@3").p_bruto >= 0.05)
+        print(f"U27 (Estudo 35): BER dos pesos em 2x sem censura e com IC abaixo de 2; nivel 1 igual ao do Estudo 34; R com IC95% abaixo de 1 mas sem Holm e sem equivalencia; RP@2 - U@4 so sem correcao; a uniforme melhora de 3x para 6x; curvatura n.s.; U@6 vence RP@2; RP@2 empata com U@3: {ok27}")
+        if not ok27:
+            falhas.append("U27")
     d22 = ler("analise_etapa22.csv")
     if d22 is not None:
         # U14 (Estudo 22, implantacao do conjunto de 21 operadores): nenhum dos dez contrastes primarios e secundarios (RP - U e RP - S* em cinco regimes) e significativamente negativo

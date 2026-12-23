@@ -1,0 +1,5 @@
+hipotese,confirmada
+"H230 R = BER_RP(2) / BER_RP(0,5) com IC90% em [0,87; 1,15]",False
+H231 R < 1 (Holm m=3),False
+H232 RP@2 - U@4 significativamente positivo (Holm m=3),False
+H233 U@6 - U@3 significativamente negativo (Holm m=3),True

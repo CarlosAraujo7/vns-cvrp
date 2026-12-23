@@ -1257,7 +1257,7 @@ def estudo35(res=None):
     gt.escreve("tab_s35f.tex", gt.tabela(
         "Study 35: confirmatory tests (Entry 176 of the log). H230 is an equivalence test; H231 to H233 form one Holm family of three. $R$ compares the BER of the adaptive weights at twice and at half "
         "the budget on the seven-level curve. Estimates in pp or as ratios [95\\% CI unless stated]; a BER censored at the edge of the curve, or with more than 5\\% of censored resamples, makes H230 and "
-        "H231 not evaluable (n.e.; counted as not confirmed).",
+        "H231 not evaluable (n.e.; counted as not confirmed); $p$: Holm-adjusted within the family of three.",
         "tab:s35f", r"Hyp. & Prediction & Estimate [CI] & $p$ & Conf.", lin, "llccc"))
 
 

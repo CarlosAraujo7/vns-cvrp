@@ -3277,3 +3277,79 @@ Ferramenta: as 31 trocas foram feitas por script Python que confere se cada trec
 **Falta depois dos dados:** U27 em `checar_afirmacoes.py` (com as afirmações que o resultado sustentar), os resultados no suplemento (S9, com `\input` de `tab_s35a/c/f` e a figura), H230-H233 na tabela de hipóteses, a linha 35 da tabela de estudos, o texto principal (trocar o 'undetermined' do Estudo 34 pelo resultado, pelas regras (a)-(f) da Entrada 176), 'thirty-five', as listas de estudos por problema e instâncias.
 **Arquivos desta entrada:** `paper/ejor/gerar_estudos21_23.py`, `paper/ejor/gerar_figuras.py`, `estudo_aos/verificacao_independente.py`, `paper/ejor/sec_design_detail.tex`, `paper/ejor/supplement.tex`, `paper/ejor/suptab.tex`.
 **Impacto:** a integração do Estudo 35 fica pronta e testada antes da análise única, como nos Estudos 30 a 34.
+
+## 178. Resultados e auditoria do Estudo 35: sem a censura, a BER dos pesos com o dobro do orçamento é 1,45 [1,14; 1,87]; R = 0,73 [0,54; 0,98], mas R < 1 não sobrevive a Holm, e o valor em orçamento continua indeterminado entre multiplicador constante e vantagem de partida; a uniforme ainda melhora de 3x para 6x; 1 de 4 hipóteses (23/12/2026)
+
+**Pedido do pesquisador (22/12/2026):** "pode seguir com o recomendado" (esperar a fila, congelar os dados, analisar uma vez, integrar).
+
+**Dados.** Fila `fila_35.sh` iniciada em 22/12 às 20:25 com dois processos em prioridade baixa, concluída em 768 min: 392 execuções (U nos níveis 4 e 6, 196 cada), todas viáveis, 98 instâncias (38 X_FRESH, 60 SYN_REP), seeds 1000 e 1001, nenhuma chave duplicada (`verifica_csv.py` e contagem própria). Dados commitados ANTES da análise (`9094cdc`, no remoto). Análise rodada UMA vez, sem mudança de desenho: `results/aos_study/analise_etapa35_log.txt`.
+
+**Curva da uniforme em sete níveis (gap médio, %):** 2,256 (0,5x), 1,769 (1x), 1,477 (1,5x), 1,321 (2x), 1,135 (3x), **1,011 (4x), 0,835 (6x)**. Continua monótona (a isotônica coincide com os pontos; nenhuma junção), então nenhuma BER que caía dentro da curva de cinco níveis muda: a maior mudança de uma BER do nível 1 é 0,00 (regra (e): o número principal continua BER_RP(1) = 1,53 [1,30; 1,88]). Diferença contra 1x: -0,76 [-0,87; -0,65] (4x) e -0,93 [-1,06; -0,81] (6x).
+
+**BER do RP (curva de sete níveis):** 0,5x: 1,99 [1,66; 2,38]; 1x: 1,53 [1,30; 1,88]; **2x: 1,45 [1,14; 1,87], 0% das reamostras censuradas** (eram 42,1% e o IC era [1,14; 1,50] na curva de cinco níveis). A estimativa pontual de 2x é a mesma do Estudo 34 (o gap do RP@2, 1,149, fica entre U@2 e U@3); o que mudou é o intervalo. Atlas no nível 1: idêntico ao do Estudo 34 (SRPi 1,60, SRPit 1,56, RP 1,53, PTC 1,45, Uq 1,33, SRPq 1,30, HG 1,27, S65 1,26).
+
+**Hipóteses (regras da Entrada 176; avaliabilidade: BER_RP(0,5) e BER_RP(2) sem censura, H230 e H231 avaliáveis):**
+- **H230 REFUTADA (não confirmada):** R = BER_RP(2)/BER_RP(0,5) = 0,73, IC90% [0,57; 0,94], fora de [0,87; 1,15]. A equivalência (multiplicador constante) não é mostrada; como o IC90% vai até 0,94, também não é excluída dentro da margem.
+- **H231 NÃO CONFIRMADA:** R = 0,73, IC95% [0,54; 0,98], p bootstrap bruto 0,029, Holm 0,059 (a segunda menor p da família de três precisa de 0,025). O IC95% de R fica abaixo de 1, mas o teste pré-registrado não sobrevive à correção. Regra (a), 'nenhuma': o valor em orçamento continua indeterminado, agora com um IC de R sem censura. O p do Estudo 34 (0,0004, censurado) caiu para 0,029 sem a censura: a auditoria da Entrada 172 (a significância vinha em parte da censura) se confirma.
+- **H232 NÃO CONFIRMADA:** RP@2 - U@4 = +0,14 [+0,03; +0,25] pp, 41 vitórias do RP contra 57, Wilcoxon bruto 0,049, Holm 0,059, MDE 0,16. Regra (b): não detectável pelo teste pré-registrado; o texto NÃO diz que os pesos valem o dobro. (O IC bootstrap da diferença e o IC95% de BER_RP(2), cujo limite superior é 1,87 < 2, apontam na direção de 'menos que o dobro', mas são exploratórios.)
+- **H233 CONFIRMADA:** U@6 - U@3 = -0,30 [-0,40; -0,21] pp, 76 vitórias contra 21, Holm < 10^-4. Regra (c) não acionada: a curva não é plana no trecho em que se lê BER_RP(2).
+- **1 de 4 confirmadas (esperado 1,88); Brier 0,116.** As previsões de 45% (H231) e 50% (H232) ficaram na fronteira: as duas têm p bruto abaixo de 0,05 e Holm 0,059.
+
+**Exploratórios.**
+- Retornos por duplicação: U@2 - U@1 -0,45, U@4 - U@2 -0,31, U@6 - U@4 -0,18 pp (este último é um fator 1,5; por unidade de ln b, -0,65, -0,45 e -0,43 pp). Curvatura U@1 - 2 U@2 + U@4 = +0,14 [-0,05; +0,35], p 0,30: a desaceleração não é significativa, como a do Estudo 34.
+- RP@2 - U@6 = +0,31 [+0,21; +0,43] pp (a uniforme com o triplo do orçamento do RP@2 vence, coerente com BER_RP(2) < 3); RP@2 - U@3 = +0,01 n.s. (como no Estudo 34).
+- Por conjunto (curva própria): X_FRESH: BER_RP 1,98 (0,5x), 2,17 (1x), 1,60 [1,27; 2,48] (2x); SYN_REP: 2,00, 1,30, 1,27 [0,86; 1,89]. RP@2 - U@4: X_FRESH +0,08 n.s., SYN_REP +0,17 (p 0,059). U@6 - U@3 é negativo nos dois.
+- Cordas de dois pontos para BER_RP(1) (nível 1 e nível r) contra a curva inteira (1,53): 0,5x 1,54; 1,5x 1,52; 2x 1,60; 3x 1,69; 4x 1,74; 6x 1,79: o viés da corda cresce com a distância do segundo ponto (até +0,26), como já se via no Estudo 34.
+- BER por instância (curva própria de sete níveis): no nível 1, mediana 1,80 (quartis 0,99; 3,07), 6 censuradas acima e 10 abaixo, Spearman com K +0,45 (p < 10^-4); no nível 2, mediana 1,71 (quartis 0,76; 3,00), 26 censuradas acima e 6 abaixo, Spearman com K +0,49 (p < 10^-4). A relação com o número de rotas persiste com o dobro do orçamento.
+- Iterações: com o dobro do orçamento o RP faz 51.382 iterações; a uniforme em b* faria cerca de 30.460 (razão 1,69, contra 1,53 no nível 1).
+
+**Auditoria (como revisor).**
+1. O script imprime 'REFUTADA' para H230 a H232; o rótulo correto no texto é 'não confirmada'. H231 e H232 não são 'refutadas' no sentido de evidência contrária: o efeito está na direção prevista, com p bruto < 0,05, e a correção de Holm o derruba. O texto deve dar o p bruto e o de Holm e não arredondar isso para 'mostrado'.
+2. Ameaça (1) da Entrada 176, o viés da interpolação: no ensaio com BER verdadeira constante a interpolação deu R perto de 1,05, isto é, viés para CIMA. Se o viés real tiver o mesmo sinal, ele trabalha contra R < 1. Mas o ensaio usou uma curva fabricada, então isso não é usado como argumento no texto; só é declarado como ameaça, com magnitude de cerca de 0,05.
+3. A leitura que os dados sustentam: em unidades de orçamento, a vantagem dos pesos é de cerca de 2 com metade do orçamento e de cerca de 1,5 com o orçamento inteiro e com o dobro; a queda é sugerida (R = 0,73, IC95% abaixo de 1), mas não confirmada pela regra pré-registrada. A afirmação 'multiplicador constante' NÃO é feita, e 'o valor encolhe' também não: as duas ficam como 'indeterminado, com R = 0,73 [0,54; 0,98]'.
+4. As estimativas pontuais eram conhecidas (Entrada 176, regra (d)); o texto o diz. H225 e H226 continuam 'não avaliáveis' na tabela do Estudo 34.
+5. O Brier baixo (0,116) vem sobretudo de H230 (3%) e H233 (90%), que eram previsões fáceis; as duas previsões abertas eram cara ou coroa e ficaram na fronteira.
+6. Pendências de prosa da Entrada 171, itens (a) a (d): continuam com o pesquisador.
+
+**Numeração.** Entrada 178; a integração ao manuscrito vem na Entrada 179.
+**Arquivos desta entrada:** `results/aos_study/etapa35_eval.csv` (e logs da fila; commit `9094cdc`), `results/aos_study/analise_etapa35*.csv`, `analise_etapa35_log.txt`.
+**Impacto:** a censura do Estudo 34 sai: a BER dos pesos com o dobro do orçamento é 1,45 [1,14; 1,87]. A pergunta 'multiplicador constante ou vantagem de partida' continua sem resposta confirmatória, agora porque a evidência de queda (R = 0,73) não sobrevive à correção de Holm, e não mais por causa da censura.
+
+## 179. Integração do Estudo 35 ao manuscrito e auditoria (23/12/2026)
+
+**Pedido do pesquisador (22/12/2026):** "pode seguir com o recomendado".
+
+**Feito.**
+- **Geração:** `gerar_tabelas.py` (206 macros s35; `tab_s35a`, `tab_s35c`, `tab_s35f`; os arquivos que só mudaram de fim de linha foram restaurados) e `fig_um.py fig_ber35` (a figura foi vista: legível). A legenda de `tab_s35f` passa a dizer que o p é ajustado por Holm na família de três (mudança só de texto em `estudo35()`).
+- **U27** em `checar_afirmacoes.py`: BER dos pesos em 2x sem censura e com IC abaixo de 2; BER do nível 1 iguais às do Estudo 34; IC95% de R abaixo de 1, p bruto abaixo de 0,05, mas H231 sem Holm e IC90% fora da faixa de equivalência; RP@2 - U@4 positivo e significativo só sem correção; H233; curvatura n.s.; U@6 vence RP@2; RP@2 empata com U@3.
+- **Suplemento:** seção de resultados S9.39 (dados, a curva continua caindo, multiplicador ou vantagem de partida, 2x contra 4x, por conjunto, por instância, cordas e iterações, interpretação pelas regras da Entrada 176, ameaças), as três tabelas (S89 a S91) e a figura S10. Também as linhas H230 a H233 na tabela de hipóteses (as de H225 e H226 não mudam, regra (d)) e a linha 35 na tabela de estudos.
+- **Texto principal:**
+  - parágrafo novo na Seção 5.5 depois do Estudo 34; o 'undetermined' do Estudo 34 passa a dizer 'in Study 34';
+  - discussão, com a BER de 1,45 em 2x;
+  - limitação 'Budget equivalence': sete níveis, R com o IC, Holm, interpolação, os pesos não rodados acima de 2x;
+  - RQ4: 'stays undetermined (Studies 34 and 35)';
+  - contribuições da introdução: uma frase.
+- **Resumo:** só 'thirty-five'; sem frase nova, porque o resultado não confirmatório não muda o que o resumo diz.
+- **Contagem e listas:** 'thirty-five' em `main.tex`, `sec_intro.tex` e `sec_design.tex`. Listas atualizadas:
+  - `sec_design.tex`: 18 a 35; 30, 33, 34 e 35 nas exceções e na reutilização das 98 instâncias;
+  - limitações: CVRP 30--35, 21 a 27, 30, 32 a 35, pré-especificação 6 a 35;
+  - 'Studies 8--35' em `sec_results_detail.tex`.
+
+**Checagens.**
+- `verificacao_independente.py` OK: 1.498 contrastes, 13 deles do Estudo 35, e 63 valores do Estudo 35.
+- `checar_macros.py` OK; `checar_afirmacoes.py` OK (U1 a U27).
+- Compilado duas vezes, com `suptab.tex` regenerado do `.aux`: texto principal com 50 páginas, suplemento com 116, sem '??'.
+
+**Auditoria (como revisor).**
+1. Em nenhum lugar o texto diz que o valor em orçamento encolhe, nem que é constante. As duas formas aparecem como 'undetermined' ou 'not settled', sempre com R = 0,73 [0,54; 0,98] e com os p bruto e ajustado.
+2. A frase '0,14 pp worse' do texto principal usa a macro sem sinal (`s35a_H232`), como na correção da Entrada 175. No suplemento a forma com sinal só aparece com 'from'.
+3. 'Suggested, not shown' para 'menos que o dobro': o IC de BER_RP(2) abaixo de 2 é rotulado como exploratório.
+4. A declaração de que as estimativas pontuais eram conhecidas aparece no texto principal e no suplemento.
+5. Pendências de prosa da Entrada 171, itens (a) a (d): continuam com o pesquisador.
+
+**Numeração.** Entrada 179. Não há estudo novo pré-registrado; a fila está vazia.
+**Arquivos desta entrada:**
+- `paper/ejor/`: `main.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`, `sec_intro.tex`, `sec_design.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s35a/c/f.tex`, `fig_ber35.pdf`, `numeros.tex/json`, `suptab.tex`, `checar_afirmacoes.py`, `gerar_estudos21_23.py`;
+- `results/aos_study/analise_etapa35*`, `verificacao_independente.json`, `CLAUDE.md`.
+
+**Impacto:** a censura do Estudo 34 sai do manuscrito. A vantagem dos pesos vale cerca de 1,5 vez o orçamento da uniforme tanto no orçamento de referência quanto no dobro. A questão 'multiplicador ou vantagem de partida' fica declarada como aberta, com um intervalo sem censura.
