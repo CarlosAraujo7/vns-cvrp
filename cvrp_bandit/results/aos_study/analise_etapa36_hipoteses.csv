@@ -1,0 +1,5 @@
+hipotese,confirmada
+H234 RP@4 - U@4 significativamente negativo (Holm m=3),True
+"H235 R4 = BER_RP(4) / BER_RP(0,5) < 1 (Holm m=3)",False
+"H236 Q = BER_RP(4) / BER_RP(1) com IC90% em [0,87; 1,15]",False
+H237 U@8 - U@6 significativamente negativo (Holm m=3),False

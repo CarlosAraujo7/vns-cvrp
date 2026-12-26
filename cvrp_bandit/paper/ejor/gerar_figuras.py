@@ -542,7 +542,7 @@ def fig_ber36(res=None):
         b_star = r.ber * r.nivel
         ax.annotate("", xy=(b_star, r.gap), xytext=(r.nivel, r.gap), arrowprops=dict(arrowstyle="->", color="#d95f02", lw=0.9, ls="--" if r.censura else "-"))
         txt = {"alto": "$\\geq$", "baixo": "$\\leq$"}.get(r.censura, "") + f"{r.ber:.2f}x"
-        ax.annotate(txt, (np.sqrt(r.nivel * b_star), r.gap), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=6, color="#d95f02")
+        ax.annotate(txt, (np.sqrt(r.nivel * b_star), r.gap), textcoords="offset points", xytext=(0, -8), ha="center", fontsize=6, color="#d95f02")
     ax.set_xscale("log")
     ax.set_xticks(list(cu.nivel))
     ax.set_xticklabels([f"{b:g}" for b in cu.nivel])

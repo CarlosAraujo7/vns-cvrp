@@ -3499,3 +3499,68 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 
 **Arquivos desta entrada:** `paper/ejor/gerar_estudos21_23.py`, `paper/ejor/gerar_figuras.py`, `estudo_aos/verificacao_independente.py`, `paper/ejor/sec_design_detail.tex`, `paper/ejor/supplement.tex`, `paper/ejor/suptab.tex`.
 **Impacto:** a integração do Estudo 36 fica pronta e testada antes da análise única.
+
+## 183. Resultados e auditoria do Estudo 36: a vantagem dos pesos persiste com quatro vezes o orçamento nas 98 instâncias (-0,16 pp, H234 confirmada); BER_RP(4) = 1,44 [1,14; 1,91]; R4 = 0,73 [0,55; 0,99], mas R4 < 1 não sobrevive a Holm, e a queda do valor em orçamento continua indeterminada; 1 de 4 hipóteses (26/12/2026)
+
+**Pedido do pesquisador (23 e 25/12/2026):** "Pode seguir quando a fila terminar"; em 23/12 pediu para interromper as execuções (máquina lenta) e em 25/12 para retomá-las com 1 processo só.
+
+**Dados.** 392 execuções (RP no nível 4 e U no nível 8, 196 cada), todas viáveis, 98 instâncias (38 X_FRESH, 60 SYN_REP), seeds 1000 e 1001, nenhuma chave duplicada, orçamento/nível igual ao do Estudo 35 em todas. A fila rodou em dois trechos: 8 execuções com 2 processos em 23/12 (210 min), até o WSL desligar; e 384 com 1 processo em 25 e 26/12 (1.242 min). O CSV estava íntegro na retomada (sem linha cortada) e as 8 execuções prontas foram puladas. O número de processos não muda nenhum resultado (semente por execução, orçamento em avaliações). Dados commitados ANTES da análise (`0efaea8`, no remoto). Análise rodada UMA vez, sem mudança de desenho: `results/aos_study/analise_etapa36_log.txt`.
+
+**Curva da uniforme em oito níveis (gap médio, %):** 2,256; 1,769; 1,477; 1,321; 1,135; 1,011; 0,835; **0,758 (8x)**. Continua monótona, sem junção isotônica: nenhuma BER do Estudo 35 muda (regra (e): o número principal continua BER_RP(1) = 1,53 [1,30; 1,88]).
+
+**BER do RP:** 0,5x: 1,99 [1,66; 2,38]; 1x: 1,53 [1,30; 1,88]; 2x: 1,45 [1,14; 1,87]; **4x: 1,44 [1,14; 1,91]**, com 1,2% das reamostras censuradas em 8x (limite da regra: 5%). H235 e H236 são avaliáveis.
+
+**Hipóteses (regras da Entrada 181):**
+- **H234 CONFIRMADA:** RP@4 - U@4 = -0,16 [-0,28; -0,04] pp, 66 vitórias contra 32, p bruto 0,0037, Holm 0,011. A estimativa (0,159) fica um pouco abaixo do MDE (0,169).
+- **H235 NÃO CONFIRMADA:** R4 = 0,73, IC95% [0,55; 0,99], p bruto 0,042, Holm 0,085.
+- **H236 NÃO CONFIRMADA:** Q = 0,94, IC90% [0,74; 1,22], que não cabe em [0,87; 1,15].
+- **H237 NÃO CONFIRMADA:** U@8 - U@6 = -0,08 [-0,16; +0,004] pp, 56 vitórias contra 40, p bruto 0,066, Holm 0,085, MDE 0,11.
+- **1 de 4 confirmadas (esperado 1,80); Brier 0,231** (Estudo 35: 0,116).
+
+**Leitura pelas regras.**
+- **(a)** Nem H235 nem H236: o valor em orçamento continua indeterminado. É o terceiro estudo com essa resposta.
+- **(b)** H234 confirmada: a frase do resumo 'it vanishes with ... four times the budget' fica restrita às 21 instâncias X do Estudo 22, com o resultado novo ao lado. Lá, RP - U com 4x foi +0,01 [-0,11; +0,16] pp, p 0,68: ausência de detecção com 21 instâncias, e não ausência demonstrada. O texto anterior ('vanishes') era forte demais nesse ponto.
+- **(c)** H237 não confirmada: a BER em 4x é lida num trecho da curva cuja queda não está mostrada, e o texto tem de dizer que ela é mal determinada.
+- **(d), (e), (f)** Nada dos Estudos 34 e 35 muda; número principal inalterado; nenhuma BER pontual censurada.
+
+**Exploratórios.**
+- R2 (o R do Estudo 35) na curva de oito níveis: 0,73 [0,54; 0,98], igual. Dobrar a distância entre os orçamentos não mudou a razão (R4 = R2 = 0,73): nas estimativas, toda a queda está entre 0,5x e 1x, e de 1x a 4x a BER é quase plana (1,53, 1,45, 1,44). A inclinação de ln BER contra ln b0 é -0,146 [-0,278; -0,004].
+- RP@4 - U@6 = +0,02 [-0,09; +0,12]; RP@4 - U@8 = +0,09 [+0,01; +0,18], p 0,085; RP@4 - RP@2 = -0,30; U@8 - U@4 = -0,25 [-0,35; -0,16].
+- Por conjunto: RP@4 - U@4 = -0,20 [-0,37; -0,03] (X_FRESH, 31 vitórias contra 7, p 0,002) e -0,13 [-0,30; +0,02] (SYN_REP, p 0,20). U@8 - U@6 = -0,17 (X_FRESH, p 0,008) e -0,02 (SYN_REP, p 0,81): nas sintéticas a uniforme já parou de melhorar de forma detectável.
+- BER_RP(4) por conjunto: X_FRESH 1,84 (21,2% das reamostras censuradas; o limite superior de 2,00 é o fim da curva, logo uma cota) e SYN_REP 1,26 [0,97; 1,70].
+- Por instância em 4x: mediana 1,73, com 39 das 98 censuradas acima e 1 abaixo; Spearman com K +0,35 (p 0,0003).
+- Corda com 8x: 1,86 contra 1,53 da curva inteira.
+- Iterações: RP@4 105.761; a uniforme em b* faria cerca de 60.706 (razão 1,74; 1,53 em 1x e 1,69 em 2x).
+
+**Auditoria (como revisor).**
+1. A vantagem em pontos cai com o orçamento (-0,48, -0,30, -0,17 e -0,16 pp em 0,5x, 1x, 2x e 4x), mas não desaparece nestas instâncias. O 'persiste' vale para o conjunto das 98; nas sintéticas sozinhas não é significativo, e isso tem de ser dito.
+2. A diferença para o Estudo 22 não separa orçamento de instâncias: lá são menores (até 194 clientes) e só 21. Não se afirma que os dois resultados se contradizem.
+3. H235 usa a mesma BER_RP(0,5) da H231. Os dois p brutos (0,029 e 0,042) NÃO são duas evidências independentes e não podem ser combinados.
+4. A leitura 'a queda está toda entre 0,5x e 1x' é post hoc. Fica como exploratória.
+5. Não proponho um quarto estudo da mesma pergunta nas mesmas 98 instâncias: seria repetir o teste até passar. Uma resposta exigiria instâncias novas ou mais seeds, num desenho próprio.
+6. `highlights.txt` ainda dizia '28 studies'; corrigir na integração.
+
+**Numeração.** Entrada 183; a integração ao manuscrito vem na Entrada 184.
+**Arquivos desta entrada:** `results/aos_study/etapa36_eval.csv` (e logs; commit `0efaea8`), `results/aos_study/analise_etapa36*.csv`, `analise_etapa36_log.txt`.
+**Impacto:** a vantagem dos pesos resiste a quatro vezes o orçamento nas 98 instâncias, o que corrige uma frase do resumo. Se o valor em orçamento encolhe continua sem resposta confirmatória.
+
+## 184. Integração do Estudo 36 ao manuscrito e ao suplemento (26/12/2026)
+
+**O que mudou.**
+- **Resumo (regra (b) da Entrada 181):** 'it vanishes with few routes or four times the budget' passa a 'the advantage vanishes with few routes; with four times the budget it persists here, undetected in 21 earlier instances'. Para ficar em 250 palavras, foram encurtadas cinco outras expressões, sem mudar nenhum resultado.
+- **Texto principal:** parágrafo 'Four times the budget (Study 36)' nos resultados; discussão, RQ4 e introdução com a ausência em 4x restrita às 21 instâncias X do Estudo 22 e o resultado novo ao lado; limitação 'Budget equivalence' reescrita (oito níveis, R4 e R, testes não independentes, BER em 4x mal determinada pela H237); 'thirty-six' e as listas de estudos.
+- **Suplemento:** S9.40 com as tabelas S92 a S94 e a figura S11; H234 a H237 na tabela de hipóteses; linha 36 na tabela de estudos.
+- **Figura:** `fig_ber36` com os rótulos abaixo das setas (encostavam na curva); nenhum dado mudou.
+- **`highlights.txt`:** '28 studies' estava desatualizado; agora '36 studies'.
+- **`checar_afirmacoes.py`:** U28.
+
+**Verificações.**
+- `verificacao_independente.py` OK: 1.509 contrastes (11 novos) e 78 valores do Estudo 36 recalculados dos CSV brutos.
+- Nenhum resultado anterior mudou em `numeros.tex` (376 linhas novas; total 15.629). As duas únicas linhas antigas alteradas são as contagens da própria verificação independente (contrastes de 1.498 para 1.509 e médias de 1.012 para 1.090).
+- `checar_macros.py` OK; `checar_afirmacoes.py` OK (U1 a U28).
+- Compilado: texto principal 51 páginas (eram 50), suplemento 119 (eram 117), sem '??'. S9.40 e a figura lidos no PDF.
+
+**Estado.** Nenhuma fila rodando e nenhum estudo pré-registrado em aberto. A pergunta 'multiplicador constante ou vantagem de partida' fica como limitação declarada: não se recomenda um novo teste nas mesmas 98 instâncias (Entrada 183, auditoria, item 5). As pendências de prosa (a) a (d) da Entrada 171 continuam com o pesquisador.
+
+**Arquivos desta entrada:** `paper/ejor/` (`main.tex`, `sec_intro.tex`, `sec_design.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s36a.tex`, `tab_s36c.tex`, `tab_s36f.tex`, `fig_ber36.pdf`, `numeros.tex`, `numeros.json`, `suptab.tex`, `highlights.txt`, `checar_afirmacoes.py`, `gerar_figuras.py`), `CLAUDE.md`.
+**Impacto:** o Estudo 36 está integrado, e o resumo já não diz que a vantagem desaparece com quatro vezes o orçamento sem restringir a frase às instâncias onde isso foi observado.

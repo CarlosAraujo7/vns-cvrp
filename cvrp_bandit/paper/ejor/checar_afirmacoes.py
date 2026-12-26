@@ -391,6 +391,26 @@ def main():
         print(f"U27 (Estudo 35): BER dos pesos em 2x sem censura e com IC abaixo de 2; nivel 1 igual ao do Estudo 34; R com IC95% abaixo de 1 mas sem Holm e sem equivalencia; RP@2 - U@4 so sem correcao; a uniforme melhora de 3x para 6x; curvatura n.s.; U@6 vence RP@2; RP@2 empata com U@3: {ok27}")
         if not ok27:
             falhas.append("U27")
+    d36, b36, x36 = ler("analise_etapa36.csv"), ler("analise_etapa36_ber.csv"), ler("analise_etapa36_extra.csv")
+    if d36 is not None and b36 is not None and x36 is not None and b35 is not None:
+        # U28 (Estudo 36, os pesos com 4x o orcamento): RP@4 vence U@4 (H234, Holm), nas X novas tambem, nas sinteticas sozinhas nao; R4 com IC95% abaixo de 1 mas sem Holm (H235); Q sem
+        # equivalencia (H236); U@8 - U@6 n.s. (H237); BER em 4x avaliavel (censura <= 5%); nivel 1 igual ao do Estudo 35; RP@4 empata com U@6; no Estudo 22 (21 X, 4x) a vantagem nao e detectada
+        h = lambda i: d36[d36.id.str.startswith(i + " ")].iloc[0]  # noqa: E731
+        e = lambda s: d36[d36.id == s].iloc[0]  # noqa: E731
+        x = x36.iloc[0]
+        n1_36 = b36[b36.nivel == 1.0].set_index("braco").ber
+        n1_35b = b35[b35.nivel == 1.0].set_index("braco").ber
+        r4 = b36[(b36.braco == "RP") & (b36.nivel == 4.0)].iloc[0]
+        d22b = ler("analise_etapa22.csv")
+        l22 = d22b[d22b.id.str.startswith("H144 ")].iloc[0]
+        ok28 = bool(h("H234").dif_pp < 0 and h("H234").p_holm < 0.05 and e("RP@4-U@4@X_FRESH").p_bruto < 0.05 and e("RP@4-U@4@SYN_REP").p_bruto >= 0.05
+                    and x.R4_ic_hi < 1 and h("H235").p_holm >= 0.05 and (x.Q_ic90_lo < 0.87 or x.Q_ic90_hi > 1.15)
+                    and h("H237").p_holm >= 0.05 and max(r4.frac_cens_alto, r4.frac_cens_baixo) <= 0.05 and r4.ic_lo > 1
+                    and len(n1_36) == 8 and (n1_36 - n1_35b.reindex(n1_36.index)).abs().max() < 0.005
+                    and e("RP@4-U@6").p_bruto >= 0.05 and l22.n_inst == 21 and l22.p_bruto >= 0.05)
+        print(f"U28 (Estudo 36): RP@4 vence U@4 nas 98 instancias (nas sinteticas sozinhas n.s.); R4 com IC95% abaixo de 1 mas sem Holm; Q sem equivalencia; U@8 - U@6 n.s.; BER em 4x avaliavel e acima de 1; nivel 1 igual ao do Estudo 35; RP@4 empata com U@6; nas 21 X do Estudo 22 n.s.: {ok28}")
+        if not ok28:
+            falhas.append("U28")
     d22 = ler("analise_etapa22.csv")
     if d22 is not None:
         # U14 (Estudo 22, implantacao do conjunto de 21 operadores): nenhum dos dez contrastes primarios e secundarios (RP - U e RP - S* em cinco regimes) e significativamente negativo
