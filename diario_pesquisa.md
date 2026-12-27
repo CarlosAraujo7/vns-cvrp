@@ -3593,3 +3593,16 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 **Verificações.** Nenhum número nem resultado mudou. Verificação independente, macros e afirmações U1 a U28 OK; compilado sem '??' (texto principal 52 páginas, suplemento 119).
 **Arquivos desta entrada:** `paper/ejor/sec_intro.tex`, `sec_related.tex`, `sec_design.tex`, `sec_results.tex`, `sec_discussion.tex`, `CLAUDE.md`.
 **Impacto:** o texto principal fica coerente com os Estudos 26 a 36, sem afirmação que os dados contradigam entre as conferidas.
+
+## 186. Proposta de cortes no texto principal, em arquivo separado; nada aplicado ao manuscrito (27/12/2026)
+
+**Pedido do pesquisador (27/12/2026):** "Pode prosseguir com o recomendado" (a proposta de cortes oferecida ao fim da Entrada 185).
+
+**O que foi feito.** Dez cortes (C1 a C10) com o texto LaTeX pronto, usando as mesmas macros, em `paper/ejor/proposta_cortes.md` (arquivo local, fora do repositório público até o pesquisador decidir). Eles alcançam a discussão, a contribuição 4, a RQ4, o parágrafo final e os parágrafos dos Estudos 21 a 25 e 28 a 36 na Seção 5.5. Critério: cada resultado inteiro uma vez, na Seção 5.5.
+
+**Medida, numa cópia, com os dez cortes juntos.** Texto principal de 52 para 44 páginas; trechos alterados de 5.023 para 2.274 palavras. Compila sem referência quebrada, `checar_macros.py` OK. Das 103 macros que saem do texto principal, 90 são usadas no suplemento; as outras 13 têm o mesmo valor lá sob outra macro (com sinal, em vez de valor absoluto).
+
+**Erro encontrado e corrigido na redação.** Uma primeira versão do corte C6 dizia que os pesos e a mistura são equivalentes com 7 e com 12 operadores. Só com 12 a equivalência foi mostrada (com 7, IC95% [-0,11; +0,13]). O texto proposto diz isso.
+
+**Manuscrito, números e resultados:** inalterados.
+**Impacto:** a redução de extensão fica pronta para o pesquisador aceitar, editar ou recusar, corte a corte.
