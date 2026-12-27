@@ -3564,3 +3564,32 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 
 **Arquivos desta entrada:** `paper/ejor/` (`main.tex`, `sec_intro.tex`, `sec_design.tex`, `sec_results.tex`, `sec_results_detail.tex`, `sec_discussion.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s36a.tex`, `tab_s36c.tex`, `tab_s36f.tex`, `fig_ber36.pdf`, `numeros.tex`, `numeros.json`, `suptab.tex`, `highlights.txt`, `checar_afirmacoes.py`, `gerar_figuras.py`), `CLAUDE.md`.
 **Impacto:** o Estudo 36 está integrado, e o resumo já não diz que a vantagem desaparece com quatro vezes o orçamento sem restringir a frase às instâncias onde isso foi observado.
+
+## 185. Leitura de revisor do texto principal inteiro, depois da integração do Estudo 36 (27/12/2026)
+
+**Pedido do pesquisador (27/12/2026):** "Pode retornar as execuções e prosseguir com o recomendado". Não havia execução a retomar: as filas 29 a 36 estão todas concluídas e não há estudo pré-registrado em aberto. O recomendado era a leitura de revisor do manuscrito inteiro. Foi lido o PDF compilado do texto principal, da primeira página às declarações finais. O suplemento NÃO foi relido inteiro: só foram conferidos nele os pontos citados abaixo.
+
+**Uma afirmação que os dados contradiziam (corrigida).**
+- A conclusão dizia que o HG-UCB publicado 'shares only a small part of the advantage'. Isso vale nas primeiras 51 instâncias (-0,03 pp, n.s., contra -0,21 dos pesos), mas nas 98 novas ele obtém -0,17 de -0,30 pp, mais da metade (Estudo 26, H183). Agora: 'shares only part of the advantage, and none that is detectable on the first 51 instances'.
+
+**Uma lacuna (preenchida).**
+- Os pesos adaptativos de Ropke e Pisinger, a política central das Seções 5.5 e 6, não estavam definidos no texto principal, só no suplemento (S8.3). A Seção 4.5 agora dá a regra de atualização, as pontuações (33, 9, 13), o segmento e o fator de reação padrão, conferidos em `src/alns_loop.py`.
+
+**Frases cujo referente se perdeu com as inserções dos últimos estudos.**
+- Introdução, contribuição 4: 'confirms the second statement ... supports the first' passou a nomear as duas afirmações.
+- Discussão: 'The same order is worse than random' passou a dizer que é a ordem fixa de custo crescente.
+
+**Afirmações desatualizadas.**
+- Número de seeds na Seção 4.7 (só descrevia os primeiros estudos; as 98 instâncias novas têm duas seeds).
+- Limitações: os conjuntos do ALNS são de 7, 12 e 21 operadores, e os Estudos 22 e 25 têm uma segunda regra de aceitação.
+- Tabela 5: a vantagem persiste com duas e quatro vezes o orçamento, nas instâncias novas (Estudos 34 e 36).
+- Resultados: a corda do Estudo 25 remete aos Estudos 34 a 36; o Estudo 22 com 4x remete ao Estudo 36.
+- Trabalhos relacionados: 'three generality studies' (são mais de três).
+
+**Itens da Entrada 171.** O item (a) (referente e 4x no resumo) ficou resolvido na Entrada 184 pela regra (b). No item (d), a Tabela 2 foi vista no PDF e está alinhada; o desalinhamento é só da extração de texto. Os itens (b) e (c) continuam com o pesquisador.
+
+**Avaliação geral.** O maior problema que resta é de extensão, não de correção: o texto principal tem mais de 50 páginas, o item 4 das contribuições e a resposta da RQ4 passam de uma página cada, e os resultados dos Estudos 21 a 36 aparecem quase inteiros quatro vezes (introdução, resultados, discussão, conclusão). Isso é reescrita de prosa, que é do pesquisador; fica registrado como recomendação.
+
+**Verificações.** Nenhum número nem resultado mudou. Verificação independente, macros e afirmações U1 a U28 OK; compilado sem '??' (texto principal 52 páginas, suplemento 119).
+**Arquivos desta entrada:** `paper/ejor/sec_intro.tex`, `sec_related.tex`, `sec_design.tex`, `sec_results.tex`, `sec_discussion.tex`, `CLAUDE.md`.
+**Impacto:** o texto principal fica coerente com os Estudos 26 a 36, sem afirmação que os dados contradigam entre as conferidas.
