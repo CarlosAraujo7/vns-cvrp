@@ -3606,3 +3606,17 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 
 **Manuscrito, números e resultados:** inalterados.
 **Impacto:** a redução de extensão fica pronta para o pesquisador aceitar, editar ou recusar, corte a corte.
+
+## 187. Os dez cortes da Entrada 186 aplicados ao texto principal: de 52 para 44 páginas (27/12/2026)
+
+**Pedido do pesquisador (27/12/2026):** "Pode seguir com o recomendado" (a recomendação era aplicar os dez cortes). A proposta não tinha edições do pesquisador; foi aplicada como estava.
+
+**O que mudou.** `sec_intro.tex` (a contribuição 4 virou duas; agora são seis), `sec_results.tex` (Estudos 21 a 25 e 28 a 36 condensados; os três parágrafos da razão de orçamento viraram um bloco) e `sec_discussion.tex` (discussão em três parágrafos, RQ4 e parágrafo final). Cada resultado dos Estudos 21 a 36 aparece inteiro uma vez, na Seção 5.5, e o detalhe está em S9.
+
+**Duas imprecisões da própria proposta, vistas na releitura do PDF e corrigidas.**
+- RQ4: 'by 0.33 pp, in every repetition of its tuning' sugeria a mesma diferença nas repetições, que deram 0,38 e 0,21 pp. Agora: 'by 0.33 pp, and both repetitions of its tuning'.
+- Discussão, janelas de tempo: 'two repetitions ... were not' passou a 'were not significantly better'.
+
+**Verificações.** Nenhum número nem resultado mudou. Verificação independente, macros e afirmações U1 a U28 OK. Texto principal 44 páginas, suplemento 119, sem '??'.
+**Arquivos desta entrada:** `paper/ejor/sec_intro.tex`, `sec_results.tex`, `sec_discussion.tex`, `CLAUDE.md`.
+**Impacto:** o texto principal perde a repetição dos Estudos 21 a 36 sem perder resultado. A revisão final da prosa continua com o pesquisador.
