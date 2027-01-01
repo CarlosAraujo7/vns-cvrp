@@ -2493,7 +2493,7 @@ def main():
             lin.append(r"\addlinespace")
     escreve("tab_s2tests.tex", tabela(
         "Study 2: confirmatory contrasts (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over 28 tests). "
-        "C: structure; D: adaptive policies inside the best structure.", "tab:s2tests",
+        "First six rows: structure; last eight: adaptive policies inside the best structure.", "tab:s2tests",
         r"Contrast & $B=800$ & $B=4000$", lin, "lcc"))
     NUM["s2_nsig"] = str(int(c2.signif_005.sum()))
 

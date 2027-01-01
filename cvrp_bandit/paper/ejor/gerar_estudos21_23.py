@@ -27,6 +27,12 @@ COLS = ["braco", "conjunto", "instancia", "n_customers", "seed", "viavel", "gap_
 POOL_N = {"P7": 7, "P12": 12, "P21": 21}
 
 
+NOME_OP = {"aleatoria": "random", "pior": "worst", "relacionada": "related", "rota": "route", "radial": "radial", "sequencia": "string", "demanda": "demand",
+           "aleatoria_leve": "light random", "aleatoria_forte": "heavy random", "pior_leve": "light worst", "relacionada_forte": "heavy related", "rota_pequena": "smallest route",
+           "guloso": "greedy", "regret2": "regret-2", "barato": "cheapest", "regret3": "regret-3", "demanda_dec": "decreasing demand", "regret4": "regret-4",
+           "longe_primeiro": "farthest first", "barato_ruidoso": "noisy", "blink": "blink"}   # nomes do texto e da legenda de tab_s21w
+
+
 def chave(i):
     """Chave de macro de um contraste: o numero H da hipotese ou o identificador sanitizado."""
     m = re.match(r"(H\d+) ", i)
@@ -221,7 +227,7 @@ def tabelas21(d, t, aa, esc, val):
         for n, _f in tab:
             pg = sozinho.get(f"{'D' if tipo == 'D' else 'R'}:{n}", np.nan)
             nz = noop.get(n, np.nan) if tipo == "D" else np.nan
-            lin.append(" & ".join([("Destroy" if tipo == "D" else "Repair"), n.replace("_", r"\_"), entra[(tipo, n)], defs[n], f"{pg:.2f}" if pg == pg else "---",
+            lin.append(" & ".join([("Destroy" if tipo == "D" else "Repair"), NOME_OP[n], entra[(tipo, n)], defs[n], f"{pg:.2f}" if pg == pg else "---",
                                    f"{nz:.0f}" if nz == nz else "---"]))
     gt.escreve("tab_s21p.tex", gt.tabela(
         "Study 21: the 21 operators of the nested pools (P7 = the first four destroy and three repair operators of Study 9; P12 adds those marked P12; P21 all), the mean gap (\\%) of each "
@@ -385,8 +391,8 @@ def estudo23():
     for k, v in esc["gap_ajuste_Uq"].items():
         NUM[f"s23_calq_{k.replace('.', '')}"] = f"{v:.3f}"
     NUM["s23_prun_d"], NUM["s23_prun_r"] = str(len(esc["podado_destruir"])), str(len(esc["podado_reparar"]))
-    NUM["s23_prun_dnames"] = ", ".join(n.replace("_", r"\_") for n in esc["podado_destruir"])
-    NUM["s23_prun_rnames"] = ", ".join(n.replace("_", r"\_") for n in esc["podado_reparar"])
+    NUM["s23_prun_dnames"] = ", ".join(NOME_OP[n] for n in esc["podado_destruir"])
+    NUM["s23_prun_rnames"] = ", ".join(NOME_OP[n] for n in esc["podado_reparar"])
     d = pd.concat([a23.referencias(), a23.ler_novo("p21", a23.NOVOS_P21), a23.ler_novo("p7", ("RPh7",))], ignore_index=True)
     if "Uq@P21" not in set(d.braco):
         d = pd.concat([d, d[d.braco == "U@P21"].assign(braco="Uq@P21")], ignore_index=True)

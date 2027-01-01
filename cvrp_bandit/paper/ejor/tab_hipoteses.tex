@@ -12,48 +12,48 @@ ID & Expectation recorded before the data & Outcome \\
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{3}{l}{\emph{Study 1 (log entry 64)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 1 (log entry 64)}} \\*
 H1 & Normalized HG-UCB does not beat uniform selection significantly at $B=800$. & Confirmed (\num{s1d_hgucb_norm_uniforme_800}~pp, adjusted $p=\num{s1p_hgucb_norm_uniforme_800}$; at $B=4000$ \num{s1d_hgucb_norm_uniforme_4000}~pp, $p=\num{s1p_hgucb_norm_uniforme_4000}$). \\
 H2 & The literal variant is worse than the normalized one. & Confirmed (\num{s1d_hgucb_literal_hgucb_norm_800} and \num{s1d_hgucb_literal_hgucb_norm_4000}~pp; worse on all 74 instances). \\
 H3 & The effect of adaptation, if any, grows with $B$. & Not supported: HG-UCB minus uniform goes from \num{s1d_hgucb_norm_uniforme_800} to \num{s1d_hgucb_norm_uniforme_4000}~pp, i.e. toward worse, and \num{sub_d_hu_20000}~pp (not significant) in the exploratory $B=20\,000$ experiment. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 2 (log entry 71)}} \\
-H4 & Termination (LO versus F40) is the dominant factor, larger than acceptance and order. & Confirmed (\num{g_term_abs}~pp against \num{g_acc_abs}~pp for acceptance and \num{g_ord_best_abs}--\num{g_ord_shaken_abs}~pp for order). \\
-H5 & Fixed versus random order matters little or favors the fixed order. & Not confirmed: random order is better by \num{g_ord_best_abs}--\num{g_ord_shaken_abs}~pp. \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 2 (log entry 71)}} \\*
+H4 & Termination (LO versus F40) is the dominant factor, larger than acceptance and order. & Confirmed (\num{g_term_abs}~pp against \num{g_acc_abs}~pp for acceptance and \num{g_ord_best_abs} (best acceptance) and \num{g_ord_shaken_abs}~pp (shaken) for order). \\
+H5 & Fixed versus random order matters little or favors the fixed order. & Not confirmed: random order is better by \num{g_ord_best_abs}~pp (best acceptance) and \num{g_ord_shaken_abs}~pp (shaken). \\
 H6 & Inside VND the four adaptive policies tie with random order and do not beat the fixed order. & Not confirmed: $\varepsilon$-greedy and HG-UCB are significantly worse than random order (\num{s2d_D2_800}, \num{s2d_D2_4000} and \num{s2d_D4_800}, \num{s2d_D4_4000}~pp); UCB1 is marginally worse at $B=4000$ (\num{s2d_D1_4000}~pp); probability matching ties; no policy beats random order. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 3 (log entry 77)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 3 (log entry 77)}} \\*
 H7 & The extended pool improves the result under an equal budget of distance evaluations. & Confirmed (\num{s3d_T1_1} and \num{s3d_T1_5}~pp at $E_1$, $E_2$). \\
 H8 & Under LO, ordering operators by cost beats random order. & Not confirmed: the order by cost is worse (\num{s3d_LO_FOCvsU_1} and \num{s3d_LO_FOCvsU_5}~pp). \\
 H9 & Under LO, adaptation beats neither uniform selection nor the order by cost. & Partly: none beats uniform selection; UCB1 and probability matching beat the order by cost at $E_2$ (\num{s3d_LO_ucb1cvsFOC_5} and \num{s3d_LO_pmcvsFOC_5}~pp). \\
 H10 & Under R5, cost-aware adaptation beats uniform selection and the order by cost (probability assigned: 35\%). & Not confirmed: no policy beats uniform selection, and HG-UCB is worse at $E_2$ (\num{s3d_R5_hgucbcvsU_5}~pp). \\
 H11 & No direction for R5 versus LO under random order. & No detectable effect (\num{s3d_T2_1} and \num{s3d_T2_5}~pp). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 4 (log entry 83; committed before its evaluation as \texttt{fc416e9})}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 4 (log entry 83; committed before its evaluation as \texttt{fc416e9})}} \\*
 H12 & No tuned policy differs from uniform selection (equivalence within $\pm0.10$~pp). & Partly: none is better; tuned HG-UCB is worse at $E_2$ (\num{s4d_V3_5}~pp, adjusted $p=\num{s4p_V3_5}$); the other two are not significant. \\
 H13 & The tuned static mixture beats uniform selection (probability assigned: 50\%). & Not confirmed: \num{s4d_V4_1} and \num{s4d_V4_5}~pp at $E_1$, $E_2$ (adjusted $p=\num{s4p_V4_1}$ and \num{s4p_V4_5}); \num{s4d_W6}~pp on the synthetic validation set. \\
 H14 & No tuned policy beats the tuned static mixture. & Confirmed (all differences positive; probability matching significantly worse at $E_1$). \\
 H15 & The pool effect and the fixed order by cost being worse than uniform selection replicate on the synthetic validation set. & Partly: the pool effect replicates (\num{s4d_W1}~pp); the order by cost is not worse (\num{s4d_W2}~pp, not significant). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 5 (log entry 89; written before the data but committed after the runs had started)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 5 (log entry 89; written before the data but committed after the runs had started)}} \\*
 H16 & The cheap added operators explain most of the pool effect (A1 at most $-0.35$~pp, at least 70\% of the effect) and the expensive pair little (A2 above $-0.20$~pp); probability assigned: 65\%. & Not confirmed: the expensive pair is worth more than the cheap trio (A2 improves the gap by \num{g_s5_A2}~pp, A1 by \num{g_s5_A1}~pp), recovering \num{s5_rec_P7e_rng}\% of the pool effect against \num{s5_rec_P8c_rng}\%. \\
 H17 & Removing Swap(1,1), CROSS and SWAP* from the ten operators does not worsen the result (A4 at most $+0.05$~pp). & Not confirmed: the removal costs \num{g_s5_A4}~pp (significant in \num{s5_A4_nsig} of four cases). \\
 H18 & Adding CROSS and SWAP* to the eight cheap-operator pool does not help (A3 at least $-0.05$~pp). & Not confirmed: A3 improves the gap by \num{g_s5_A3}~pp (significant in \num{s5_A3_nsig} of four cases). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 6 (log entry 91; committed as \texttt{4b8fa86} before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 6 (log entry 91; committed as \texttt{4b8fa86} before its data)}} \\*
 H19 & None of the new arms beats uniform selection (no contrast with the policy better and Holm-significant); probability assigned: 85\%. & Confirmed: \num{s6_nbetter} of 16 tests show an improvement. \\
 H20 & At least one new arm is significantly worse than uniform selection (probability assigned: 60\%). & Confirmed: \num{s6_nworse} of 16 tests (Thompson sampling, adaptive pursuit, both efficiency policies, both contextual policies). \\
 H21 & The efficiency UCB ($C=1$ or $2$) is the best new arm on average at both budgets without beating uniform selection (probability assigned: 45\%). & Not confirmed: the efficiency UCB with $C=1$ is the worst arm at both budgets (\num{s6d_W5_1} and \num{s6d_W5_5}~pp). \\
 H22 & No new arm beats the tuned static mixture (exploratory; 85\%). & Confirmed: all sixteen differences from the static mixture are positive (policy worse), the smallest being $+0.02$~pp (analysis file \texttt{analise\_etapa6\_confirmatoria.csv}). \\
 H23 & Neither contextual policy beats uniform selection (80\%). & Confirmed (\num{s6d_W7_1} and \num{s6d_W7_5}~pp; \num{s6d_W8_1} and \num{s6d_W8_5}~pp). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 7 (log entry 97; committed as \texttt{d3e32b0} before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 7 (log entry 97; committed as \texttt{d3e32b0} before its data)}} \\*
 H24 & No adaptive move-order policy beats the uniform random order inside HGS-CVRP (probability assigned: 85\%). & Confirmed: \num{s7_nbetter} of 20 tests are significant and the largest difference of an adaptive policy is \num{s7_maxabs_adapt}~pp. \\
 H25 & The uniform random order does not beat the original HGS order (65\%). & Confirmed: the original order does not differ significantly from the random order (differences \num{s7d_fixed_P1_250}, \num{s7d_fixed_P1_1000}, \num{s7d_fixed_P2_250} and \num{s7d_fixed_P2_1000}~pp); at P2 and 250 generations the bootstrap interval \num{s7ci_fixed_P2_250} excludes zero, but the Wilcoxon test does not (raw $p=\num{s7pr_fixed_P2_250}$). \\
 H26 & At least one adaptive policy is significantly worse than the random order in some test (40\%). & Not confirmed: \num{s7_nworse} significant tests. \\
 H27 & Policy-driven move orders are slower per generation than the original code path (exploratory; 90\%). & Confirmed: \num{s7_cpu_fixed}~ms per generation against \num{s7_cpu_ts}--\num{s7_cpu_hg}~ms (probability matching \num{s7_cpu_pm}~ms, with floating-point underflow). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 8 (log entry 101; committed as \texttt{960d40a} before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 8 (log entry 101; committed as \texttt{960d40a} before its data)}} \\*
 H28 & In the pool with four useless operators costing $8n^2$, at least one adaptive policy is Holm-significantly better than uniform selection by at least 0.2~pp (probability assigned: 90\%). & Confirmed: Thompson sampling \num{s8d_D4x8_ts}~pp (adjusted $p\num{s8p_D4x8_ts}$). \\
 H29 & The same holds in the pool with useless operators costing $4n^2$ (75\%). & Not confirmed: one significant policy (UCB1, \num{s8d_D4x4_ucb1c}~pp), none by 0.2~pp. \\
 H30 & The best adaptive policy in the $8n^2$ pool is the efficiency UCB or Thompson sampling (60\%). & Confirmed: Thompson sampling, then the efficiency UCB. \\
@@ -61,7 +61,7 @@ H31 & Exploratory: the median recovery of the planted loss in the $8n^2$ pool is
 H32 & Exploratory: in the clean pool no policy is significantly better than uniform selection (80\%). & Confirmed (smallest unadjusted $p$ for an improvement: UCB1, \num{s8pr_P10_ucb1c}). \\
 H33 & Exploratory: no policy recovers the whole planted loss (interval excludes 100\% for at least four of six; 65\%). & Confirmed: \num{s8_rec_excl1_D4x8} of 6 in the $8n^2$ pool, \num{s8_rec_excl1_D4x4} of 6 in the $4n^2$ pool. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 9 (log entries 103 and 107; committed before its evaluation data; the accounting of the ALNS was amended before any analysis)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 9 (log entries 103 and 107; committed before its evaluation data; the accounting of the ALNS was amended before any analysis)}} \\*
 H34 & Primary: the adaptive weights of Ropke and Pisinger are significantly better than uniform selection on the 51 instances (probability assigned: 55\%). & Confirmed: \num{s9prim_d}~pp (\num{s9prim_ci}), $p<10^{-4}$. \\
 H35 & At least one of the six other policies is Holm-significantly better than uniform selection in at least one set (25\%). & Confirmed: \num{s9_nbetter} of 12 tests. \\
 H36 & Thompson sampling and the efficiency UCB are significantly worse than uniform selection in both sets (80\%). & Not confirmed: three of the four tests (Thompson sampling on set X is not significant after correction). \\
@@ -69,27 +69,27 @@ H37 & ALNS with uniform selection beats both VNS arms at the same budget by at l
 H38 & Exploratory: all adaptive policies except Thompson sampling and the efficiency UCB differ from uniform selection by at most 0.25~pp (80\%). & Not confirmed: the largest difference is \num{s9a_pm_V}~pp. \\
 H39 & Exploratory: RP, UCB1 and probability matching put more than half of the repair choices on regret-2 (80\%). & Confirmed (\num{s9_reg2_RP}, \num{s9_reg2_ucb1} and \num{s9_reg2_pm}\%). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 10 (log entry 104; written before the tuning and the evaluation data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 10 (log entry 104; written before the tuning and the evaluation data)}} \\*
 H40 & The static mixture tuned on large instances is Holm-significantly better than uniform selection on new large instances by at least 0.2~pp (probability assigned: 65\%). & Not confirmed: \num{s10d_static_L}~pp, adjusted $p=\num{s10p_static_L}$. \\
 H41 & The mixture tuned at $n\le150$ (Study 4) is Holm-significantly better than uniform selection there (50\%). & Not confirmed: \num{s10d_static_S}~pp in the predicted direction, adjusted $p=\num{s10p_static_S}$. \\
 H42 & No online policy is significantly better than uniform selection (65\%). & Confirmed (\num{s10_nbetter} improvements; Thompson sampling and the efficiency UCB are significantly worse). \\
 H43 & Exploratory: the advantage of the tuned mixture grows with $n$ (negative Spearman correlation; 60\%). & Not confirmed, opposite sign: \num{s10rho_static_L} ($p=\num{s10rhop_static_L}$). \\
 H44 & Exploratory: under uniform selection the naive SWAP* absorbs at least 60\% of the evaluations at $n=500$ (75\%). & Confirmed: \num{s10_swap_n500}\%. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 11 (log entry 106; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 11 (log entry 106; committed before its data)}} \\*
 H45 & No online policy is significantly better than uniform selection in the 18 tests with the efficient SWAP* (70\%). & Confirmed (\num{s11_nbetter} improvements; \num{s11_nworse} significantly worse: the efficiency UCB in the three scenarios and cost-aware HG-UCB at $E_2$). \\
 H46 & The static mixture tuned for the efficient pool is Holm-significantly better than uniform selection in at least one of the three scenarios (35\%). & Not confirmed (\num{s11_h46_n} of 3): \num{s11d_static_F_E1}, \num{s11d_static_F_E2} and \num{s11d_static_F_L}~pp, adjusted $p=1$. \\
 H47 & The pool effect persists: P10F better than P5 by at least 0.3~pp and Holm-significant at $E_1$ and $E_2$ (85\%). & Confirmed: \num{s11d_set_E1} and \num{s11d_set_E2}~pp. \\
 H48 & Exploratory: under uniform selection the efficient SWAP* absorbs less than 25\% of the evaluations on the CVRPLIB instances at $E_1$ (80\%). & Confirmed: \num{s11_swap_E1}\%. \\
 H49 & Exploratory: Thompson sampling and the efficiency UCB are both significantly worse than uniform selection on the CVRPLIB instances at $E_1$ (65\%). & Not confirmed as stated: the efficiency UCB is (\num{s11d_eff_E1}~pp), Thompson sampling is not (\num{s11d_ts_E1}~pp, adjusted $p=\num{s11p_ts_E1}$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 12 (log entry 109; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 12 (log entry 109; committed before its data)}} \\*
 H50 & The static mixture tuned offline is Holm-significantly better than uniform selection in the ALNS (probability assigned: 90\%). & Confirmed: \num{s12d_static_U}~pp (adjusted $p<10^{-3}$). \\
 H51 & The adaptive weights are not significantly different from the static mixture (45\%; 35\% that they are better, 20\% that they are worse). & Confirmed: \num{s12d_RP_static}~pp, adjusted $p=\num{s12p_RP_static}$. \\
 H52 & Always using the regret-2 repair is Holm-significantly better than uniform selection (80\%). & Confirmed: \num{s12d_reg2_U}~pp. \\
 H53 & Exploratory: the static mixture captures at least 70\% of the gain of the adaptive weights over uniform selection (50\%). & Confirmed: \num{s12cap_static}\% (interval \num{s12capci_static}). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 13, TSP (log entry 113; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 13, TSP (log entry 113; committed before its data)}} \\*
 H54 & The pool effect is reversed: uniform selection over P9 is worse than over P5 and Holm-significant in TSPLIB at $E_1$ and $E_2$ (70\%). & Confirmed: P9 is worse by \num{s13a_set_T1} and \num{s13a_set_T2}~pp. \\
 H55 & The efficiency UCB is significantly better than uniform selection in at least one of the three VND scenarios (60\%). & Confirmed in \num{s13_h55_n} of 3: \num{s13d_eff_T1} (TSPLIB $E_1$), \num{s13d_eff_T2} ($E_2$, not significant) and \num{s13d_eff_S1}~pp (synthetic $E_1$). \\
 H56 & Thompson sampling, idem (45\%). & Not confirmed (\num{s13_h56_n} of 3): \num{s13d_ts_T1}, \num{s13d_ts_T2} and \num{s13d_ts_S1}~pp. \\
@@ -103,7 +103,7 @@ H63 & The static mixture of the ALNS is not significantly better than uniform se
 H64 & The ALNS with uniform selection beats each of the three VND references by at least 0.3~pp, significantly, in both sets (30\%). & Not confirmed (\num{s13_h64_n} of 6). \\
 H65 & The ALNS with uniform selection is significantly better than the VND with uniform selection over P9 in both sets (80\%). & Not confirmed (\num{s13_h65_n} of 2): only in the synthetic set (\num{s13ad_alnsU_UP9_S}~pp; TSPLIB \num{s13ad_alnsU_UP9_T}~pp, adjusted $p=\num{s13ap_alnsU_UP9_T}$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 14, CVRPTW (log entry 116; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 14, CVRPTW (log entry 116; committed before its data)}} \\*
 H66 & The pool effect is small: $|$U(P9) $-$ U(P5)$|<0.3$~pp and not significant at $E_1$ and $E_2$ (60\%). & Not confirmed: P9 is worse by \num{s14a_set_E1} and \num{s14a_set_E2}~pp (adjusted $p=\num{s14p_set_E1}$ and \num{s14p_set_E2}). \\
 H67 & The efficiency UCB is significantly better than uniform selection at $E_1$ (65\%). & Confirmed: \num{s14d_eff_E1}~pp. \\
 H68 & The efficiency UCB is significantly worse than uniform selection at $E_2$ (55\%). & Confirmed: \num{s14d_eff_E2}~pp (adjusted $p=\num{s14p_eff_E2}$). \\
@@ -113,14 +113,14 @@ H71 & The fixed order of increasing cost is significantly better than uniform se
 H72 & Positive control: at least two policies are significantly better than uniform selection in the pool D4 (80\%). & Confirmed: \num{s14_h72_n} of 6. \\
 H73 & Exploratory: no policy is significantly better than the best non-adaptive alternative (the best of the static mixture, P5 and the cost-ordered descent) (75\%). & Confirmed: the best alternative is the cost-ordered descent and \num{s14_h73_n} of 6 contrasts favor a policy (the efficiency UCB is better than the static mixture, \num{s14xd_eff_static_E1}~pp at $E_1$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 15, prospective test (log entry 118; committed before its evaluation data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 15, prospective test (log entry 118; committed before its evaluation data)}} \\*
 H74 & The pre-registered dead-weight rule predicts whether a policy beats uniform selection in at least 7 of the 8 new pool--problem cells (55\%). & Not confirmed: \num{s15_nok} of \num{s15_ncel} (exact binomial $p=\num{s15_binomp}$). \\
 H75 & The mean gain of the six policies increases with the dead weight: Spearman $\ge0.60$ over the ten cells (65\%). & Not confirmed: \num{s15_rho} ($p=\num{s15_rhop}$). \\
 H76 & In the two pools P5 no policy is significantly better than uniform selection (70\%). & Not confirmed: \num{s15_h76_n} policy is (probability matching in the CVRPTW; HG-UCB is worse). \\
 H77 & Exploratory: in no pool is a policy significantly better than the fixed-order descent of the same pool (70\%). & Confirmed: \num{s15_foc_nb} of \num{s15_foc_n} contrasts. \\
 H78 & Exploratory: in the TSP the efficiency UCB is significantly better than uniform selection in the pool P8 (60\%). & Confirmed: \num{s15d_eff_t8}~pp. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 16, ALNS on the CVRPTW (log entry 121; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 16, ALNS on the CVRPTW (log entry 121; committed before its data)}} \\*
 H79 & The adaptive weights are significantly better than uniform selection (primary test) (45\%). & Confirmed: \num{s16ad_RP_U}~pp ($p=\num{s16apr_RP_U}$). \\
 H80 & At least one of the six secondary policies is significantly better than uniform selection after Holm (45\%). & Confirmed: \num{s16_h80_n} of 6 (probability matching and HG-UCB). \\
 H81 & The static mixture is significantly better than uniform selection (65\%). & Confirmed: \num{s16ad_static_U}~pp. \\
@@ -130,7 +130,7 @@ H84 & The ALNS with uniform selection is significantly better than the VND with 
 H85 & The ALNS with uniform selection is significantly better than all four VND references (65\%). & Confirmed (\num{s16_h85_n} of 4). \\
 H86 & Exploratory: the static mixture captures at least 70\% of the gain of the adaptive weights over uniform selection (50\%). & Confirmed: \num{s16_cap_static}\%. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 17, PyVRP ILS (log entry 124; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 17, PyVRP ILS (log entry 124; committed before its data)}} \\*
 H87 & Uniform selection over the sets is significantly better than the default set P6 at the first budget (65\%). & Confirmed: \num{s17ad_U_P6_1}~pp (adjusted $p=\num{s17ap_U_P6_1}$). \\
 H88 & The ladder of sets is not monotone: at least one of the 8 adjacent contrasts is significantly positive (60\%). & Not confirmed (\num{s17_esc_npos} of 8; P5 is better than P4 at the second budget, \num{s17ld_P5_P4_2}~pp). \\
 H89 & The adaptive weights are significantly better than uniform selection at the first budget (primary test) (20\%). & Not confirmed: \num{s17ad_RP_U_1}~pp ($p=\num{s17apr_RP_U_1}$). \\
@@ -141,7 +141,7 @@ H93 & HG-UCB is not significantly better than uniform selection at either budget
 H94 & The efficiency UCB is significantly better than uniform selection at the first budget (30\%). & Not confirmed: \num{s17ad_eff_U_1}~pp (adjusted $p=\num{s17ap_eff_U_1}$). \\
 H95 & The static mixture is significantly better than the default set P6 at the first budget (60\%). & Not confirmed: \num{s17ad_static_P6_1}~pp (adjusted $p=\num{s17ap_static_P6_1}$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 18, state-aware policies and equal tuning effort (log entry 127; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 18, state-aware policies and equal tuning effort (log entry 127; committed before its data)}} \\*
 H96 & The stationary mixture retuned with equal effort does not differ significantly from that of Study 16 (75\%). & Confirmed: \num{s18d_A_static18_static16}~pp (adjusted $p=\num{s18p_A_static18_static16}$). \\
 H97 & The adaptive weights retuned with 33 evaluations are not significantly better than those of Study 16 (70\%). & Confirmed: \num{s18d_A_RP18_RP16}~pp (adjusted $p=\num{s18p_A_RP18_RP16}$). \\
 H98 & The retuned stationary mixture is significantly better than the retuned adaptive weights (60\%). & Not confirmed after Holm: \num{s18d_A_static18_RP18}~pp (unadjusted $p=\num{s18apr_A_static18_RP18}$, adjusted $p=\num{s18p_A_static18_RP18}$). \\
@@ -153,14 +153,14 @@ H103 & None of the 15 contrasts online arm $-$ offline design is significantly n
 H104 & The adaptive weights tilted by the tuned mixture are significantly better than the mixture (20\%). & Not confirmed after Holm: \num{s18d_D_tilt_static18}~pp (unadjusted $p=\num{s18apr_D_tilt_static18}$, adjusted $p=\num{s18p_D_tilt_static18}$). \\
 H105 & The primary contrast (best state-aware learner minus best offline design, chosen on validation) is not significantly negative (70\%). & Confirmed: \num{s18d_prim}~pp (unadjusted $p=\num{s18p_prim}$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 19, replication of the hint of Study 18 (log entry 129; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 19, replication of the hint of Study 18 (log entry 129; committed before its data)}} \\*
 H106 & The adaptive weights tilted by the tuned mixture are significantly better than the mixture on 48 new synthetic instances (primary test) (50\%). & Not confirmed: \num{s19d_tilt_static18_SYN}~pp ($p=\num{s19p_tilt_static18_SYN}$). \\
 H107 & The same contrast is significantly negative on Solomon with new seeds, after Holm (55\%). & Confirmed: \num{s19d_tilt_static18_SOL}~pp (adjusted $p=\num{s19p_tilt_static18_SOL}$). \\
 H108 & The retuned mixture is significantly better than the retuned adaptive weights on the new synthetic instances, after Holm (65\%). & Not confirmed: \num{s19d_static18_RP18_SYN}~pp (adjusted $p=\num{s19p_static18_RP18_SYN}$). \\
 H109 & The same on Solomon with new seeds, after Holm (55\%). & Not confirmed: \num{s19d_static18_RP18_SOL}~pp (adjusted $p=\num{s19p_static18_RP18_SOL}$). \\
 H110 & Exploratory: the pooled estimate of the tilted weights against the mixture over 104 instances excludes zero (60\%). & Confirmed: \num{s19d_tilt_static18_combinado}~pp \num{s19ci_tilt_static18_combinado}. \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 20, generality of the hybrid in the ALNS of the CVRP and of the TSP with the total tuning effort controlled (log entry 132, amendment in entry 133; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 20, generality of the hybrid in the ALNS of the CVRP and of the TSP with the total tuning effort controlled (log entry 132, amendment in entry 133; committed before its data)}} \\*
 H111 & The adaptive weights tilted by the tuned mixture are significantly better than the 33-evaluation mixture over the 113 instances (primary test) (45\%). & Not confirmed: \num{s20d_H111}~pp \num{s20ci_H111} ($p=\num{s20apr_H111}$). \\
 H112 & The tuned tilted weights (66 evaluations) are significantly better than the mixture with 65 evaluations, after Holm (30\%). & Not confirmed, and significantly in the opposite direction: \num{s20d_H112}~pp \num{s20ci_H112} (adjusted $p=\num{s20p_H112}$). \\
 H113 & The tilted weights with default hyperparameters are significantly better than the 33-evaluation mixture, after Holm (25\%). & Not confirmed: \num{s20d_H113}~pp (adjusted $p=\num{s20p_H113}$). \\
@@ -171,7 +171,7 @@ H117 & The tilted weights are significantly better than the retuned adaptive wei
 H118 & The retuned adaptive weights are significantly worse than the 33-evaluation mixture, after Holm (85\%). & Confirmed: \num{s20d_H118}~pp for the weights minus the mixture (adjusted $p<10^{-4}$). \\
 H119 & Amendment 1: the tilted weights with default hyperparameters on the 65-evaluation mixture are significantly better than that mixture (second primary test, unadjusted) (25\%). & Not confirmed: \num{s20d_H119}~pp \num{s20ci_H119} ($p=\num{s20apr_H119}$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 21, size of the operator set in the ALNS of the CVRP: 7, 12 and 21 operators (log entry 137, amendment in entry 139; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 21, size of the operator set in the ALNS of the CVRP: 7, 12 and 21 operators (log entry 137, amendment in entry 139; committed before its data)}} \\*
 H120 & In the pool of 21 operators the adaptive weights (default hyperparameters) are significantly better than the mixture tuned with 33 evaluations (primary, Holm over two) (35\%). & Confirmed: \num{s21d_H120}~pp \num{s21ci_H120} (adjusted $p\num{s21p_H120}$). \\
 H121 & The difference of that contrast between the pool of 21 and the pool of 7 operators is significantly negative (primary, Holm over two) (30\%). & Confirmed: \num{s21d_H121}~pp \num{s21ci_H121} (adjusted $p\num{s21p_H121}$). \\
 H122 & The tuned adaptive weights (33 evaluations) are significantly better than the 33-evaluation mixture in the pool of 21 (Holm over five) (30\%). & Confirmed: \num{s21d_H122}~pp \num{s21ci_H122} (adjusted $p\num{s21p_H122}$). \\
@@ -182,9 +182,11 @@ H126 & HG-UCB is significantly better than uniform selection in the pool of 21 (
 H127 & In the pool of 12 operators the adaptive weights are significantly better than the mixture tuned with 33 evaluations (tertiary, Holm over three) (25\%). & Not confirmed (equivalent within $\pm0.10$~pp): \num{s21d_H127}~pp \num{s21ci_H127} (adjusted $p=\num{s21p_H127}$). \\
 H128 & In the pool of 12 operators the tuned adaptive weights are significantly better than the mixture of 33 evaluations (tertiary) (25\%). & Not confirmed: \num{s21d_H128}~pp \num{s21ci_H128} (adjusted $p=\num{s21p_H128}$). \\
 H129 & The difference of (RP $-$ S33) between the pools of 12 and of seven operators is significantly negative (tertiary) (20\%). & Not confirmed: \num{s21d_H129}~pp \num{s21ci_H129} (adjusted $p=\num{s21p_H129}$). \\
-H139 & Amendment 1: the 129-evaluation mixture is significantly better than the adaptive weights in the pool of 21 (unadjusted) (20\%). & Not confirmed, and significantly in the opposite direction; the continued search found nothing better than the 65-evaluation mixture, so the arm is that mixture: \num{s21d_H139}~pp \num{s21ci_H139} ($p=\num{s21apr_H139}$). \\
+H139 & Amendment 1: the 129-evaluation mixture is significantly better than the adaptive weights in the pool of 21 (unadjusted) (20\%). & Not confirmed, and significantly in the opposite direction; the continued search found nothing better than the 65-evaluation mixture, so the arm is that mixture: \num{s21d_H139}~pp \num{s21ci_H139} ($p<0.001$). \\
 H140 & Amendment 1: the 129-evaluation mixture is significantly better than the 65-evaluation one (35\%). & Not confirmed: zero by construction (no incumbent better than the one of 65 evaluations in 16 further generations). \\
 % MARC-H21C
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 22, deployment shifts of the frozen arms in the pool of 21 operators (log entry 138, amendment in entry 140; committed before its data)}} \\*
 H141 & The adaptive weights are significantly better than uniform selection on the instances A, B and CMT at $1500\,n^2$ (primary, Holm over five) (70\%). & Not confirmed: \num{s22d_H141}~pp \num{s22ci_H141} (adjusted $p=\num{s22p_H141}$). \\
 H142 & The adaptive weights are significantly better than uniform selection on the instances A, B and CMT at $375\,n^2$ (primary, Holm over five) (60\%). & Not confirmed: \num{s22d_H142}~pp \num{s22ci_H142} (adjusted $p=\num{s22p_H142}$). \\
 H143 & The adaptive weights are significantly better than uniform selection on the instances A, B and CMT at $30000\,n^2$ (primary, Holm over five) (35\%). & Not confirmed: \num{s22d_H143}~pp \num{s22ci_H143} (adjusted $p=\num{s22p_H143}$). \\
@@ -199,7 +201,7 @@ H151 & HG-UCB is significantly better than uniform selection on the instances A,
 H152 & The mixture of greatest tuning effort is significantly better than uniform selection on the instances A, B and CMT (tertiary) (40\%). & Not confirmed: \num{s22d_H152}~pp \num{s22ci_H152} (adjusted $p=\num{s22p_H152}$). \\
 H153 & The mixture of 33 evaluations is significantly worse than uniform selection on the instances A, B and CMT (tertiary) (50\%). & Not confirmed: \num{s22d_H153}~pp \num{s22ci_H153} (adjusted $p=\num{s22p_H153}$). \\
 \midrule
-\multicolumn{3}{l}{\emph{Study 23, fidelity of the scoring and mechanism of the advantage of the adaptive weights (log entry 141; committed before its data)}} \\
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 23, fidelity of the scoring and mechanism of the advantage of the adaptive weights (log entry 141; committed before its data)}} \\*
 H154 & The adaptive weights with the faithful scoring are significantly better than uniform selection in the pool of 21 (primary, Holm over three) (75\%). & Confirmed: \num{s23d_H154}~pp \num{s23ci_H154} (adjusted $p\num{s23p_H154}$). \\
 H155 & The same weights are significantly better than the mixture of greatest tuning effort in the pool of 21 (primary) (55\%). & Confirmed: \num{s23d_H155}~pp \num{s23ci_H155} (adjusted $p=\num{s23p_H155}$). \\
 H156 & The faithful scoring is significantly better than the 33-evaluation mixture in the pool of 7 operators (primary) (20\%). & Not confirmed: \num{s23d_H156}~pp \num{s23ci_H156} (adjusted $p=\num{s23p_H156}$). \\
@@ -213,6 +215,8 @@ H163 & The static mixture with the usage of the adaptive weights is significantl
 H164 & Uniform selection on the pruned pool is significantly better than uniform selection (65\%). & Not confirmed: \num{s23d_H164}~pp \num{s23ci_H164} (adjusted $p=\num{s23p_H164}$). \\
 H165 & Uniform selection with a scaled removal size is significantly better than uniform selection (45\%). & Not confirmed: \num{s23d_H165}~pp \num{s23ci_H165} (adjusted $p=\num{s23p_H165}$). \\
 H166 & The adaptive weights without the smallest-route operator are significantly better than uniform selection (75\%). & Confirmed: \num{s23d_H166}~pp \num{s23ci_H166} (adjusted $p=\num{s23p_H166}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 24, selection policies in the large pool (log entry 142; committed before its data)}} \\*
 H167 & Probability matching is significantly better than uniform selection in the pool of 21 operators with the faithful scoring and no tuning (primary, Holm over five) (75\%). & Confirmed: \num{s24d_H167}~pp \num{s24ci_H167} (adjusted $p=\num{s24p_H167}$). \\
 H168 & EXP3 is significantly better than uniform selection in the pool of 21 operators (primary) (70\%). & Confirmed: \num{s24d_H168}~pp \num{s24ci_H168} (adjusted $p=\num{s24p_H168}$). \\
 H169 & UCB1 is significantly better than uniform selection in the pool of 21 operators (primary) (30\%). & Confirmed: \num{s24d_H169}~pp \num{s24ci_H169} (adjusted $p=\num{s24p_H169}$). \\
@@ -223,10 +227,14 @@ H173 & The adaptive weights with the faithful scoring are significantly better t
 H174 & The adaptive weights with the faithful scoring are significantly better than UCB1 (secondary) (85\%). & Confirmed: \num{s24d_H174}~pp \num{s24ci_H174} (adjusted $p=\num{s24p_H174}$). \\
 H175 & The adaptive weights with the faithful scoring are significantly better than Thompson sampling (secondary) (95\%). & Not confirmed: \num{s24d_H175}~pp \num{s24ci_H175} (adjusted $p=\num{s24p_H175}$). \\
 H176 & The adaptive weights with the faithful scoring are significantly better than the efficiency UCB (secondary) (65\%). & Confirmed: \num{s24d_H176}~pp \num{s24ci_H176} (adjusted $p<10^{-4}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 25, deployment shifts on instances with headroom (log entry 144; committed before its data)}} \\*
 H177 & The adaptive weights are significantly better than uniform selection with record-to-record travel on the 51 instances with room to improve (primary, Holm over two) (65\%). & Not confirmed: \num{s25d_H177}~pp \num{s25ci_H177} (adjusted $p=\num{s25p_H177}$). \\
 H178 & The adaptive weights are significantly better than uniform selection with a quarter of the budget (primary) (60\%). & Confirmed: \num{s25d_H178}~pp \num{s25ci_H178} (adjusted $p=\num{s25p_H178}$). \\
 H179 & The adaptive weights are significantly better than the mixture of 65 evaluations with record-to-record travel (secondary, Holm over two) (50\%). & Not confirmed: \num{s25d_H179}~pp \num{s25ci_H179} (adjusted $p=\num{s25p_H179}$). \\
 H180 & The adaptive weights are significantly better than the mixture of 65 evaluations with a quarter of the budget (secondary) (50\%). & Confirmed: \num{s25d_H180}~pp \num{s25ci_H180} (adjusted $p=\num{s25p_H180}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 26, replication on 98 new instances (log entry 146; committed before its data)}} \\*
 H181 & The adaptive weights are significantly better than uniform selection on the 98 new instances (primary, Holm over three) (85\%). & Confirmed: \num{s26d_H181}~pp \num{s26ci_H181} (adjusted $p\num{s26p_H181}$). \\
 H182 & The adaptive weights are significantly better than the mixture of 65 evaluations on the 98 new instances (primary) (70\%). & Confirmed: \num{s26d_H182}~pp \num{s26ci_H182} (adjusted $p=\num{s26p_H182}$). \\
 H183 & HG-UCB is significantly better than uniform selection on the 98 new instances (primary) (10\%). & Confirmed, against the expectation: \num{s26d_H183}~pp \num{s26ci_H183} (adjusted $p=\num{s26p_H183}$). \\
@@ -235,51 +243,71 @@ H185 & The adaptive weights are significantly better than uniform selection on t
 H186 & Uniform selection with the removal size scaled is significantly better than uniform selection on the 98 new instances (secondary) (55\%). & Confirmed: \num{s26d_H186}~pp \num{s26ci_H186} (adjusted $p=\num{s26p_H186}$). \\
 H187 & The Spearman correlation of the advantage of the adaptive weights with the number of routes is significantly negative (secondary) (70\%). & Confirmed: $\rho=\num{s26d_H187}$ (adjusted $p=\num{s26p_H187}$). \\
 H188 & The partial correlation of the advantage with the number of routes given the size is significantly negative (secondary) (55\%). & Confirmed: $\rho=\num{s26d_H188}$ (adjusted $p=\num{s26p_H188}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 27, number of routes manipulated at fixed layout (log entry 147; committed before its data)}} \\*
 H189 & The difference of the advantage of the adaptive weights over uniform selection between the capacities with the most and the fewest routes is significantly negative (primary, Holm over two) (70\%). & Confirmed: \num{s27d_H189}~pp \num{s27ci_H189} (adjusted $p=\num{s27p_H189}$). \\
 H190 & The adaptive weights are significantly better than uniform selection with many short routes (mean route size 4) (primary) (80\%). & Confirmed: \num{s27d_H190}~pp \num{s27ci_H190} (adjusted $p=\num{s27p_H190}$). \\
 H191 & The advantage is significantly larger with the most routes than with the intermediate capacity (secondary, Holm over two) (55\%). & Not confirmed: \num{s27d_H191}~pp \num{s27ci_H191} (adjusted $p=\num{s27p_H191}$). \\
 H192 & The advantage is significantly larger with the intermediate capacity than with the fewest routes (secondary) (45\%). & Confirmed: \num{s27d_H192}~pp \num{s27ci_H192} (adjusted $p=\num{s27p_H192}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 28, 21 operators in the ALNS of the CVRPTW (log entry 148; committed before its data)}} \\*
 H193 & The adaptive weights are significantly better than the static mixture tuned with 33 evaluations in the pool of 21 operators of the CVRPTW (primary, Holm over three) (30\%). & Not confirmed (significantly worse): \num{s28d_H193}~pp \num{s28ci_H193} (adjusted $p<10^{-4}$). \\
 H194 & The difference of (RP $-$ S33) between the pools of 21 and of seven operators is significantly negative (primary) (65\%). & Not confirmed: \num{s28d_H194}~pp \num{s28ci_H194} (adjusted $p=\num{s28p_H194}$). \\
 H195 & The adaptive weights are significantly better than uniform selection in the pool of 21 operators (primary) (85\%). & Not confirmed: \num{s28d_H195}~pp \num{s28ci_H195} (adjusted $p=\num{s28p_H195}$). \\
 H196 & The adaptive weights are significantly better than the static mixture of 65 evaluations in the pool of 21 operators (secondary, Holm over three) (20\%). & Not confirmed (significantly worse): \num{s28d_H196}~pp \num{s28ci_H196} (adjusted $p=\num{s28p_H196}$). \\
 H197 & HG-UCB is significantly better than uniform selection in the pool of 21 operators (secondary) (70\%). & Not confirmed: \num{s28d_H197}~pp \num{s28ci_H197} (adjusted $p=\num{s28p_H197}$). \\
 H198 & The Spearman correlation of RP $-$ U with the number of routes of the best known solution is significantly negative in the classes R and RC (secondary) (25\%). & Not confirmed: $\rho=\num{s28d_H198}$ (adjusted $p=\num{s28p_H198}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 29, adaptive arms tuned with the same effort in the CVRPTW (log entry 156; committed before its data)}} \\*
 H199 & The tuned adaptive weights are significantly better than the static mixture tuned with 33 evaluations in the pool of 21 operators of the CVRPTW (primary, Holm over three) (4\%). & Not confirmed (significantly worse): \num{s29d_H199}~pp \num{s29ci_H199} (adjusted $p=\num{s29p_H199}$). \\
 H200 & The tuned adaptive weights are significantly better than uniform selection (primary) (15\%). & Not confirmed: \num{s29d_H200}~pp \num{s29ci_H200} (adjusted $p=\num{s29p_H200}$). \\
 H201 & The tuned adaptive weights are significantly better than the adaptive weights with the default hyperparameters (primary) (20\%). & Not confirmed: \num{s29d_H201}~pp \num{s29ci_H201} (adjusted $p=\num{s29p_H201}$). \\
 H202 & The tuned HG-UCB is significantly better than uniform selection (secondary, Holm over three) (25\%). & Not confirmed (the default configuration won the tuning): \num{s29d_H202}~pp \num{s29ci_H202} (adjusted $p=\num{s29p_H202}$). \\
 H203 & The tuned HG-UCB is significantly better than the static mixture tuned with 33 evaluations (secondary) (3\%). & Not confirmed (significantly worse): \num{s29d_H203}~pp \num{s29ci_H203} (adjusted $p<10^{-4}$). \\
 H204 & The tuned HG-UCB is significantly better than HG-UCB as configured in Study 16 (secondary) (30\%). & Not confirmed: the default configuration was the best of the 33, so the arm is the same (difference zero by construction). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 30, adaptive weights and a calibrated removal size (log entry 159; committed before its data)}} \\*
 H205 & The adaptive weights (default removal size, which won the calibration) are significantly better than uniform selection with the removal size scaled (primary, Holm over three) (45\%). & Not confirmed: \num{s30d_H205}~pp \num{s30ci_H205} (adjusted $p=\num{s30p_H205}$). \\
 H206 & The adaptive weights with the calibrated removal size are significantly better than the default weights (primary) (40\%). & Not confirmed: the default scale won the calibration, so the arm is the same (difference zero by construction). \\
 H207 & The adaptive weights are significantly better than the static replay of their mean allocation (primary) (65\%). & Confirmed (at the limit): \num{s30d_H207}~pp \num{s30ci_H207} (adjusted $p=\num{s30p_H207}$). \\
 H208 & The static replay of the mean allocation is significantly better than uniform selection with the removal size scaled (secondary, Holm over two) (35\%). & Not confirmed: \num{s30d_H208}~pp \num{s30ci_H208} (adjusted $p=\num{s30p_H208}$). \\
 H209 & The Spearman correlation of the advantage of the weights over uniform selection with the scaled removal size with the number of routes is significantly negative (secondary) (35\%). & Not confirmed: $\rho=\num{s30_rho_H209}$ (adjusted $p=\num{s30p_H209}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 31, operator cloning (log entry 160; committed before its data)}} \\*
 H210 & The static mixture tuned with 33 evaluations over the pool with every operator tripled is equivalent (90\% interval within $\pm0.10$~pp) to the mixture over seven operators (40\%). & Not confirmed (significantly worse with the clones): \num{s31d_H210}~pp \num{s31ci_H210} (adjusted $p=\num{s31p_H210}$). \\
 H211 & The adaptive weights over the cloned pool are equivalent to the weights over seven operators (40\%). & Confirmed: \num{s31d_H211}~pp \num{s31ci_H211}. \\
 H212 & The tuned mixture over the cloned pool is significantly better than uniform selection over it (55\%). & Confirmed: \num{s31d_H212}~pp \num{s31ci_H212} (adjusted $p=\num{s31p_H212}$). \\
 H213 & The adaptive weights and the tuned mixture are equivalent over the cloned pool (35\%). & Not confirmed (the weights are better): \num{s31d_H213}~pp \num{s31ci_H213} (adjusted $p=\num{s31p_H213}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 32, repeated tuning runs (log entry 161; committed before its data)}} \\*
 H214 & In the CVRP pool of 21 operators the adaptive weights are significantly better than the mixture of the first repeated tuning run (85\%). & Confirmed: \num{s32cd_H214}~pp \num{s32cci_H214} (adjusted $p\num{s32cp_H214}$). \\
 H215 & The same against the mixture of the second repeated tuning run (85\%). & Confirmed: \num{s32cd_H215}~pp \num{s32cci_H215} (adjusted $p=\num{s32cp_H215}$; that mixture is the uniform starting point). \\
 H216 & In the CVRPTW pool of 21 operators the mixture of the first repeated tuning run is significantly better than the adaptive weights (70\%). & Not confirmed: \num{s32td_H216}~pp \num{s32tci_H216} (adjusted $p=\num{s32tp_H216}$; MDE \num{s32tmde_H216}~pp). \\
 H217 & The same for the mixture of the second repeated tuning run (70\%). & Not confirmed: \num{s32td_H217}~pp \num{s32tci_H217} (adjusted $p=\num{s32tp_H217}$; MDE \num{s32tmde_H217}~pp). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 33, ladder of open-loop replays and probe-then-commit (log entry 167; committed before its data)}} \\*
 H218 & In the CVRP pool of 21 operators a static mixture with the allocation of the adaptive weights in the other seed of the same instance (SRPi) is significantly better than the replay of their mean allocation on the tuning instances (SRPq) (25\%). & Not confirmed: \num{s33d_H218}~pp \num{s33ci_H218} (adjusted $p=\num{s33p_H218}$; unadjusted \num{s33apr_H218}). \\
 H219 & The same allocation per quarter of the budget (SRPit) is significantly better than SRPi (25\%). & Not confirmed (equivalent): \num{s33d_H219}~pp \num{s33ci_H219}. \\
 H220 & The adaptive weights are significantly better than SRPit (feedback within the run) (25\%). & Not confirmed: \num{s33d_H220}~pp \num{s33ci_H220} (MDE \num{s33mde_H220}~pp). \\
 H221 & Probe-then-commit (PTC) is significantly better than uniform selection (80\%). & Confirmed: \num{s33d_H221}~pp \num{s33ci_H221}. \\
 H222 & SRPit is significantly better than uniform selection (85\%). & Confirmed: \num{s33d_H222}~pp \num{s33ci_H222}. \\
 H223 & PTC is equivalent to the adaptive weights (90\% interval within $\pm0.10$~pp) (25\%). & Confirmed: \num{s33d_H223}~pp \num{s33ci_H223}. \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 34, budget-equivalence ratio (log entry 170; committed before its data)}} \\*
 H224 & In the CVRP pool of 21 operators, on the 98 instances of Study 26, the budget-equivalence ratio (BER) of the adaptive weights at the reference budget is in [1.15, 1.60] and not censored (65\%). & Confirmed: \num{s34_ber_RP_1} [\num{s34_ber_RP_1_lo}, \num{s34_ber_RP_1_hi}]. \\
 H225 & The ratio $R$ of the BER of the weights at twice and at half the budget has a 90\% interval within [0.87, 1.15] (a constant budget multiplier) (15\%). & Not evaluable (counted as not confirmed): \num{s34_ber_RP_2_cens}\% of the resamples of the BER at twice the budget are censored. \\
 H226 & $R<1$: the value of the advantage in budget shrinks with the budget (40\%). & Not evaluable (counted as not confirmed): same censoring; $R=\num{s34_R}$ [\num{s34_R_lo}, \num{s34_R_hi}], biased downwards. \\
 H227 & The weights at half the budget are significantly worse than uniform selection at the full budget (80\%). & Not confirmed: \num{s34d_H227}~pp \num{s34ci_H227} (adjusted $p=\num{s34p_H227}$; MDE \num{s34mde_H227}~pp). \\
 H228 & The curve of uniform selection is convex in the logarithm of the budget, $g(0.5)-2g(1)+g(2)>0$ (75\%). & Not confirmed: \num{s34d_H228}~pp \num{s34ci_H228} (adjusted $p=\num{s34p_H228}$; MDE \num{s34mde_H228}~pp). \\
 H229 & The weights are significantly better than uniform selection at twice the budget (85\%). & Confirmed: \num{s34d_H229}~pp \num{s34ci_H229} (adjusted $p=\num{s34p_H229}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 35, curve of uniform selection extended (log entry 176; committed before its data)}} \\*
 H230 & With uniform selection measured up to six times the budget (Study 35), the ratio $R$ of the BER of the weights at twice and at half the budget has a 90\% interval within [0.87, 1.15] (a constant budget multiplier) (3\%). & Not confirmed: $R=\num{s35_R}$, 90\% interval [\num{s35_R90_lo}, \num{s35_R90_hi}]. \\
 H231 & $R<1$: the value of the advantage in budget shrinks with the budget (45\%). & Not confirmed: $R=\num{s35_R}$ [\num{s35_R_lo}, \num{s35_R_hi}], unadjusted $p=\num{s35apr_H231}$, adjusted $p=\num{s35p_H231}$. \\
 H232 & The weights at twice the budget are significantly worse than uniform selection at four times (50\%). & Not confirmed: \num{s35d_H232}~pp \num{s35ci_H232} (unadjusted $p=\num{s35apr_H232}$, adjusted $p=\num{s35p_H232}$; MDE \num{s35mde_H232}~pp). \\
 H233 & Uniform selection at six times the budget is significantly better than at three times (90\%). & Confirmed: \num{s35d_H233}~pp \num{s35ci_H233} (adjusted $p\num{s35p_H233}$). \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr14.6cm+4\tabcolsep\relax}}{\emph{Study 36, adaptive weights at four times the budget (log entry 181; committed before its data)}} \\*
 H234 & At four times the budget (Study 36) the adaptive weights are still significantly better than uniform selection (55\%). & Confirmed: \num{s36d_H234}~pp \num{s36ci_H234} (adjusted $p=\num{s36p_H234}$). \\
 H235 & The ratio $R_4$ of the BER of the weights at four times and at half the budget is below one (60\%; not independent of H231). & Not confirmed: $R_4=\num{s36_R4}$ [\num{s36_R4_lo}, \num{s36_R4_hi}], unadjusted $p=\num{s36apr_H235}$, adjusted $p=\num{s36p_H235}$. \\
 H236 & The ratio $Q$ of the BER of the weights at four times the budget and at the reference budget has a 90\% interval within [0.87, 1.15] (5\%). & Not confirmed: $Q=\num{s36_Q}$, 90\% interval [\num{s36_Q90_lo}, \num{s36_Q90_hi}]. \\

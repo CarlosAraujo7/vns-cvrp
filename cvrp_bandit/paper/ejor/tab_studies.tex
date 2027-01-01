@@ -1,11 +1,17 @@
-\begin{table}[h]
-\caption{Overview of the studies. Budgets: $B$ operator applications; $E_1,E_2$ distance evaluations. Pools: P5, the five original operators; P10, ten operators.}\label{tab:studies}
-\centering\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.5cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.8cm}}
+\begin{center}
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.5cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.8cm}}
+\caption{Overview of the studies. Budgets: $B$ operator applications; $E_1,E_2$ distance evaluations. Pools: P5, the five original operators; P10, ten operators.}\label{tab:studies}\\
 \toprule
  & Question & Structure and pool & Budget; instances; seeds & Tests (Holm) \\
 \midrule
+\endfirsthead
+\toprule
+ & Question & Structure and pool & Budget; instances; seeds & Tests (Holm) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 1 & Does the bandit beat chance? & Original loop (F40); P5 & $B\in\{800,4000\}$; 74; 10 & 12 \\
 2 & Where do differences come from? AOS inside VND? & Order $\times$ acceptance $\times$ termination; P5 & $B\in\{800,4000\}$; 74; 10 & 28 \\
 3 & Does a heterogeneous pool change it? & LO and R5; P10 & $E_1,E_2$; 74; 10 & 34 \\
@@ -42,7 +48,5 @@
 34 & How much budget is the advantage worth? The budget-equivalence ratio & As Study 26; uniform selection at 0.5, 1.5, 2 and 3 times the budget and the adaptive weights at 0.5 and 2 times; every arm of level 1 of Studies 26, 30 and 33 & 0.5 to $3\times1500n^2$; 98 new; 2 & 6 \\
 35 & Is the value in budget constant? The curve of uniform selection extended & As Study 34; uniform selection at 4 and 6 times the budget & 0.5 to $6\times1500n^2$; 98 new; 2 & 4 \\
 36 & Does the advantage persist, and does its value in budget shrink, at four times the budget? & As Study 35; the adaptive weights at 4 times the budget and uniform selection at 8 times & 0.5 to $8\times1500n^2$; 98 new; 2 & 4 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+\end{longtable}
+\end{center}

@@ -3620,3 +3620,30 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 **Verificações.** Nenhum número nem resultado mudou. Verificação independente, macros e afirmações U1 a U28 OK. Texto principal 44 páginas, suplemento 119, sem '??'.
 **Arquivos desta entrada:** `paper/ejor/sec_intro.tex`, `sec_results.tex`, `sec_discussion.tex`, `CLAUDE.md`.
 **Impacto:** o texto principal perde a repetição dos Estudos 21 a 36 sem perder resultado. A revisão final da prosa continua com o pesquisador.
+
+## 188. Leitura de revisor do suplemento inteiro (01/01/2027): dois defeitos de diagramação que escondiam conteúdo e correções de texto
+
+**Pedido do pesquisador (01/01/2027):** "Pronto, vamos continuar de onde paramos" (o passo oferecido era a leitura do suplemento, 119 páginas, que não era relido inteiro desde os últimos estudos).
+
+**Método.** Leitura do texto extraído do PDF, da primeira à última página, contra as tabelas do próprio suplemento, as contagens de hipóteses e os resultados dos estudos posteriores.
+
+**Defeitos graves (o leitor não via o conteúdo).**
+- Tabela S27 (panorama dos estudos): era um flutuante 1.482 pt mais alto que a página, então as linhas dos Estudos 19 a 36 (e parte da 18) não apareciam no PDF. Agora é `longtable`, em várias páginas.
+- Tabela S26 (hipóteses): faltavam os títulos dos Estudos 22 e 24 a 36 (as hipóteses pareciam ser dos Estudos 21 e 23), e os títulos longos saíam da margem. Os 36 títulos estão lá, com a entrada do diário, e quebram a linha.
+- Texto principal, Tabela 5 (guia prático): 37 pt mais alta que a página. Colunas redistribuídas e dois detalhes que já estão no texto retirados.
+
+**Afirmações desatualizadas ou fortes demais.**
+- S9.10 (Estudo 12) dizia que não achamos cenário em que a adaptação supera uma configuração fixa: isso vale para os conjuntos de até 12 operadores; com 21 operadores no CVRP os pesos vencem a mistura ajustada (Estudos 21 e 26).
+- S9.24 (Estudo 20): a frase sobre ajustar a mistura por mais tempo vale para conjuntos de sete operadores.
+- S9.26 (Estudo 22): 'the three sets agree' não valia (o sinal de CMT é o oposto); agora 'no set shows a clear advantage'.
+- S9.27 (Estudo 23) atribuía à dinâmica dentro da execução o resto do ganho: remete agora ao Estudo 33, que não detecta contribuição da realimentação.
+- S9.29 (Estudo 25): a vantagem com quatro vezes o orçamento era 'null'; agora 'not detected' nas 21 instâncias X, com referência aos Estudos 34 e 36.
+- S9.31 (Estudo 27): 'the same' e 'disappears' viraram 'does not differ detectably' e 'is not detected'.
+- S9.32 e S9.33 (Estudos 28 e 29): a vantagem da mistura no CVRPTW remete ao Estudo 32 (depende de uma execução do ajuste).
+- S8.29, S9.38 e S9.39: o que 'precisaria de outro estudo' já foi feito (Estudos 35 e 36).
+
+**Apresentação.** Nomes de operadores em português na Tabela S57 e em S9.27 (o gerador foi corrigido); seções do suplemento numeradas S1 a S9, como as referências já as chamavam; rótulos D1-D4 e A1-A5 que nenhuma tabela definia; p = 0.000 virou p < 0.001; primeira pessoa do singular virou 'our'; faixas do tipo '0.34-0.38-0.30-0.48' separadas; citação da meta-análise da camada adaptativa em S9.9; índice inicial com S8 e S9; declaração de que os resultados anteriores eram conhecidos nos pré-registros dos Estudos 30 a 36.
+
+**Verificações.** Nenhum número nem resultado mudou: em `numeros.tex` só mudaram dois macros, que são listas de nomes de operadores. Verificação independente, macros e afirmações U1 a U28 OK. Nenhum flutuante maior que a página. Texto principal 44 páginas, suplemento 121.
+**Arquivos desta entrada:** `paper/ejor/supplement.tex`, `sec_results_detail.tex`, `sec_design_detail.tex`, `sec_discussion.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s21p.tex`, `tab_s2tests.tex`, `numeros.tex`, `numeros.json`, `gerar_tabelas.py`, `gerar_estudos21_23.py`, `CLAUDE.md`.
+**Impacto:** o suplemento mostra todos os estudos e hipóteses e concorda com o texto principal.
