@@ -3647,3 +3647,24 @@ Cada uma tem o p bootstrap bilateral de ln = 0. Os contrastes em pp usam Wilcoxo
 **Verificações.** Nenhum número nem resultado mudou: em `numeros.tex` só mudaram dois macros, que são listas de nomes de operadores. Verificação independente, macros e afirmações U1 a U28 OK. Nenhum flutuante maior que a página. Texto principal 44 páginas, suplemento 121.
 **Arquivos desta entrada:** `paper/ejor/supplement.tex`, `sec_results_detail.tex`, `sec_design_detail.tex`, `sec_discussion.tex`, `tab_hipoteses.tex`, `tab_studies.tex`, `tab_s21p.tex`, `tab_s2tests.tex`, `numeros.tex`, `numeros.json`, `gerar_tabelas.py`, `gerar_estudos21_23.py`, `CLAUDE.md`.
 **Impacto:** o suplemento mostra todos os estudos e hipóteses e concorda com o texto principal.
+
+## 189. Parecer externo recebido (revisão maior, conteúdo 62,9/100, escrita 38) e triagem ponto a ponto; nada mudado no artigo ainda (02/01/2027)
+
+**Pedido do pesquisador:** trouxe o parecer completo feito por outro revisor sobre o artigo de 44 páginas e o suplemento de 121. Parecer e triagem em `paper/submissao/revisao_externa_2027-01-01/` (fora do repositório público).
+
+**Resultado da conferência.** Quase todos os pontos procedem. Erros verificáveis do artigo, confirmados nos dados:
+- 'at most 0.13 pp' para a mistura vale só nas 74 instâncias CVRPLIB (nas sintéticas: -0,21, -0,40 e -0,32, nenhum significativo).
+- Os 110 contrastes 'adaptativos' são 100 adaptativos (25 piores) e 10 da mistura estática (1 pior); nenhum melhor.
+- '0.72 to 1.68 pp' contra 'the best VNS' é 0,72 a 1,24; o 1,68 é contra a VNS uniforme.
+- 'Where operator costs differ' não separa os casos (o CVRP difere por 63 vezes), e Thompson sampling, que não usa o custo, também ganha com janelas de tempo.
+- A legenda da Tabela 4 (seis políticas) e as dez famílias no PyVRP (são sete).
+- Operadores inspirados no SISR (Christiaens e Vanden Berghe, 2020) creditados no código e não no artigo.
+
+Afirmações fortes demais: os 0,33 pp são contra uma mistura pior que a uniforme, e o resumo não diz; 'matches' sem equivalência; causa da não reprodução.
+
+**Contas exploratórias (dados existentes, rotuladas).** Pesos menos cópia estática por instância (RP - SRPi): +0,025 pp, IC90% [-0,072; +0,125], não equivalente em 0,10 pp. A uniforme com a remoção calibrada vale 1,33 [1,12; 1,60] vez o orçamento da uniforme (atlas do Estudo 34), contra 1,53 dos pesos.
+
+**Não aceito como está:** a uniforme 'obrigada' a usar operadores quase nulos: a poda já foi testada no Estudo 23 e não a ajudou (-0,02 pp).
+
+**Próximo passo, à espera do pesquisador:** corrigir o texto, reorganizar o artigo e decidir sobre um estudo novo com configurador forte.
+**Impacto:** nenhum número muda; várias frases do resumo, da Seção 5 e das conclusões precisam mudar.
