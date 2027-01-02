@@ -42,6 +42,9 @@ CONJUNTOS = {
     "SYN_VAL_L": dict(tag="vl", semente=20261012, tamanhos=[200] * 5 + [300] * 5 + [400] * 5 + [500] * 5),
     # Estudo 26 (replica em instancias NOVAS; diario, Entradas 145 e 146): 60 instancias que nenhum braco dos Estudos 21 a 25 usou; mesmo gerador, mesmos tamanhos que SYN_VAL, referencia do HGS como em SYN_VAL
     "SYN_REP": dict(tag="r", semente=20261601, tamanhos=[100] * 20 + [200] * 20 + [300] * 20),
+    # Estudo 37 (configurador forte; diario, Entrada 191): ajuste e avaliacao NOVOS e disjuntos; so instancias cujo limite inferior de rotas (demanda total / capacidade) e >= 15
+    "SYN37_TUNE": dict(tag="c", semente=20263701, tamanhos=[100] * 20 + [200] * 14 + [300] * 6, min_rotas=15),
+    "SYN37_EVAL": dict(tag="e", semente=20263702, tamanhos=[100] * 50 + [200] * 50 + [300] * 40 + [400] * 20, min_rotas=15),
 }
 
 
@@ -99,6 +102,8 @@ def main():
                 dp, cp, dt, rs = amostrar_combinacao(rng)
                 try:
                     depot, clientes, demandas, cap = gerar_instancia_uchoa(n, dp, cp, dt, rs, rng=rng)
+                    if sum(demandas) < cfg.get("min_rotas", 0) * cap - (cap - 1):   # ceil(demanda / capacidade) < min_rotas: sorteia outra
+                        continue
                     break
                 except ValueError as e:
                     if "clusters" not in str(e):

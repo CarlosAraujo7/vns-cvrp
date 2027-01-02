@@ -3698,3 +3698,54 @@ Afirmações fortes demais: os 0,33 pp são contra uma mistura pior que a unifor
 
 **Estudo 37, só desenho (não é pré-registro; nada foi executado).** RP sem ajuste contra a uniforme com remoção configurada, a mistura de 21 operadores com seleção de operadores e remoção, e o RP ajustado, todos pelo irace, com três ajustes independentes por braço, 160 instâncias novas e 6 seeds. Efeito mínimo detectável de cerca de 0,10 pp; custo de cerca de 117 h com 1 processo. Desenho completo em `paper/submissao/estudo37_desenho.md` (local). Falta o aval do pesquisador e a instalação do R e do irace.
 **Impacto:** o artigo passa a afirmar só o que os testes mostram; o Estudo 37 decide se a exceção dos 21 operadores é da adaptação ou do ajustador fraco.
+
+## 191. PRÉ-REGISTRO do Estudo 37: a vantagem dos pesos adaptativos sobrevive a um configurador forte? Escrito antes de qualquer dado do Estudo 37 (02/01/2027)
+
+**Escrita ANTES de qualquer dado do Estudo 37.** O commit desta entrada precede as instâncias `SYN37_*`, `results/aos_study/irace37/` e `etapa37_eval.csv`. Aval do pesquisador: "Autorizo, pode instalar o irace e rodar o Estudo 37".
+
+**Motivação.** Com 21 operadores (P21), os pesos de Ropke e Pisinger sem ajuste venceram a melhor mistura estática por 0,13 pp em 98 instâncias novas (Estudo 26), mas a mistura foi ajustada por uma estratégia evolutiva curta, em instâncias de até 150 clientes. A revisão externa (Entrada 189) aponta que o achado depende desse ajustador. Aqui o ajustador é o irace, em instâncias novas de até 300 clientes, com três ajustes independentes por família.
+
+**Instâncias (novas; gerador validado estilo Uchoa; referência = melhor de 2 execuções do HGS-CVRP, 0,2 s por cliente).** SYN37_TUNE: 40 (20 de 100, 14 de 200 e 6 de 300 clientes), semente 20263701. SYN37_EVAL: 160 (50 de 100, 50 de 200, 40 de 300 e 20 de 400), semente 20263702. Nos dois conjuntos só entram instâncias com teto(demanda total / capacidade) >= 15, o regime em que a vantagem foi vista; as demais são sorteadas de novo, sem nenhuma execução. O mesmo filtro no ajuste favorece as famílias ajustadas.
+
+**Braços (P21, 12 destruições x 9 reparos; recozimento w0 0,02, tf 1e-3; 1.500 n^2 avaliações de distância; a pontuação do Estudo 26).**
+- `U`: seleção uniforme; 3 seeds (1000 a 1002).
+- `RP`: pesos adaptativos com os parâmetros padrão (rho 0,1; segmento 100), sem ajuste; 6 seeds (1000 a 1005).
+- `Uq_k`: uniforme com a escala da faixa de remoção q em [0,1; 1,5]; 300 execuções por ajuste.
+- `RPt_k`: RP com q em [0,1; 1,5], rho em [0,01; 0,9] (log) e segmento em [10; 1.000] (log); 600 execuções por ajuste.
+- `S_k`: mistura estática com inclusão (0/1) e peso em [0,1; 10] (log) de cada operador, e q; 43 parâmetros; 2.400 execuções por ajuste (o mesmo esforço de 33 avaliações de 72 execuções).
+- k = 1, 2, 3 são ajustes independentes; cada um é avaliado com 2 seeds, 1000 + 2(k-1) e a seguinte.
+
+**Configurador.** irace 4.5.1 (R 4.5.2), com todas as opções padrão (elitista, teste de Friedman), semente 370000 + 100 f + k (f = 1 para Uq, 2 para RPt, 3 para S), configuração inicial = os valores padrão (a uniforme, ou o RP sem ajuste). Resposta: gap em %. Usa-se a primeira configuração de elite de cada corrida, sem nenhuma escolha entre os três ajustes.
+
+**Execuções.** Ajuste: no máximo 9.900; avaliação: 160 x (3 + 6 + 3 x 3 x 2) = 4.320. Um processo, prioridade mínima; cerca de 117 h estimadas.
+
+**Confirmatório (unidade = instância; o valor de uma família é a média dos três ajustes; dif = a - b em pp de gap, negativo favorece a; Wilcoxon bilateral pareado; IC bootstrap 10.000, semente 0).**
+- **Primários (Holm m = 2):** H238 `RP - S` significativamente negativo; H239 `RP - Uq` significativamente negativo.
+- **Equivalência:** H240 `RP` e `S` equivalentes em +-0,10 pp (IC90%).
+- **Secundários (Holm m = 2):** H241 `S - U` significativamente negativo (o configurador funciona); H242 `RPt - RP` significativamente negativo.
+
+**Probabilidades atribuídas agora:** H238 35%; H239 45%; H240 35%; H241 85%; H242 30%. Esperado: 2,30 de 5.
+
+**Regras de interpretação (fixadas agora).**
+- (a) H238 e H239 valem: o artigo diz que os pesos sem ajuste vencem também um ajuste competente, nas condições testadas.
+- (b) Só H239 vale: os pesos vencem a calibração de um parâmetro, e não se mostrou que vençam a configuração completa.
+- (c) Só H238 vale: os pesos vencem a mistura ajustada, e não se mostrou que vençam a calibração de um parâmetro; a configuração recomendada é a de um parâmetro.
+- (d) Nenhuma vale e H240 vale: os pesos são equivalentes à configuração completa; a vantagem do Estudo 26 contra a mistura é atribuída, ao menos em parte, ao ajustador fraco, e o valor dos pesos é dispensar o ajuste.
+- (e) Nenhuma vale e H240 falha: indeterminado, dito assim, com a estimativa, o IC95% e o MDE.
+- (f) `RP - S` ou `RP - Uq` significativamente POSITIVO: o artigo diz que a configuração não adaptativa vence os pesos, e a exceção dos 21 operadores cai como vantagem da adaptação.
+- (g) H241 falha: o ajuste da mistura não funcionou, e H238 e H240 não são lidas como prova contra um ajuste forte.
+- (h) H242 decide só se vale a pena ajustar os pesos; `RPt` contra `S` e `Uq` é exploratório.
+- (i) Os Estudos 21 a 36 continuam relatados; o Estudo 37 não os substitui.
+
+**Precisão esperada.** Desvio entre instâncias de 0,25 a 0,35 pp e entre seeds de cerca de 0,80 pp: MDE de cerca de 0,09 a 0,11 pp, sem contar Holm nem a variação entre ajustes.
+
+**Exploratórios (rotular).** Demais pares; cada ajuste em separado; classes de tamanho; Spearman com o número de rotas da referência; variação entre ajustes; configurações finais; tempo.
+
+**Ameaças declaradas.** (1) Só instâncias sintéticas, com 15 rotas ou mais. (2) O ajuste vai a 300 clientes e a avaliação a 400. (3) 43 parâmetros continuam muitos para 2.400 execuções. (4) Três ajustes por família: o teste por instância trata os ajustes como fixos, e a variação entre eles é só descrita. (5) Os esforços diferem entre famílias, na proporção do número de parâmetros, e o RP sem ajuste não gasta nenhum. (6) Um orçamento e um ALNS, com operadores de minha autoria.
+
+**Controles feitos antes desta entrada (nenhum toca nas instâncias novas).** Regressão exata: 4 execuções do Estudo 26 (U, Uq, RP e S65) reproduzidas pelo caminho das configurações do irace. Ensaio das três famílias em SYN_TUNE, com orçamento de avaliações muito menor: uma corrida cortada no meio e retomada deu a mesma sequência de execuções e a mesma configuração final. Ensaio da análise com dados fabricados. Amostragem das 200 instâncias conferida sem gravar: de 15 a 134 rotas (limite inferior), mediana 25.
+
+**Regra de parada.** A análise roda uma vez, só com a avaliação completa. Interrupções da fila não mudam resultado algum (sementes por execução; a corrida do irace é repetida com a mesma semente e lê as execuções já gravadas).
+
+**Arquivos:** `estudo_aos/run_aos_etapa37.py`, `irace_etapa37.R`, `analisar_etapa37.py`, `fila_37.sh`; conjuntos novos em `gerar_instancias_sinteticas.py` e `gerar_solucoes_iniciais.py`.
+**Impacto:** decide se a exceção dos 21 operadores é da adaptação ou do ajustador fraco.

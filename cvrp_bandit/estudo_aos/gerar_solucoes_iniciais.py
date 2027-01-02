@@ -37,7 +37,7 @@ def _marcado(*a, **k):
 construction._pack_exact_k_feasible = _marcado
 
 linhas = []
-for conj in ("A", "B", "CMT", "X", "SYN_TUNE", "SYN_VAL", "SYN_TUNE_L", "SYN_VAL_L", "SYN_REP", "X_FRESH", "SYN_CAP"):
+for conj in ("A", "B", "CMT", "X", "SYN_TUNE", "SYN_VAL", "SYN_TUNE_L", "SYN_VAL_L", "SYN_REP", "X_FRESH", "SYN_CAP", "SYN37_TUNE", "SYN37_EVAL"):
     if not (ROOT / "instances" / conj / "metadata.csv").exists() and conj.startswith("SYN"):
         continue   # conjunto ainda nao gerado (Estudos 10, 26 e 27)
     if conj == "X_FRESH" and not (ROOT / "instances" / conj).exists():
