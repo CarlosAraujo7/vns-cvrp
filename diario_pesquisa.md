@@ -3668,3 +3668,33 @@ Afirmações fortes demais: os 0,33 pp são contra uma mistura pior que a unifor
 
 **Próximo passo, à espera do pesquisador:** corrigir o texto, reorganizar o artigo e decidir sobre um estudo novo com configurador forte.
 **Impacto:** nenhum número muda; várias frases do resumo, da Seção 5 e das conclusões precisam mudar.
+
+## 190. Correções de texto do parecer externo e desenho do Estudo 37, não executado (01/01/2027)
+
+**Errata da Entrada 189:** a data certa dela é 01/01/2027, não 02/01/2027.
+
+**Pedido do pesquisador:** "Pode seguir com as correções de texto e o desenho do estudo".
+
+**Correções no artigo e no suplemento (nenhum resultado dos estudos mudou).**
+- Resumo reescrito (cerca de 250 palavras): em 98 instâncias novas, 0,30 pp contra a uniforme e 0,13 pp contra a melhor mistura; 0,10 pp, não detectável, contra a uniforme com a remoção calibrada.
+- Contrastes separados: 100 de políticas adaptativas (0 melhores, 25 piores) e 10 da mistura estática (0 melhores, 1 pior). `checar_afirmacoes.py` confere as duas contagens.
+- O limite de 0,13 pp da mistura fica restrito à CVRPLIB, e as estimativas maiores das sintéticas aparecem no texto.
+- 'Best VNS' corrigido para 0,72 a 1,24 pp; legenda da Tabela 4; sete famílias no PyVRP; justificativa da margem de equivalência.
+- A regra do peso morto (Estudo 15) é descrita como hipótese não confirmada, e a diferença de custo entre operadores deixa de ser apresentada como o que separa os casos.
+- Não reprodução: a escala da recompensa explica a perda da variante publicada no nosso código, não o ganho do estudo original. A leitura com referência fixa (+1,90 pp) entrou na Tabela 1.
+- 'Matched by' virou 'does not differ detectably'; H159, H164 e H207 entraram no texto principal.
+- Limitações novas: duas seeds, Wilcoxon contra média, estudos sequenciais, mensagens de commit reescritas, configurador fraco.
+- 'Pre-registered' virou 'pre-specified' em todo o manuscrito (não há registro externo).
+- Referências novas, conferidas em índices bibliográficos: Christiaens e Vanden Berghe (2020), Pisinger e Ropke (2007), Schrimpf et al. (2000), Drake et al. (2020), Santini et al. (2018). Em Christofides et al. (1979) as páginas saíram, porque não pude confirmá-las.
+- Suplemento: glossário dos braços e tempo de parede dos pesos.
+
+**Contas exploratórias novas** (`analisar_revisao_externa.py`, só dados existentes).
+- RP - SRPi +0,03 pp, IC90% [-0,07; 0,12]: não equivalente em 0,10.
+- Auditoria de equivalência estendida: na CVRPLIB (Estudo 11) ganhos acima de 0,14 pp ficam excluídos; nas 20 sintéticas grandes (Estudos 10 e 11) não se exclui até 0,33 pp.
+- Redução relativa no Estudo 27 pela mediana, como nos outros estudos: 20%, 16% e -24% (antes, média das razões: 4%, 10% e -34%).
+- Tempo de parede RP/uniforme: 1,05, 1,02 e 1,00.
+
+**Verificações.** Verificação independente, macros e afirmações OK. Artigo com 47 páginas (as ressalvas somaram 3; a reorganização para cerca de 30 é decisão do pesquisador) e suplemento com 122.
+
+**Estudo 37, só desenho (não é pré-registro; nada foi executado).** RP sem ajuste contra a uniforme com remoção configurada, a mistura de 21 operadores com seleção de operadores e remoção, e o RP ajustado, todos pelo irace, com três ajustes independentes por braço, 160 instâncias novas e 6 seeds. Efeito mínimo detectável de cerca de 0,10 pp; custo de cerca de 117 h com 1 processo. Desenho completo em `paper/submissao/estudo37_desenho.md` (local). Falta o aval do pesquisador e a instalação do R e do irace.
+**Impacto:** o artigo passa a afirmar só o que os testes mostram; o Estudo 37 decide se a exceção dos 21 operadores é da adaptação ou do ajustador fraco.

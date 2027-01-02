@@ -137,6 +137,12 @@ def main():
             if str(num.get(k)) != str(v):
                 print(f"    MACRO {k} = {num.get(k)} no texto, mas o checador conta {v}")
                 falhas.append(f"macro {k}")
+        mix = t.a.str.contains("static")   # Entrada 190: o texto separa as politicas adaptativas da mistura estatica
+        for nome, q in (("pol", t[~mix]), ("mix", t[mix])):
+            for suf, v in (("n", len(q)), ("better", ((q.dif_pp < 0) & (q.p_holm < 0.05)).sum()), ("worse", ((q.dif_pp > 0) & (q.p_holm < 0.05)).sum())):
+                if str(num.get(f"u_{nome}_{suf}")) != str(int(v)):
+                    print(f"    MACRO u_{nome}_{suf} = {num.get(f'u_{nome}_{suf}')} no texto, mas o checador conta {v}")
+                    falhas.append(f"macro u_{nome}_{suf}")
     hg = t[t.a.str.contains("hgucb") | (t.a == "hg")]   # "hg" = HG-UCB-lite do Estudo 7
     mh = hg[(hg.dif_pp < 0) & (hg.p_holm < 0.05)]
     print(f"U2: HG-UCB significativamente melhor (CVRP): {len(mh)} de {len(hg)} contrastes; "

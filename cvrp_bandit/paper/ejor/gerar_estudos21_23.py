@@ -232,7 +232,7 @@ def tabelas21(d, t, aa, esc, val):
     gt.escreve("tab_s21p.tex", gt.tabela(
         "Study 21: the 21 operators of the nested pools (P7 = the first four destroy and three repair operators of Study 9; P12 adds those marked P12; P21 all), the mean gap (\\%) of each "
         "operator used alone in the pilot on the 24 tuning instances (one seed; destroy with regret-2 repair, repair with random destroy) and the share (\\%) of its applications that rebuild "
-        "exactly the current solution (diagnostic on three tuning instances).", "tab:s21p", r"Type & Operator & Pool & Definition & Alone (\%) & Same solution (\%)", lin, "llllcc"))
+        "exactly the current solution (diagnostic on three tuning instances). Strings and blinks are simplified versions of those of \\citet{christiaens2020}; radial removal follows \\citet{pisinger2007}.", "tab:s21p", r"Type & Operator & Pool & Definition & Alone (\%) & Same solution (\%)", lin, "llllcc"))
     # (2) bracos por conjunto: esforco, ajuste, validacao, avaliacao, diferenca contra a uniforme
     ARM = [("U", "Uniform selection", 0), ("RP", "Adaptive weights, default", 0), ("RPt", "Adaptive weights, tuned", 33), ("S33", "Static mixture, 33 evaluations", 33),
            ("S65", "Static mixture, 65 evaluations", 65), ("S129", "Static mixture, 129 evaluations", 129), ("SRP", "Static mixture = usage of RP", 0), ("HG", "HG-UCB (Study 9)", 0)]
@@ -635,14 +635,15 @@ def estudo27():
     NUM["s27_nlay"] = str(int(aa[aa.id.str.startswith("H189 ")].iloc[0].n_inst))
     neg = lambda x: f"{x:+.2f}".replace("-", "$-$")  # noqa: E731
     lin = []
+    red = json.loads((RES / "analise_revisao_externa.json").read_text())["reducao27"]   # mediana por instancia, como nos Estudos 21, 25 e 26 (Entrada 190)
     for _, r in pd.read_csv(RES / "analise_etapa27_resumo.csv").iterrows():
         k = int(r.r)
         NUM[f"s27_K_{k}"], NUM[f"s27_gap_{k}"], NUM[f"s27_dif_{k}"] = f"{r.K:.0f}", f"{r.gap_U:.2f}", gt.sgn(r.dif)
-        NUM[f"s27_rel_{k}"], NUM[f"s27_it_{k}"], NUM[f"s27_usorp_{k}"] = f"{-100 * r.rel:.0f}", f"{r.razao_it:.2f}", f"{r.uso_rota_pequena:.0f}"
-        lin.append(" & ".join([f"{k}", f"{r.K:.0f}", f"{r.gap_U:.2f}", gt.sgn(r.dif), f"{-100 * r.rel:.0f}\\%", f"{r.razao_it:.2f}"]))
+        NUM[f"s27_rel_{k}"], NUM[f"s27_it_{k}"], NUM[f"s27_usorp_{k}"] = f"{-100 * red[str(k)]['mediana']:.0f}", f"{r.razao_it:.2f}", f"{r.uso_rota_pequena:.0f}"
+        lin.append(" & ".join([f"{k}", f"{r.K:.0f}", f"{r.gap_U:.2f}", gt.sgn(r.dif), f"{-100 * red[str(k)]['mediana']:.0f}\\%".replace("-", "$-$"), f"{r.razao_it:.2f}"]))
     gt.escreve("tab_s27a.tex", gt.tabela(
         "Study 27: effect of the mean route size at fixed layout and demands (\\num{s27_nlay} layouts): mean number of routes of the reference solution, mean gap of uniform selection (\\%), difference of "
-        "the adaptive weights from uniform selection (pp), relative reduction of the gap and ratio of iterations.", "tab:s27a", r"Route size & Routes & Gap U (\%) & RP $-$ U & Reduction & Iterations RP/U", lin, "cccccc"))
+        "the adaptive weights from uniform selection (pp), relative reduction of the gap (median over the layouts) and ratio of iterations.", "tab:s27a", r"Route size & Routes & Gap U (\%) & RP $-$ U & Reduction & Iterations RP/U", lin, "cccccc"))
     tr = pd.read_csv(RES / "analise_etapa27_tendencia.csv").iloc[0]
     NUM["s27_trend_rho"], NUM["s27_trend_p"] = neg(tr.rho_medio), gt.padj(tr.p_wilcoxon)
     rot = [("H189", "Primary", "RP $-$ U at $r=4$ minus at $r=25$"), ("H190", "Primary", "RP $-$ U at $r=4$"), ("H191", "Secondary", "RP $-$ U at $r=4$ minus at $r=10$"), ("H192", "Secondary", "RP $-$ U at $r=10$ minus at $r=25$")]
@@ -923,7 +924,7 @@ def estudo31():
         lin.append(" & ".join([cid, nome, ci(r), gt.padj(r.p_holm), f"{int(r.vit_a)}/{int(r.der_a)}", f"{r.mde_pp:.2f}", ("yes" if bool(r.equiv_010) else "no") if eq else "---"]))
     gt.escreve("tab_s31f.tex", gt.tabela(
         "Study 31: confirmatory tests (mean paired difference in pp [95\\% CI]; $p$: Wilcoxon test of a difference, Holm-adjusted over four; wins/losses of the first-named arm; MDE: minimum detectable effect at 80\\% power; "
-        "Eq.: the 90\\% interval of the mean difference lies within $\\pm0.10$ pp, the criterion of the pre-registered equivalence hypotheses H210, H211 and H213).",
+        "Eq.: the 90\\% interval of the mean difference lies within $\\pm0.10$ pp, the criterion of the pre-specified equivalence hypotheses H210, H211 and H213).",
         "tab:s31f", r"Hyp. & Contrast & $\Delta$ [CI] & $p$ & W/L & MDE & Eq.", lin, "llcccc" + "c"))
 
 
@@ -1379,9 +1380,22 @@ def estudo36(res=None):
         "tab:s36f", r"Hyp. & Prediction & Estimate [CI] & $p$ & Conf.", lin, "llccc"))
 
 
+def revisao_externa():
+    """contas exploratorias post hoc do parecer externo (analisar_revisao_externa.py; Entrada 190)"""
+    j = json.loads((RES / "analise_revisao_externa.json").read_text())
+    r = j["RP_SRPi"]
+    b = lambda lo, hi: f"[{lo:.2f}, {hi:.2f}]".replace("-", "$-$")  # noqa: E731
+    NUM["rx_RP_SRPi_d"], NUM["rx_RP_SRPi_ci90"] = gt.sgn(r["dif"]), b(r["lo90"], r["hi90"])
+    a = pd.DataFrame(j["auditoria"])
+    for nome, q in (("cvrplib", a[a.cenario.isin(["S11_E1", "S11_E2"])]), ("large", a[a.cenario.isin(["S10", "S11_L"])])):
+        NUM[f"rx_{nome}_n"], NUM[f"rx_{nome}_eq"], NUM[f"rx_{nome}_lo90"] = str(len(q)), str(int(q.eq010.sum())), f"{abs(q.lo90.min()):.2f}"
+    for k, v in j["tempo_RP_U"].items():
+        NUM[f"rx_tempo_{k}"] = f"{v:.2f}"
+
+
 def main():
     fd = RES / "etapa22_rrt_delta0.json"
     if fd.exists():
         NUM["s22_delta0"] = f"{json.loads(fd.read_text())['delta0']:g}"
-    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32, estudo33, estudo34, estudo35, estudo36):
+    for f in (estudo21, estudo22, estudo23, estudo24, estudo25, estudo26, estudo27, estudo28, estudo29, estudo30, estudo31, estudo32, estudo33, estudo34, estudo35, estudo36, revisao_externa):
         f()

@@ -399,7 +399,7 @@ def reproducao():
     lin.append(r"\midrule")
     d_pub = {s: PUB_HGUCB[s] - PUB_VNS[s] for s in "ABX"}
     lin.append("Published: HG-UCB $-$ VNS & " + " & ".join(sgn(d_pub[s], 3) for s in "ABX") + f" & {sgn(mm(PUB_HGUCB) - mm(PUB_VNS), 3)}")
-    for rot, chave in ((r"Ours: literal (progressive) $-$ GVNS", "lit_prog"), (r"Ours: normalized $\alpha=0.5$ $-$ GVNS", "n05")):
+    for rot, chave in ((r"Ours: literal (fixed $x'$) $-$ GVNS", "lit_fixo"), (r"Ours: literal (progressive) $-$ GVNS", "lit_prog"), (r"Ours: normalized $\alpha=0.5$ $-$ GVNS", "n05")):
         d = {s: medias[chave][s] - medias["gvns"][s] for s in "ABX"}
         lin.append(f"{rot} & " + " & ".join(sgn(d[s], 3) for s in "ABX") + f" & {sgn(mm(medias[chave]) - mm(medias['gvns']), 3)}")
         for s in "ABX":
@@ -1219,8 +1219,8 @@ def estudo13():
             lin.append(" & ".join(c))
     escreve("tab_s13.tex", tabela(
         "Study 13 (TSP, deterministic VND, pool P9): mean gap (\\%) to the LKH-3 reference and, in parentheses, the paired difference from uniform "
-        "selection in pp and its Holm-adjusted $p$ (21 pre-registered tests for the policy rows). \\textsuperscript{a}Pre-registered pool contrast "
-        "(P5 minus P9, sign reversed: negative favors P5; 3 tests). \\textsuperscript{b}Post hoc, not pre-registered (Holm over a family of \\num{s13o_m} post hoc tests). \\textsuperscript{c}Post hoc: the same policy with the list of operators shuffled in every run (not run at $E_2$; Holm over \\num{s13q_m} tests).",
+        "selection in pp and its Holm-adjusted $p$ (21 pre-specified tests for the policy rows). \\textsuperscript{a}Pre-specified pool contrast "
+        "(P5 minus P9, sign reversed: negative favors P5; 3 tests). \\textsuperscript{b}Post hoc, not pre-specified (Holm over a family of \\num{s13o_m} post hoc tests). \\textsuperscript{c}Post hoc: the same policy with the list of operators shuffled in every run (not run at $E_2$; Holm over \\num{s13q_m} tests).",
         "tab:s13", r"Policy & TSPLIB $E_1$ & TSPLIB $E_2$ & Synthetic $E_1$", lin, "lccc"))
     # texto: tabelas de testes (suplemento) -- Familia A, B
     lin_sup = []
@@ -1232,7 +1232,7 @@ def estudo13():
         f"{cel(fb[fb.cenario == _n].iloc[0])} & {int(fb[fb.cenario == _n].iloc[0].vit_a)}/{int(fb[fb.cenario == _n].iloc[0].der_a)}"
         for _n, k, _r in SC13))
     escreve("tab_s13_tests.tex", tabela(
-        "Study 13 (TSP, VND): pre-registered contrasts against uniform selection (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over 21 tests "
+        "Study 13 (TSP, VND): pre-specified contrasts against uniform selection (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over 21 tests "
         "for the policy rows and over 3 for the pool row; wins/losses of the first-named arm).", "tab:s13tests",
         r"Contrast & TSPLIB $E_1$ & W/L & TSPLIB $E_2$ & W/L & Synthetic $E_1$ & W/L", lin_sup, "lcccccc"))
     NUM["s13_nsig"] = str(int(fa.signif_005.sum()))
@@ -1354,8 +1354,8 @@ def estudo13():
         lin_a.append(" & ".join(c))
     escreve("tab_s13a.tex", tabela(
         "Study 13 (TSP, ALNS): mean gap (\\%) and, in parentheses, the paired difference from uniform selection in pp and its adjusted $p$. TSPLIB and "
-        "synthetic columns: Holm over 12 pre-registered secondary tests; the all-instances column gives the pooled contrast for the three arms "
-        "pre-registered at that level (RP: one test at 0.05; static and fixed repair: Holm over 4). Last two columns: mean iterations per run and "
+        "synthetic columns: Holm over 12 pre-specified secondary tests; the all-instances column gives the pooled contrast for the three arms "
+        "pre-specified at that level (RP: one test at 0.05; static and fixed repair: Holm over 4). Last two columns: mean iterations per run and "
         "share of repairs by the cheapest-insertion operator (\\%).", "tab:s13a",
         r"Policy & TSPLIB & Synthetic & All 62 & Iter./run & Cheap repair (\%)", lin_a, "lccccc"))
     lin_at = []
@@ -1370,7 +1370,7 @@ def estudo13():
         r = aa[aa.id == iid].iloc[0]
         lin_at.append(f"{lab} & \\multicolumn{{4}}{{c}}{{{cel(r)}; W/L {int(r.vit_a)}/{int(r.der_a)} (62 instances)}}")
     escreve("tab_s13a_tests.tex", tabela(
-        "Study 13 (TSP, ALNS): pre-registered contrasts (mean paired difference in pp [95\\% CI]; adjusted $p$; wins/losses of the first-named arm).",
+        "Study 13 (TSP, ALNS): pre-specified contrasts (mean paired difference in pp [95\\% CI]; adjusted $p$; wins/losses of the first-named arm).",
         "tab:s13atests", r"Contrast & TSPLIB & W/L & Synthetic & W/L", lin_at, "lcccc"))
     # estrutura: ALNS-U contra os tres braços VND ao mesmo orcamento
     est = aa[aa.grupo == "estrutura"]
@@ -1482,7 +1482,7 @@ def estudo14():
     escreve("tab_s14.tex", tabela(
         "Study 14 (CVRPTW, deterministic VND, pool P9, the 56 Solomon instances): mean gap (\\%) to the best known solution and, in parentheses, the "
         "paired difference from uniform selection in pp and its Holm-adjusted $p$ (14 tests for the policy rows). \\textsuperscript{a}Pool contrast "
-        "(P5 minus P9, sign reversed: negative favors P5; 2 tests). \\textsuperscript{b}Fixed-order VND controls, pre-registered (6 tests). "
+        "(P5 minus P9, sign reversed: negative favors P5; 2 tests). \\textsuperscript{b}Fixed-order VND controls, pre-specified (6 tests). "
         "\\textsuperscript{c}Post hoc: the same policy with the list of operators shuffled in every run (Holm over \\num{s14q_m} tests).",
         "tab:s14", r"Policy & Solomon $E_1$ & Solomon $E_2$", lin, "lcc"))
     lin_sup = []
@@ -1493,7 +1493,7 @@ def estudo14():
     lin_sup.append("Pool effect: P9 $-$ P5, uniform selection & " + " & ".join(
         f"{cel(fb[fb.cenario == k].iloc[0])} & {int(fb[fb.cenario == k].iloc[0].vit_a)}/{int(fb[fb.cenario == k].iloc[0].der_a)}" for k, _r in SC14))
     escreve("tab_s14_tests.tex", tabela(
-        "Study 14 (CVRPTW, VND): pre-registered contrasts against uniform selection (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over "
+        "Study 14 (CVRPTW, VND): pre-specified contrasts against uniform selection (mean paired difference in pp [95\\% CI]; Holm-adjusted $p$ over "
         "14 tests for the policy rows, 6 for the fixed orders and 2 for the pool row; wins/losses of the first-named arm).", "tab:s14tests",
         r"Contrast & Solomon $E_1$ & W/L & Solomon $E_2$ & W/L", lin_sup, "lcccc"))
     NUM["s14_nsig"] = str(int(fa.signif_005.sum()))
@@ -1615,7 +1615,7 @@ def estudo15():
             lin.append(f"P{k} ({add}) & {sgn(r.D)} & {prev} & {int(r.n_melhores)} / {int(r.n_piores)} & {sgn(r.ganho_medio)} & {ok}")
     escreve("tab_s15.tex", tabela(
         "Study 15, prospective test: nested pools of the TSP and of the CVRPTW. $D$: dead weight of the pool (gap of uniform selection minus that over P5), "
-        "measured on the tuning instances before the evaluation; prediction by the pre-registered rule ($D\\ge\\num{s15_lim}$~pp: at least one of the six policies "
+        "measured on the tuning instances before the evaluation; prediction by the pre-specified rule ($D\\ge\\num{s15_lim}$~pp: at least one of the six policies "
         "significantly better than uniform selection; otherwise none). Better / worse: policies significantly better / worse than uniform selection "
         "(Holm over six); mean gain: mean over the six policies of the gap of uniform selection minus theirs.",
         "tab:s15", r"Pool (operator added) & $D$ (pp) & Prediction & Better / worse & Mean gain (pp) & Correct", lin, "lccccc"))
@@ -2341,6 +2341,11 @@ def afirmacoes():
     NUM["u_n"] = str(len(t))
     NUM["u_better"] = str(int(((t.dif_pp < 0) & (t.p_holm < 0.05)).sum()))
     NUM["u_worse"] = str(int(((t.dif_pp > 0) & (t.p_holm < 0.05)).sum()))
+    mix = t.a.str.contains("static")   # a mistura estatica ajustada nao e adaptativa: contada a parte (Entrada 190)
+    for nome, q in (("pol", t[~mix]), ("mix", t[mix])):
+        NUM[f"u_{nome}_n"] = str(len(q))
+        NUM[f"u_{nome}_better"] = str(int(((q.dif_pp < 0) & (q.p_holm < 0.05)).sum()))
+        NUM[f"u_{nome}_worse"] = str(int(((q.dif_pp > 0) & (q.p_holm < 0.05)).sum()))
     hg = t[t.a.str.contains("hgucb") | (t.a == "hg")]   # "hg" = HG-UCB-lite do Estudo 7
     NUM["u_hg_n"] = str(len(hg))
     NUM["u_hg_worse"] = str(int(((hg.dif_pp > 0) & (hg.p_holm < 0.05)).sum()))
