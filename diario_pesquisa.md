@@ -3749,3 +3749,12 @@ Afirmações fortes demais: os 0,33 pp são contra uma mistura pior que a unifor
 
 **Arquivos:** `estudo_aos/run_aos_etapa37.py`, `irace_etapa37.R`, `analisar_etapa37.py`, `fila_37.sh`; conjuntos novos em `gerar_instancias_sinteticas.py` e `gerar_solucoes_iniciais.py`.
 **Impacto:** decide se a exceção dos 21 operadores é da adaptação ou do ajustador fraco.
+
+## 192. Estudo 37: correção de um erro na conferência das instâncias, antes de qualquer execução dos braços (02/01/2027)
+
+**O que houve.** A fila gerou as 200 instâncias novas, as referências do HGS-CVRP e as soluções iniciais, e parou em `--instancias`. A conferência somava as chaves do dicionário de demandas (os números dos clientes), e não as demandas. O erro era só da conferência: o gerador aplicou o filtro de rotas à lista certa.
+
+**Verificação independente,** lida direto dos arquivos `.vrp`: SYN37_TUNE, 40 instâncias, limite inferior de rotas de 15 a 76 (mediana 25); SYN37_EVAL, 160, de 15 a 134 (mediana 25). São os mesmos valores da amostragem conferida antes do pré-registro.
+
+**Mudanças no código, nenhuma no desenho.** A soma foi corrigida; a conferência lê cada conjunto uma vez só (7 s, antes mais de 110 s); a fila escreve no log quando para com erro. Nenhum braço e nenhum ajuste tinha rodado. Hipóteses, sementes, orçamentos e regras continuam os da Entrada 191.
+**Impacto:** nenhum sobre os resultados; a fila foi reiniciada a partir da conferência.

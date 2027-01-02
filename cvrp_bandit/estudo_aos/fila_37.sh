@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.." || exit 1
 exec 9> /tmp/fila37.lock; flock -n 9 || { echo "fila 37 ja esta rodando"; exit 1; }
 source direcao1_local/venv/bin/activate
-set -e
+set -eE; trap 'echo "[$(date "+%d/%m %H:%M")] FILA 37 PAROU COM ERRO"' ERR
 R=results/aos_study; A=$R/irace37; mkdir -p "$A"
 export HGS_THREADS=1 OMP_NUM_THREADS=1
 echo "[$(date '+%d/%m %H:%M')] FILA 37 INICIADA"

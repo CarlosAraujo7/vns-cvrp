@@ -24,8 +24,9 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_aos_etapa23 as r23  # noqa: E402
 import run_aos_etapa21 as r21  # noqa: E402
-import run_aos_etapa9 as r9  # noqa: E402
 import run_aos_etapa4 as r4  # noqa: E402
+from instance import load_all  # noqa: E402
+from solucao_inicial import obter_inicial  # noqa: E402
 
 RES = r23.RES
 AJUSTES = RES / "irace37"
@@ -71,12 +72,13 @@ def specs37():
 
 def modo_instancias():
     for c, n_esp in N_INST.items():
-        nomes, tam = r4.nomes(c), {}
-        for n in nomes:
-            inst, cws = r9._instancia(c, n)
+        insts, tam = load_all(ROOT / "instances" / c), {}
+        nomes = [i.name for i in insts]
+        for inst in insts:
+            n, cws = inst.name, obter_inicial(inst)
             ok, motivo = inst.is_feasible(cws)
             assert ok and inst.optimum and inst.optimum > 0 and sum(len(r) for r in cws) == inst.n_customers, (c, n, motivo)
-            assert sum(inst.demands) > 14 * inst.capacity, (c, n)
+            assert sum(inst.demands.values()) > 14 * inst.capacity, (c, n)
             assert not inst.vehicles_exact, (c, n)
             tam[inst.n_customers] = tam.get(inst.n_customers, 0) + 1
         assert len(nomes) == n_esp, (c, len(nomes))
@@ -129,9 +131,9 @@ def servir(familia, conjunto, out_csv, nivel):
 
 def modo_eval(workers):
     sp = specs37()
-    insts = [(n, r9._instancia("SYN37_EVAL", n)[0].n_customers) for n in r4.nomes("SYN37_EVAL")]
+    insts = r4.nomes("SYN37_EVAL")
     random.Random(37).shuffle(insts)                                          # ordem das instancias sorteada uma vez: uma parada no meio deixa blocos completos
-    tar = [(s, 1, "SYN37_EVAL", n, sd) for n, _nc in insts for s, seeds in sp.values() for sd in seeds]
+    tar = [(s, 1, "SYN37_EVAL", n, sd) for n in insts for s, seeds in sp.values() for sd in seeds]
     print(f"eval Estudo 37: {len(tar)} execucoes ({', '.join(sp)}) em {len(insts)} instancias", flush=True)
     with mp.Pool(workers) as pool:
         r23.rodar23(tar, RES / "etapa37_eval.csv", pool, cada=1)
