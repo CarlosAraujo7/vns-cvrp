@@ -6,6 +6,7 @@ orc <- if (length(a) > 4) as.integer(a[5]) else c(Uq = 300L, RPt = 600L, S = 240
 nivel <- if (length(a) > 5) a[6] else "1"
 semente <- 370000L + 100L * match(fam, c("Uq", "RPt", "S")) + k
 dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+dir <- normalizePath(dir)                               # o irace resolve caminhos relativos a partir de execDir
 arq <- file.path(dir, sprintf("exec_%s_%d.csv", fam, k))
 
 KD <- 12L; KR <- 9L
